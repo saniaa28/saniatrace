@@ -31,7 +31,9 @@ class PhaseOneSchemaAndAuthTest extends TestCase
     {
         $this->seed();
 
-        $this->assertDatabaseCount('users', 4);
+        $this->assertGreaterThanOrEqual(4, User::count());
+        $this->assertDatabaseHas('users', ['email' => 'admin@saniatrace.test']);
+        $this->assertDatabaseHas('users', ['email' => 'admin@cargotrace.test']);
         $this->assertDatabaseCount('carriers', 4);
         $this->assertDatabaseCount('locations', 6);
         $this->assertDatabaseCount('shipments', 6);

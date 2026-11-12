@@ -16,6 +16,29 @@ class UserSeeder extends Seeder
         $password = Hash::make('password');
 
         $users = [
+            // SaniaTrace Core Test & Demo Accounts
+            [
+                'name' => 'SaniaTrace System Admin',
+                'email' => 'admin@saniatrace.test',
+                'role' => User::ROLE_ADMIN,
+            ],
+            [
+                'name' => 'Global Logistics Dispatcher',
+                'email' => 'operator@saniatrace.test',
+                'role' => User::ROLE_OPERATOR,
+            ],
+            [
+                'name' => 'Nusantara Global Trading',
+                'email' => 'customer@saniatrace.test',
+                'role' => User::ROLE_CUSTOMER,
+            ],
+            [
+                'name' => 'Apex Pacific Imports',
+                'email' => 'customer2@saniatrace.test',
+                'role' => User::ROLE_CUSTOMER,
+            ],
+
+            // Backwards-compatible aliases for CargoTrace project tests
             [
                 'name' => 'CargoTrace Admin',
                 'email' => 'admin@cargotrace.test',

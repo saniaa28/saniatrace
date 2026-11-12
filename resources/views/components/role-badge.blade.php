@@ -3,12 +3,12 @@
 @php
     $normalizedRole = strtolower((string) $role);
     $badgeClasses = match ($normalizedRole) {
-        'admin' => 'bg-red-100 text-red-800 border-red-200',
-        'operator' => 'bg-amber-100 text-amber-800 border-amber-200',
-        default => 'bg-blue-100 text-blue-800 border-blue-200',
+        'admin' => 'bg-midnight text-white border-midnight',
+        'operator' => 'bg-amber-50 text-warning-amber-700 border-amber-200',
+        default => 'bg-royal-50 text-royal-700 border-royal-200',
     };
 @endphp
 
-<span {{ $attributes->merge(['class' => "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border uppercase tracking-wider {$badgeClasses}"]) }}>
+<span {{ $attributes->merge(['class' => "inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold border uppercase tracking-wider font-mono {$badgeClasses}"]) }}>
     {{ strtoupper($normalizedRole) }}
 </span>

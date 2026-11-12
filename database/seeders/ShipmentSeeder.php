@@ -302,6 +302,8 @@ class ShipmentSeeder extends Seeder
                 $entry['shipment']
             );
 
+            app(\App\Services\EtaService::class)->evaluateShipmentDelay($shipment);
+
             $shipment->items()->delete();
             foreach ($entry['items'] as $item) {
                 ShipmentItem::create(array_merge($item, ['shipment_id' => $shipment->id]));
