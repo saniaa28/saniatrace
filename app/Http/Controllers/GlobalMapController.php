@@ -1,0 +1,171 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Shipment;
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class GlobalMapController extends Controller
+{
+    /**
+     * Display the Global Live Fleet Map page.
+     */
+    public function index(Request $request): View
+    {
+        $user = $request->user();
+
+        $baseQuery = Shipment::query();
+        if ($user->role === User::ROLE_CUSTOMER) {
+            $baseQuery->where('customer_id', $user->id);
+        }
+
+        $totalCount = (clone $baseQuery)->count();
+        $inTransitCount = (clone $baseQuery)->whereIn('current_status', ['IN_TRANSIT', 'PICKED_UP', 'BOOKED', 'CREATED'])->count();
+        $delayedCount = (clone $baseQuery)->where('is_delayed', true)->count();
+        $deliveredCount = (clone $baseQuery)->where('current_status', 'DELIVERED')->count();
+        $exceptionCount = (clone $baseQuery)->whereHas('exceptions', fn ($q) => $q->whereIn('status', ['OPEN', 'INVESTIGATING']))->count();
+
+        $summary = [
+            'total' => $totalCount,
+            'in_transit' => $inTransitCount,
+            'delayed' => $delayedCount,
+            'delivered' => $deliveredCount,
+            'exceptions' => $exceptionCount,
+        ];
+
+        return view('map.global', compact('summary'));
+    }
+
+    /**
+     * Return live fleet spatial positions and metadata formatted for Leaflet.js.
+     */
+    public function data(Request $request): JsonResponse
+    {
+        $user = $request->user();
+
+        $query = Shipment::with([
+            'originLocation',
+            'destinationLocation',
+            'carrier',
+            'trackingEvents' => fn ($q) => $q->orderBy('event_timestamp')->orderBy('id'),
+            'exceptions',
+        ]);
+
+        // Strict customer data scoping
+        if ($user->role === User::ROLE_CUSTOMER) {
+            $query->where('customer_id', $user->id);
+        }
+
+        // Optional status filter
+        $filter = strtolower(trim((string) $request->query('filter', 'all')));
+        if ($filter === 'in_transit') {
+            $query->whereIn('current_status', ['IN_TRANSIT', 'PICKED_UP', 'BOOKED', 'CREATED']);
+        } elseif ($filter === 'delayed') {
+            $query->where('is_delayed', true);
+        } elseif ($filter === 'delivered') {
+            $query->where('current_status', 'DELIVERED');
+        } elseif ($filter === 'exception') {
+            $query->whereHas('exceptions', fn ($q) => $q->whereIn('status', ['OPEN', 'INVESTIGATING']));
+        }
+
+        $shipments = $query->latest('updated_at')->get();
+
+        $fleet = $shipments->map(function (Shipment $shipment) {
+            // Locate latest tracking event with valid coordinates
+            $latestEventWithCoords = $shipment->trackingEvents
+                ->filter(fn ($e) => $e->latitude !== null && $e->longitude !== null)
+                ->last();
+
+            $lat = $latestEventWithCoords?->latitude ?? (float) ($shipment->originLocation->latitude ?? 0);
+            $lng = $latestEventWithCoords?->longitude ?? (float) ($shipment->originLocation->longitude ?? 0);
+            $locationName = $latestEventWithCoords?->location_name ?? $shipment->originLocation?->name ?? 'Origin Port';
+            $lastUpdated = $latestEventWithCoords?->event_timestamp?->format('Y-m-d H:i')
+                ?? $shipment->updated_at->format('Y-m-d H:i');
+
+            $hasActiveException = $shipment->exceptions->contains(fn ($ex) => in_array($ex->status, ['OPEN', 'INVESTIGATING']));
+
+            // Determine marker color and category:
+            // 1. Coral Red (#EF4444): Active OPEN / INVESTIGATING exceptions
+            // 2. Sage Green (#10B981): DELIVERED shipments
+            // 3. Warning Amber (#F59E0B): Any shipment flagged is_delayed = true
+            // 4. Royal Blue (#2563EB): IN_TRANSIT / PICKED_UP / BOOKED / CREATED (on-schedule)
+            if ($hasActiveException) {
+                $category = 'exception';
+                $color = '#EF4444';
+                $statusBadge = 'EXCEPTION ACTIVE';
+            } elseif ($shipment->current_status === 'DELIVERED') {
+                $category = 'delivered';
+                $color = '#10B981';
+                $statusBadge = 'DELIVERED';
+            } elseif ($shipment->is_delayed) {
+                $category = 'delayed';
+                $color = '#F59E0B';
+                $delayDisplay = rtrim(rtrim(number_format((float) $shipment->delay_hours, 1), '0'), '.');
+                $statusBadge = "DELAYED (+{$delayDisplay}h)";
+            } else {
+                $category = 'in_transit';
+                $color = '#2563EB';
+                $statusBadge = $shipment->current_status;
+            }
+
+            return [
+                'id' => $shipment->id,
+                'shipment_number' => $shipment->shipment_number,
+                'current_status' => $shipment->current_status,
+                'status_badge' => $statusBadge,
+                'is_delayed' => (bool) $shipment->is_delayed,
+                'delay_hours' => (float) $shipment->delay_hours,
+                'delay_severity' => $shipment->delay_severity,
+                'has_active_exception' => $hasActiveException,
+                'cargo_type' => $shipment->cargo_type,
+                'carrier' => [
+                    'name' => $shipment->carrier?->name ?? 'N/A',
+                    'code' => $shipment->carrier?->code ?? 'N/A',
+                ],
+                'origin' => [
+                    'name' => $shipment->originLocation?->name ?? 'N/A',
+                    'code' => $shipment->originLocation?->code ?? 'N/A',
+                    'country' => $shipment->originLocation?->country ?? 'N/A',
+                ],
+                'destination' => [
+                    'name' => $shipment->destinationLocation?->name ?? 'N/A',
+                    'code' => $shipment->destinationLocation?->code ?? 'N/A',
+                    'country' => $shipment->destinationLocation?->country ?? 'N/A',
+                ],
+                'current_position' => [
+                    'location_name' => $locationName,
+                    'latitude' => (float) $lat,
+                    'longitude' => (float) $lng,
+                    'updated_at' => $lastUpdated,
+                ],
+                'category' => $category,
+                'color' => $color,
+                'details_url' => route('shipments.show', $shipment),
+            ];
+        })->values();
+
+        // Summary counts across all visible shipments for the user (unfiltered)
+        $scopeBase = Shipment::query();
+        if ($user->role === User::ROLE_CUSTOMER) {
+            $scopeBase->where('customer_id', $user->id);
+        }
+
+        $summary = [
+            'total' => (clone $scopeBase)->count(),
+            'in_transit' => (clone $scopeBase)->whereIn('current_status', ['IN_TRANSIT', 'PICKED_UP', 'BOOKED', 'CREATED'])->count(),
+            'delayed' => (clone $scopeBase)->where('is_delayed', true)->count(),
+            'delivered' => (clone $scopeBase)->where('current_status', 'DELIVERED')->count(),
+            'exceptions' => (clone $scopeBase)->whereHas('exceptions', fn ($q) => $q->whereIn('status', ['OPEN', 'INVESTIGATING']))->count(),
+        ];
+
+        return response()->json([
+            'filter' => $filter,
+            'summary' => $summary,
+            'count' => $fleet->count(),
+            'fleet' => $fleet,
+        ]);
+    }
+}

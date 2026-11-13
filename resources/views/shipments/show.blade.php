@@ -5,28 +5,40 @@
 @endphp
 
 <x-app-layout>
+    <!-- Leaflet.js CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <style>
+        #shipment-route-map, #shipment-map {
+            background-color: #AAD3DF !important;
+        }
+        .leaflet-container {
+            background-color: #AAD3DF !important;
+        }
+    </style>
+
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <a href="{{ route('shipments.index') }}" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+            <div class="flex items-center gap-3 min-w-0">
+                <a href="{{ route('shipments.index') }}" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition shrink-0">
                     &larr;
                 </a>
-                <h1 class="font-heading font-extrabold text-xl sm:text-2xl text-midnight font-mono tabular-nums">
+                <h1 class="font-heading font-extrabold text-xl sm:text-2xl text-midnight font-mono tabular-nums whitespace-nowrap truncate">
                     {{ $shipment->shipment_number }}
                 </h1>
-                <x-status-badge :status="$shipment->current_status" />
+                <x-status-badge :status="$shipment->current_status" class="shrink-0" />
                 @if ($shipment->is_delayed)
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-coral-red border border-red-200 font-mono">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-coral-red border border-red-200 font-mono shrink-0 whitespace-nowrap">
                         DELAYED +{{ rtrim(rtrim(number_format((float) $shipment->delay_hours, 2), '0'), '.') }}h
                     </span>
                 @else
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-sage-green border border-emerald-200 font-mono">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-sage-green border border-emerald-200 font-mono shrink-0 whitespace-nowrap">
                         ON SCHEDULE
                     </span>
                 @endif
             </div>
 
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
                 <a href="{{ route('shipments.index') }}" class="px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 uppercase tracking-wider hover:bg-slate-50 transition">
                     Back to List
                 </a>
@@ -44,7 +56,7 @@
         <!-- Top Summary & Deterministic ETA Intelligence Card -->
         <div class="bg-white rounded-xl border border-slate-200 shadow-card p-6">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-6 pb-6 border-b border-slate-100">
-                <!-- Corridor Route -->
+                <!-- Shipping Corridor -->
                 <div>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Shipping Corridor</span>
                     <div class="mt-2 text-xs space-y-1">
@@ -55,7 +67,7 @@
                             {{ $shipment->originLocation->name }} to {{ $shipment->destinationLocation->name }}
                         </div>
                         <div class="text-slate-400 text-[11px]">
-                            Route Corridor: <span class="text-slate-700 font-semibold">{{ config('cargotrace.primary_route') }}</span>
+                            Corridor: <span class="text-slate-700 font-semibold">{{ config('cargotrace.primary_route') }}</span>
                         </div>
                     </div>
                 </div>
@@ -83,15 +95,15 @@
                 <div>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Current Checkpoint</span>
                     <div class="mt-2 text-xs space-y-1">
-                        <div class="flex items-center gap-1.5 font-bold text-royal text-sm">
+                        <div class="flex items-center gap-1.5 font-bold text-royal text-sm" id="top-current-location">
                             <span class="w-2 h-2 rounded-full bg-royal animate-ping"></span>
                             <span>{{ $currentLocation }}</span>
                         </div>
                         <div class="text-slate-500 text-[11px]">
-                            Last Updated: <span class="font-mono">{{ $latestEvent?->event_timestamp->format('Y-m-d H:i') ?? 'At Registration' }} UTC</span>
+                            Last Updated: <span class="font-mono" id="top-last-updated">{{ $latestEvent?->event_timestamp->format('Y-m-d H:i') ?? 'At Registration' }} UTC</span>
                         </div>
                         @if ($latestEvent && $latestEvent->latitude && $latestEvent->longitude)
-                            <div class="text-slate-400 font-mono text-[10px]">
+                            <div class="text-slate-400 font-mono text-[10px]" id="top-coords">
                                 Coords: {{ number_format((float) $latestEvent->latitude, 4) }}, {{ number_format((float) $latestEvent->longitude, 4) }}
                             </div>
                         @endif
@@ -170,7 +182,142 @@
             </div>
         </div>
 
-        <!-- Main Two-Column Layout -->
+        <!-- Section: Interactive Route Map & Operational Weather Context -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- Map Card (8 cols) -->
+            <div class="lg:col-span-8 bg-white rounded-xl border border-slate-200 shadow-card p-5 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between pb-3 mb-3 border-b border-slate-100 gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-royal"></span>
+                            <h2 class="font-heading font-extrabold text-base text-midnight">
+                                Interactive Shipment Route Map
+                            </h2>
+                            <span class="text-[11px] font-mono text-slate-400 hidden sm:inline">&bull; OpenStreetMap & Leaflet.js</span>
+                        </div>
+
+                        <!-- Real-Time Map Refresh Controls -->
+                        <div class="flex items-center gap-3 text-xs">
+                            <label class="hidden sm:inline-flex items-center gap-1.5 text-slate-600 cursor-pointer">
+                                <input type="checkbox" id="auto-refresh-toggle" class="rounded border-slate-300 text-royal shadow-xs focus:ring-royal w-3.5 h-3.5">
+                                <span class="text-[11px]">Auto (30s)</span>
+                            </label>
+
+                            <button type="button"
+                                    id="refresh-map-btn"
+                                    onclick="refreshLiveMap()"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 bg-cloud-white hover:bg-slate-100 border border-slate-300 rounded-lg text-slate-700 font-semibold text-[11px] transition shadow-xs">
+                                <svg id="refresh-icon" class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                                <span>Refresh Live Map</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Map Container -->
+                    <div id="shipment-route-map" class="w-full h-80 sm:h-96 rounded-lg border border-slate-200 z-10 bg-[#AAD3DF]" style="background-color: #AAD3DF;"></div>
+                </div>
+
+                <!-- Route Map Legend -->
+                <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-[11px] text-slate-500 gap-3">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-midnight inline-block"></span>
+                            <span class="font-medium text-slate-700">Origin Port</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-royal inline-block ring-2 ring-blue-200"></span>
+                            <span class="font-medium text-slate-700">Verified Waypoint</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-coral-red inline-block"></span>
+                            <span class="font-medium text-slate-700">Exception Point</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-sage-green inline-block"></span>
+                            <span class="font-medium text-slate-700">Destination Port</span>
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-3 font-mono text-[10px]">
+                        <span class="text-royal font-semibold">&mdash; Completed Transit</span>
+                        <span class="text-slate-400 font-semibold">- - Pending Arrival</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Card (4 cols) -->
+            <div class="lg:col-span-4 bg-white rounded-xl border border-slate-200 shadow-card p-5 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-soft-blue"></span>
+                            <h3 class="font-heading font-extrabold text-sm text-midnight">
+                                Operational Weather Context (Live Observation)
+                            </h3>
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400">Open-Meteo</span>
+                    </div>
+
+                    <div id="weather-card-body">
+                        @if ($weather)
+                            <div class="p-4 rounded-xl bg-gradient-to-br from-cloud-white to-royal-50/30 border border-slate-200 space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                            Current Checkpoint Location
+                                        </div>
+                                        <div class="font-heading font-bold text-base text-midnight mt-0.5" id="weather-location-name">
+                                            {{ $currentLocation }}
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-heading font-extrabold text-3xl text-midnight font-mono" id="weather-temp">
+                                            {{ number_format((float) $weather['temperature_c'], 1) }}&deg;C
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-200/70 text-xs">
+                                    <div class="p-2.5 bg-white rounded-lg border border-slate-200">
+                                        <span class="text-[10px] uppercase font-semibold text-slate-400 block">Condition</span>
+                                        <span class="font-bold text-slate-800" id="weather-condition">{{ $weather['condition'] }}</span>
+                                    </div>
+
+                                    <div class="p-2.5 bg-white rounded-lg border border-slate-200">
+                                        <span class="text-[10px] uppercase font-semibold text-slate-400 block">Wind Speed</span>
+                                        <span class="font-mono font-bold text-slate-800" id="weather-wind">{{ number_format((float) $weather['wind_speed_kmh'], 1) }} km/h</span>
+                                    </div>
+                                </div>
+
+                                <div class="text-[10px] font-mono text-slate-400 text-right" id="weather-observed-at">
+                                    Observed at: {{ \Carbon\Carbon::parse($weather['observed_at'])->format('Y-m-d H:i') }} UTC
+                                </div>
+                            </div>
+                        @else
+                            <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500 space-y-2">
+                                <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"/>
+                                    </svg>
+                                </div>
+                                <div class="font-bold text-slate-700">Operational weather observation currently unavailable</div>
+                                <p class="text-[11px] text-slate-400">Weather feed will activate when coordinates are populated on latest milestone checkpoints.</p>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-400 leading-relaxed">
+                    Live meteorological observation provided strictly for operational route visibility and navigational context.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Main Two-Column Layout: Timeline & Exceptions -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
             <!-- Left / Main Column: Tracking Timeline & Cargo Items (8 cols) -->
@@ -188,11 +335,11 @@
                             </p>
                         </div>
                         <span class="text-xs font-mono text-slate-400">
-                            Total Milestones: <strong class="text-midnight">{{ $shipment->trackingEvents->count() }}</strong>
+                            Total Milestones: <strong class="text-midnight" id="timeline-milestones-count">{{ $shipment->trackingEvents->count() }}</strong>
                         </span>
                     </div>
 
-                    <ol class="relative border-s border-slate-200 ms-3 space-y-8">
+                    <ol class="relative border-s border-slate-200 ms-3 space-y-8" id="tracking-timeline-list">
                         @forelse ($shipment->trackingEvents as $event)
                             @php
                                 $isException = $event->event_type === 'EXCEPTION';
@@ -393,9 +540,35 @@
                             @endif
 
                             <div>
-                                <x-input-label for="location_name" :value="__('Checkpoint Location Name')" />
+                                <div class="flex items-center justify-between">
+                                    <x-input-label for="location_name" :value="__('Checkpoint Location Name')" />
+                                    <button type="button"
+                                            id="event-lookup-btn"
+                                            onclick="lookupEventCoordinates()"
+                                            class="text-[11px] font-semibold text-royal hover:underline inline-flex items-center gap-1">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                        </svg>
+                                        Lookup Coordinates
+                                    </button>
+                                </div>
                                 <x-text-input id="location_name" name="location_name" type="text" class="block w-full text-xs" required placeholder="e.g. Port of Singapore" :value="old('location_name')" />
                                 <x-input-error :messages="$errors->get('location_name')" class="mt-1" />
+                                <div id="event-lookup-feedback" class="text-[11px] mt-1 hidden"></div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <x-input-label for="latitude" :value="__('Latitude')" />
+                                    <x-text-input id="latitude" name="latitude" type="number" step="0.0000001" class="block w-full text-xs font-mono" placeholder="1.2644000" :value="old('latitude')" />
+                                    <x-input-error :messages="$errors->get('latitude')" class="mt-1" />
+                                </div>
+
+                                <div>
+                                    <x-input-label for="longitude" :value="__('Longitude')" />
+                                    <x-text-input id="longitude" name="longitude" type="number" step="0.0000001" class="block w-full text-xs font-mono" placeholder="103.8220000" :value="old('longitude')" />
+                                    <x-input-error :messages="$errors->get('longitude')" class="mt-1" />
+                                </div>
                             </div>
 
                             <div class="grid grid-cols-2 gap-3">
@@ -494,4 +667,347 @@
         </div>
 
     </div>
+
+    <!-- Leaflet.js Script & Map Initialization -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+        let map = null;
+        let mapLayers = [];
+        let autoRefreshInterval = null;
+
+        const shipmentMapDataUrl = "{{ route('shipments.map-data', $shipment) }}";
+
+        document.addEventListener('DOMContentLoaded', function () {
+            initRouteMap();
+
+            const autoToggle = document.getElementById('auto-refresh-toggle');
+            if (autoToggle) {
+                autoToggle.addEventListener('change', function () {
+                    if (this.checked) {
+                        autoRefreshInterval = setInterval(refreshLiveMap, 30000);
+                    } else if (autoRefreshInterval) {
+                        clearInterval(autoRefreshInterval);
+                        autoRefreshInterval = null;
+                    }
+                });
+            }
+        });
+
+        function createCustomPin(color, label, isPulsing = false) {
+            const pulseHtml = isPulsing 
+                ? `<span class="absolute -inset-1 rounded-full bg-blue-500 opacity-75 animate-ping"></span>` 
+                : '';
+
+            return L.divIcon({
+                className: 'custom-map-marker',
+                html: `
+                    <div class="relative flex items-center justify-center">
+                        ${pulseHtml}
+                        <div class="w-6 h-6 rounded-full flex items-center justify-center shadow-md border-2 border-white text-white font-bold text-[10px]" style="background-color: ${color};">
+                            ${label}
+                        </div>
+                    </div>
+                `,
+                iconSize: [24, 24],
+                iconAnchor: [12, 12],
+                popupAnchor: [0, -14],
+            });
+        }
+
+        async function initRouteMap() {
+            const mapContainer = document.getElementById('shipment-route-map');
+            if (!mapContainer) return;
+
+            map = L.map('shipment-route-map', {
+                scrollWheelZoom: false,
+                minZoom: 2,
+                maxZoom: 18,
+                maxBounds: [[-85, -180], [85, 180]],
+                maxBoundsViscosity: 1.0,
+                worldCopyJump: false,
+            });
+
+            // OpenStreetMap Tile Layer with visible attribution
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                minZoom: 2,
+                maxZoom: 18,
+                noWrap: true,
+                bounds: [[-85, -180], [85, 180]],
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+            }).addTo(map);
+
+            window.addEventListener('resize', () => {
+                if (map) {
+                    setTimeout(() => map.invalidateSize(), 200);
+                }
+            });
+
+            await refreshLiveMap();
+        }
+
+        async function refreshLiveMap() {
+            const refreshBtn = document.getElementById('refresh-map-btn');
+            const refreshIcon = document.getElementById('refresh-icon');
+
+            if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+            try {
+                const response = await fetch(shipmentMapDataUrl, {
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (!response.ok) throw new Error('Failed to load map data');
+
+                const data = await response.json();
+                renderMapData(data);
+                updateWeatherCard(data.weather, data.latest_position);
+            } catch (err) {
+                console.warn('Map refresh notice:', err);
+            } finally {
+                if (refreshIcon) {
+                    setTimeout(() => refreshIcon.classList.remove('animate-spin'), 600);
+                }
+            }
+        }
+
+        function renderMapData(data) {
+            if (!map) return;
+
+            // Clear previous markers and layers
+            mapLayers.forEach(layer => map.removeLayer(layer));
+            mapLayers = [];
+
+            const bounds = [];
+            const transitCoords = [];
+
+            // 1. Origin Marker (Midnight Navy #0B1F44)
+            if (data.origin && data.origin.latitude && data.origin.longitude) {
+                const originPt = [data.origin.latitude, data.origin.longitude];
+                bounds.push(originPt);
+                transitCoords.push(originPt);
+
+                const originMarker = L.marker(originPt, {
+                    icon: createCustomPin('#0B1F44', 'O')
+                }).addTo(map);
+
+                originMarker.bindPopup(`
+                    <div class="text-xs p-1">
+                        <div class="font-bold text-midnight font-mono uppercase">ORIGIN HUB</div>
+                        <div class="font-semibold text-slate-800">${data.origin.name} (${data.origin.code})</div>
+                        <div class="text-slate-500">${data.origin.country}</div>
+                        <div class="font-mono text-[10px] text-slate-400 mt-1">${data.origin.latitude.toFixed(4)}, ${data.origin.longitude.toFixed(4)}</div>
+                    </div>
+                `);
+
+                mapLayers.push(originMarker);
+            }
+
+            // 2. Waypoint Events (Chronological)
+            if (data.events && data.events.length > 0) {
+                data.events.forEach((ev, index) => {
+                    if (ev.latitude && ev.longitude) {
+                        const pt = [ev.latitude, ev.longitude];
+                        bounds.push(pt);
+                        transitCoords.push(pt);
+
+                        const isException = ev.is_exception;
+                        const markerColor = isException ? '#EF4444' : '#2563EB';
+                        const label = isException ? '!' : (index + 1);
+
+                        const marker = L.marker(pt, {
+                            icon: createCustomPin(markerColor, label)
+                        }).addTo(map);
+
+                        marker.bindPopup(`
+                            <div class="text-xs p-1 space-y-1">
+                                <div class="font-bold ${isException ? 'text-coral-red' : 'text-royal'} font-mono uppercase">
+                                    ${ev.event_type}
+                                </div>
+                                <div class="font-semibold text-slate-800">${ev.location_name}</div>
+                                <div class="text-slate-600 font-mono text-[10px]">Time: ${ev.event_timestamp} UTC</div>
+                                ${ev.description ? `<p class="text-slate-500 text-[11px] mt-1">${ev.description}</p>` : ''}
+                            </div>
+                        `);
+
+                        mapLayers.push(marker);
+                    }
+                });
+            }
+
+            // 3. Current / Latest Position Marker (Pulsing Royal Blue #2563EB)
+            if (data.latest_position && data.latest_position.latitude && data.latest_position.longitude) {
+                const latestPt = [data.latest_position.latitude, data.latest_position.longitude];
+                
+                const currentMarker = L.marker(latestPt, {
+                    icon: createCustomPin('#2563EB', '&bull;', true)
+                }).addTo(map);
+
+                currentMarker.bindPopup(`
+                    <div class="text-xs p-1">
+                        <div class="font-bold text-royal font-mono uppercase">LATEST POSITION</div>
+                        <div class="font-semibold text-slate-900">${data.latest_position.location_name}</div>
+                        <div class="text-slate-500 font-mono text-[10px]">Updated: ${data.latest_position.updated_at} UTC</div>
+                    </div>
+                `);
+
+                mapLayers.push(currentMarker);
+            }
+
+            // 4. Destination Marker (Sage Green #10B981)
+            let destPt = null;
+            if (data.destination && data.destination.latitude && data.destination.longitude) {
+                destPt = [data.destination.latitude, data.destination.longitude];
+                bounds.push(destPt);
+
+                const destMarker = L.marker(destPt, {
+                    icon: createCustomPin('#10B981', 'D')
+                }).addTo(map);
+
+                destMarker.bindPopup(`
+                    <div class="text-xs p-1">
+                        <div class="font-bold text-sage-green font-mono uppercase">DESTINATION HUB</div>
+                        <div class="font-semibold text-slate-800">${data.destination.name} (${data.destination.code})</div>
+                        <div class="text-slate-500">${data.destination.country}</div>
+                        <div class="font-mono text-[10px] text-slate-400 mt-1">${data.destination.latitude.toFixed(4)}, ${data.destination.longitude.toFixed(4)}</div>
+                    </div>
+                `);
+
+                mapLayers.push(destMarker);
+            }
+
+            // 5. Solid Line: Completed Transit
+            if (transitCoords.length >= 2) {
+                const completedPolyline = L.polyline(transitCoords, {
+                    color: '#2563EB',
+                    weight: 3.5,
+                    opacity: 0.85,
+                    lineJoin: 'round'
+                }).addTo(map);
+
+                mapLayers.push(completedPolyline);
+            }
+
+            // 6. Dashed Line: Pending Path to Destination (if not DELIVERED)
+            if (data.shipment.current_status !== 'DELIVERED' && destPt && transitCoords.length > 0) {
+                const lastCoord = transitCoords[transitCoords.length - 1];
+                const pendingPolyline = L.polyline([lastCoord, destPt], {
+                    color: '#64748B',
+                    weight: 2.5,
+                    dashArray: '6, 8',
+                    opacity: 0.7
+                }).addTo(map);
+
+                mapLayers.push(pendingPolyline);
+            }
+
+            // Fit map bounds cleanly
+            if (bounds.length > 0) {
+                map.fitBounds(bounds, { padding: [50, 50], maxZoom: 6 });
+            }
+
+            setTimeout(() => {
+                if (map) map.invalidateSize();
+            }, 200);
+        }
+
+        function updateWeatherCard(weather, latestPos) {
+            const cardBody = document.getElementById('weather-card-body');
+            if (!cardBody) return;
+
+            if (weather) {
+                cardBody.innerHTML = `
+                    <div class="p-4 rounded-xl bg-gradient-to-br from-cloud-white to-royal-50/30 border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                    Current Checkpoint Location
+                                </div>
+                                <div class="font-heading font-bold text-base text-midnight mt-0.5">
+                                    ${latestPos?.location_name ?? 'Transit Hub'}
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-heading font-extrabold text-3xl text-midnight font-mono">
+                                    ${weather.temperature_c.toFixed(1)}&deg;C
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-200/70 text-xs">
+                            <div class="p-2.5 bg-white rounded-lg border border-slate-200">
+                                <span class="text-[10px] uppercase font-semibold text-slate-400 block">Condition</span>
+                                <span class="font-bold text-slate-800">${weather.condition}</span>
+                            </div>
+
+                            <div class="p-2.5 bg-white rounded-lg border border-slate-200">
+                                <span class="text-[10px] uppercase font-semibold text-slate-400 block">Wind Speed</span>
+                                <span class="font-mono font-bold text-slate-800">${weather.wind_speed_kmh.toFixed(1)} km/h</span>
+                            </div>
+                        </div>
+
+                        <div class="text-[10px] font-mono text-slate-400 text-right">
+                            Observed: ${weather.observed_at ? weather.observed_at.substring(0, 16).replace('T', ' ') : 'Live'} UTC
+                        </div>
+                    </div>
+                `;
+            } else {
+                cardBody.innerHTML = `
+                    <div class="p-6 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-500 space-y-2">
+                        <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"/>
+                            </svg>
+                        </div>
+                        <div class="font-bold text-slate-700">Operational weather observation currently unavailable</div>
+                        <p class="text-[11px] text-slate-400">Weather feed will activate when coordinates are populated on latest milestone checkpoints.</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function lookupEventCoordinates() {
+            const locInput = document.getElementById('location_name');
+            const feedback = document.getElementById('event-lookup-feedback');
+            const btn = document.getElementById('event-lookup-btn');
+
+            let query = locInput.value.replace(/^port\s+of\s+/i, '').trim();
+            if (!query) {
+                alert('Please enter a location name to search coordinates.');
+                locInput.focus();
+                return;
+            }
+
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+            feedback.className = 'text-[11px] mt-1 text-slate-500 font-medium block';
+            feedback.innerText = 'Searching coordinates via Open-Meteo...';
+
+            try {
+                const response = await fetch(`/internal/geocode?q=${encodeURIComponent(query)}`, {
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (!response.ok) throw new Error('Network error');
+
+                const data = await response.json();
+                if (data.results && data.results.length > 0) {
+                    const match = data.results[0];
+                    document.getElementById('latitude').value = match.latitude.toFixed(7);
+                    document.getElementById('longitude').value = match.longitude.toFixed(7);
+
+                    feedback.className = 'text-[11px] mt-1 text-sage-green font-semibold block';
+                    feedback.innerText = `✓ Coordinates set: ${match.display} (${match.latitude.toFixed(4)}, ${match.longitude.toFixed(4)})`;
+                } else {
+                    feedback.className = 'text-[11px] mt-1 text-amber-600 font-medium block';
+                    feedback.innerText = `No coordinates found for "${query}". Please enter city or coordinates manually.`;
+                }
+            } catch (err) {
+                feedback.className = 'text-[11px] mt-1 text-coral-red font-medium block';
+                feedback.innerText = 'Geocoding service unavailable.';
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+            }
+        }
+    </script>
 </x-app-layout>
