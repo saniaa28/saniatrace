@@ -1,59 +1,278 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SaniaTrace — Global Shipment Visibility & Tracking Platform
+> *"Track. Monitor. Deliver."* — *Your Cargo Journey, Connected.*
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+![SaniaTrace Platform Status](https://img.shields.io/badge/Platform-SaniaTrace-0B1F44?style=for-the-badge)
+![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![PHPUnit](https://img.shields.io/badge/Tests-78%20Passed%20(787%20Assertions)-10B981?style=for-the-badge)
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 1. Executive Summary & Problem Statement
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Global ocean freight supply chains are plagued by fragmented communication, opaque milestone tracking, unstandardized ETA calculation, and lack of real-time environmental context. Consignees and logistics operators routinely suffer from:
+1. **Unpredictable Delays:** Congestion at major transshipment hubs (e.g., Singapore, Rotterdam) and strict destination customs holds frequently delay vessels without deterministic impact calculations.
+2. **Data Isolation & Security Risks:** Weak role-based access control (RBAC) often leads to unauthorized access between competing customers or dangerous manual database overwrites.
+3. **Auditability & Integrity Gaps:** Milestone updates frequently suffer from retroactive timestamp tampering, and critical terminal state changes are executed without an immutable audit trail.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### The Solution: SaniaTrace
+**SaniaTrace** is an enterprise-grade international logistics and shipment visibility platform engineered with a strict layered architecture in Laravel 12. It provides end-to-end consignment tracking, deterministic delay and ETA classification engines, interactive geographical mapping with live marine weather telemetry, role-aware analytics dashboards, and an automated Laravel Sanctum REST API.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 2. Core Features & Scenario Configuration
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Configurable Primary Scenario
+SaniaTrace is pre-configured for high-volume intercontinental maritime trade lanes:
+- **Primary Trade Lane:** `Southeast Asia -> Europe` (Ports of Tanjung Priok `IDJKT`, Singapore `SGSIN`, Rotterdam `NLRTM`, Hamburg `DEHAM`, Antwerp `BEANR`).
+- **Configurable SLA Threshold:** `12 hours` tolerance before delayed status escalation.
+- **Primary Exception Focus:** `CUSTOMS_HOLD` and `PORT_CONGESTION` management with structured resolution workflows.
+- **Primary Performance KPI:** `On-Time Delivery Rate` and carrier transit reliability benchmarks.
 
-## Laravel Sponsors
+Configuration values are centrally declared in `config/cargotrace.php` and customizable via `.env`:
+```dotenv
+CARGOTRACE_DELAY_THRESHOLD_HOURS=12
+CARGOTRACE_PRIMARY_ROUTE="Southeast Asia -> Europe"
+CARGOTRACE_PRIMARY_EXCEPTION=CUSTOMS_HOLD
+CARGOTRACE_PRIMARY_KPI="On-Time Delivery Rate"
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Key Platform Capabilities
+- **Strict Role-Based Access Control (RBAC):** Three distinct roles (`admin`, `operator`, `customer`) enforced at both HTTP middleware and Eloquent policy levels. Customers are strictly isolated to their own consignments across Web and REST APIs.
+- **Append-Only Chronological Milestone Timeline:** Prevents retroactive event tampering with strict temporal progression validation (`ORDER_CREATED -> BOOKED -> PICKED_UP -> IN_TRANSIT -> DELIVERED`). Terminal status changes require explicit administrator override.
+- **Deterministic ETA & Delay Engine:** Automatically calculates variance between `expected_arrival` and `estimated_arrival`, categorizing severity (`LOW` 0–6h, `MEDIUM` >6–24h, `HIGH` >24h) and evaluating platform tolerance thresholds.
+- **Exception Lifecycle Management:** Formal incident reporting (`OPEN -> INVESTIGATING -> RESOLVED`) with resolution tracking, customer notifications, and automated milestone logging.
+- **Interactive Geospatial Visualization:** High-performance Leaflet.js interactive maps for individual shipments and global fleet overview with OpenStreetMap ocean styling and coordinate bounding.
+- **External API Integrations:** Zero-failure client adapters for Open-Meteo Geocoding (resolving ports to coordinates) and Open-Meteo Live Marine Weather (air temperature, wind speed, weather conditions).
+- **Executive Analytics & Operational Reports:** Chart.js doughnut and bar charts for consignment metrics, SLA compliance reporting, and streaming UTF-8 BOM CSV exports.
+- **Headless REST API:** Complete Laravel Sanctum token-authenticated RESTful API with automated Postman Collection v2.1.
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 3. Technology Stack & External Services
 
-## Contributing
+| Layer | Technologies & Services |
+|---|---|
+| **Backend Framework** | Laravel 12 (PHP 8.2+) |
+| **Authentication & Tokens** | Laravel Breeze & Laravel Sanctum |
+| **Frontend & UI System** | Blade, Tailwind CSS v4, Alpine.js, Chart.js 4.4 |
+| **Mapping & Geospatial** | Leaflet.js 1.9.4 & OpenStreetMap (OSM) Tiles |
+| **External Weather API** | Open-Meteo Live Marine Weather Forecast API |
+| **External Geocoding API** | Open-Meteo Geocoding API |
+| **Database & ORM** | MySQL 8.0 with Eloquent ORM |
+| **Build & Asset Bundler** | Vite 7.3 |
+| **Testing & Quality** | PHPUnit 11 (78 Feature & Unit Tests, 787 Assertions) |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## 4. Layered Architecture Overview
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+SaniaTrace enforces strict separation of concerns through a six-tier architecture:
+```
+[ Web Browser (Blade + Tailwind) ]  <--->  [ REST API Client (Sanctum Bearer) ]
+                          │                                   │
+                          ▼                                   ▼
+                  [ HTTP Routes (routes/web.php & routes/api.php) ]
+                                          │
+                                          ▼
+                      [ Role & Authentication Middleware ]
+                        (auth, auth:sanctum, role:admin,operator)
+                                          │
+                                          ▼
+                         [ FormRequest Validation Layer ]
+                        (StoreShipment, StoreTracking, etc.)
+                                          │
+                                          ▼
+                        [ Controllers & Eloquent Policies ]
+                      (ShipmentController, UserPolicy, etc.)
+                                          │
+                                          ▼
+                                [ Service Layer ]
+            ┌───────────────────┬───────────────────┬───────────────────┐
+            ▼                   ▼                   ▼                   ▼
+    [ ShipmentService ]  [ TrackingService ]  [ EtaService ]  [ ExceptionService ]
+            │                   │                   │                   │
+            └───────────────────┴───────────────────┴───────────────────┘
+                                          │
+                    ┌─────────────────────┴─────────────────────┐
+                    ▼                                           ▼
+         [ External API Adapters ]                     [ Eloquent Models ]
+        (GeocodingService, WeatherService)             (9 Relational Tables)
+                                                                │
+                                                                ▼
+                                                        [ MySQL Database ]
+```
 
-## Security Vulnerabilities
+Detailed architectural blueprints and sequence flowcharts are available in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## 5. Local Installation & Setup Guide
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### System Prerequisites
+- PHP 8.2 or higher (with `pdo_mysql`, `curl`, `mbstring`, `openssl` extensions enabled)
+- Composer 2.x
+- Node.js 18+ and npm
+- MySQL Server 8.0 or MariaDB 10.4+
+
+### Step-by-Step Installation
+
+1. **Clone the repository and enter directory:**
+   ```bash
+   git clone https://github.com/your-username/cargotrace.git
+   cd cargotrace
+   ```
+
+2. **Install PHP dependencies:**
+   ```bash
+   composer install
+   ```
+
+3. **Install JavaScript dependencies:**
+   ```bash
+   npm install
+   ```
+
+4. **Configure Environment File:**
+   ```bash
+   copy .env.example .env
+   php artisan key:generate
+   ```
+
+5. **Configure Database Connection in `.env`:**
+   ```dotenv
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=cargotrace
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+   *(Ensure the `cargotrace` database is created on your local MySQL server).*
+
+6. **Run Database Migrations & Comprehensive Seeders:**
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+   *This populates the 9-table schema with realistic carriers (Maersk, MSC, CMA CGM, Hapag-Lloyd, Evergreen), international sea hubs (Jakarta, Singapore, Rotterdam, Hamburg, Antwerp), 6 intercontinental consignments, chronological tracking milestones, and operational exceptions.*
+
+7. **Compile Frontend Assets:**
+   ```bash
+   npm run build
+   ```
+
+8. **Start the Local Development Server:**
+   ```bash
+   php artisan serve
+   ```
+   Access the web application at **`http://127.0.0.1:8000`**.
+
+---
+
+## 6. Pre-Seeded Demonstration Accounts
+
+All pre-seeded test accounts use the standard password: **`password`**.
+
+| Role | Email Address | Access Level & Scope |
+|---|---|---|
+| **System Administrator** | `admin@saniatrace.test` | Full system access: User management, master data CRUD, audit logs, shipment deletion, admin status override. |
+| **Logistics Operator** | `operator@saniatrace.test` | Operations access: Shipment management, appending milestones, reporting and resolving exceptions, global map. |
+| **Customer (Primary)** | `customer@saniatrace.test` | Customer portal: Scoped strictly to viewing and tracking own consignments (Nusantara Global Trading). |
+| **Customer (Secondary)** | `customer2@saniatrace.test` | Customer portal: Scoped strictly to viewing and tracking own consignments (Apex Pacific Imports). |
+
+*Note: For backward compatibility with earlier project evaluation scripts, `admin@cargotrace.test`, `operator@cargotrace.test`, `customer@cargotrace.test`, and `customer2@cargotrace.test` are also pre-seeded with identical passwords.*
+
+---
+
+## 7. Automated Testing & Verification
+
+SaniaTrace features comprehensive automated test coverage covering database schema integrity, RBAC policies, deterministic delay engines, Leaflet map data feeds, and Sanctum REST API endpoints.
+
+### Execute Automated Test Suite
+```bash
+php artisan test
+```
+
+### Test Suite Summary
+```text
+   PASS  Tests\Unit\ExampleTest
+   PASS  Tests\Feature\Auth\AuthenticationTest (4)
+   PASS  Tests\Feature\Auth\EmailVerificationTest (3)
+   PASS  Tests\Feature\Auth\PasswordConfirmationTest (3)
+   PASS  Tests\Feature\Auth\PasswordResetTest (4)
+   PASS  Tests\Feature\Auth\PasswordUpdateTest (2)
+   PASS  Tests\Feature\Auth\RegistrationTest (2)
+   PASS  Tests\Feature\ExampleTest (1)
+   PASS  Tests\Feature\FinalAuthAndRbacTest (4)
+   PASS  Tests\Feature\FinalShipmentLifecycleAndEtaApiTest (6)
+   PASS  Tests\Feature\GlobalFleetMapTest (6)
+   PASS  Tests\Feature\PhaseFiveComprehensiveTest (8)
+   PASS  Tests\Feature\PhaseFourMapAndExternalApiTest (8)
+   PASS  Tests\Feature\PhaseOneSchemaAndAuthTest (4)
+   PASS  Tests\Feature\PhaseThreeSaniaTraceBrandingAndPublicTrackingTest (7)
+   PASS  Tests\Feature\PhaseThreeTrackingAndEtaEngineTest (4)
+   PASS  Tests\Feature\PhaseTwoServiceAndPoliciesTest (6)
+   PASS  Tests\Feature\ProfileTest (5)
+
+  Tests:    78 passed (787 assertions)
+  Duration: ~7.5 seconds
+```
+
+---
+
+## 8. REST API & Postman Collection
+
+SaniaTrace provides a complete Sanctum token-authenticated REST API. A ready-to-import Postman Collection v2.1 is located at:
+📁 [`docs/SaniaTrace.postman_collection.json`](docs/SaniaTrace.postman_collection.json)
+
+### Importing & Testing with Postman
+1. Open **Postman** -> Click **Import** -> Select `docs/SaniaTrace.postman_collection.json`.
+2. The collection variable `{{base_url}}` defaults to `http://127.0.0.1:8000`.
+3. Execute **`1. Authentication -> Login (Admin)`** or **`Login (Customer)`**. The collection test script automatically extracts the `access_token` and sets `{{token}}` for all subsequent requests.
+4. Execute protected shipment CRUD, milestone tracking, and exception management requests.
+
+---
+
+## 9. Production Deployment Checklist
+
+When deploying SaniaTrace to a production Linux/VPS environment:
+
+1. **Environment Configuration:**
+   - Ensure `APP_ENV=production` and `APP_DEBUG=false` in `.env`.
+   - Generate secure app key: `php artisan key:generate --force`.
+2. **Optimize Performance:**
+   ```bash
+   php artisan config:cache
+   php artisan route:cache
+   php artisan view:cache
+   composer install --optimize-autoloader --no-dev
+   npm run build
+   ```
+3. **Storage & Security Permissions:**
+   - Run `php artisan storage:link`.
+   - Set ownership and permissions: `chown -R www-data:www-data storage bootstrap/cache` and `chmod -R 775 storage bootstrap/cache`.
+4. **Queue & Cron Workers:**
+   - Configure Supervisor or systemd for asynchronous queued notification workers (`php artisan queue:work`).
+
+---
+
+## 10. Known Limitations & Future Work
+
+- **Live Vessel AIS Telemetry:** Current geographic positioning is derived from the latest verified port or checkpoint tracking milestone. Future iterations can integrate live satellite AIS transponder feeds (e.g., MarineTraffic or Spire API).
+- **Automated Weather Alerts:** Real-time push notifications when severe weather (e.g., Beaufort scale 8+ gales or monsoons) intersects a vessel's active voyage corridor.
+- **Multi-Factor Authentication (MFA):** Implementation of Time-based One-Time Password (TOTP) authenticator app support for privileged administrator and operator accounts.
+
+---
+
+## 11. Attribution & Technical Credits
+
+- **[Laravel Framework](https://laravel.com/)** by Taylor Otwell & the Laravel Team.
+- **[Tailwind CSS](https://tailwindcss.com/)** by Adam Wathan & Tailwind Labs.
+- **[Leaflet.js](https://leafletjs.com/)** by Volodymyr Agafonkin.
+- **[OpenStreetMap](https://www.openstreetmap.org/)** &copy; OpenStreetMap contributors under ODbL.
+- **[Open-Meteo](https://open-meteo.com/)** for open-access Marine Weather & Geocoding APIs.
+- **[Chart.js](https://www.chartjs.org/)** for open-source responsive HTML5 charts.
+
+---
+&copy; 2026 **SaniaTrace** &bull; Global Shipment Visibility & Tracking Platform &bull; Web Programming 2 Final Project Deliverable

@@ -128,7 +128,12 @@ class ShipmentApiController extends Controller
      */
     public function update(UpdateShipmentRequest $request, Shipment $shipment): ShipmentResource
     {
-        $updated = $this->shipmentService->updateShipment($shipment, $request->validated(), $request->user());
+        $updated = $this->shipmentService->updateShipment(
+            $shipment,
+            $request->validated(),
+            $request->user(),
+            $request->boolean('admin_override')
+        );
         $updated->load(['customer', 'carrier', 'originLocation', 'destinationLocation', 'items']);
 
         return new ShipmentResource($updated);
