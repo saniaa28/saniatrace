@@ -234,7 +234,20 @@ SaniaTrace provides a complete Sanctum token-authenticated REST API. A ready-to-
 
 ---
 
-## 9. Production Deployment Checklist
+## 9. Platform Screenshots & Visual Interface
+
+| Interface | Description | Preview |
+|---|---|---|
+| **Public Landing Page** | Public portal with instant tracking lookup and enterprise value proposition. | ![Landing Page](docs/screenshots/01_landing_page.png) |
+| **Public Tracking Result** | Real-time milestone stepper, transit checkpoints, and carrier details without leaking customer privacy. | ![Public Tracking](docs/screenshots/02_public_tracking.png) |
+| **Operations Analytics Dashboard** | Real-time operational KPI cards, Chart.js status distribution, and monthly trend visualization. | ![Dashboard](docs/screenshots/04_dashboard.png) |
+| **Shipment Show & Leaflet Map** | High-performance interactive geospatial routing, live Open-Meteo weather telemetry, and chronological audit timeline. | ![Shipment Show](docs/screenshots/06_shipment_detail.png) |
+| **Global Fleet Ocean Map** | Multi-vessel visibility across international trade corridors with status-based filtering. | ![Global Fleet Map](docs/screenshots/07_global_fleet_map.png) |
+| **Operational & SLA Reports** | Consignment exception breakdown, delivery performance rates, and streaming CSV export. | ![Reports](docs/screenshots/08_reports.png) |
+
+---
+
+## 10. Production Deployment Checklist
 
 When deploying SaniaTrace to a production Linux/VPS environment:
 
@@ -257,7 +270,7 @@ When deploying SaniaTrace to a production Linux/VPS environment:
 
 ---
 
-## 10. Known Limitations & Future Work
+## 11. Known Limitations & Future Work
 
 - **Live Vessel AIS Telemetry:** Current geographic positioning is derived from the latest verified port or checkpoint tracking milestone. Future iterations can integrate live satellite AIS transponder feeds (e.g., MarineTraffic or Spire API).
 - **Automated Weather Alerts:** Real-time push notifications when severe weather (e.g., Beaufort scale 8+ gales or monsoons) intersects a vessel's active voyage corridor.
@@ -265,7 +278,7 @@ When deploying SaniaTrace to a production Linux/VPS environment:
 
 ---
 
-## 11. Attribution & Technical Credits
+## 12. Attribution & Technical Credits
 
 - **[Laravel Framework](https://laravel.com/)** by Taylor Otwell & the Laravel Team.
 - **[Tailwind CSS](https://tailwindcss.com/)** by Adam Wathan & Tailwind Labs.
