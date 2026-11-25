@@ -172,7 +172,7 @@
                         <span class="font-medium text-slate-700">In Transit / On Schedule</span>
                     </span>
                     <span class="inline-flex items-center gap-1.5">
-                        <span class="w-3 h-3 rounded-full bg-warning-amber inline-block ring-2 ring-amber-100"></span>
+                        <span class="w-3 h-3 rounded-full bg-warning-amber inline-block ring-2 ring-amber-100 animate-pulse"></span>
                         <span class="font-medium text-slate-700">Delayed (+Hours)</span>
                     </span>
                     <span class="inline-flex items-center gap-1.5">
@@ -373,16 +373,25 @@
                 const latLng = [pos.latitude, pos.longitude];
                 bounds.push(latLng);
 
-                // Symbol indicator
+                // Symbol indicator & dynamic color
+                let markerColor = shipment.color;
                 let symbol = '&bull;';
-                if (shipment.category === 'exception') symbol = '!';
-                else if (shipment.category === 'delivered') symbol = '&#10003;';
-                else if (shipment.category === 'delayed') symbol = '&#9888;';
+                if (currentFilter === 'delayed') {
+                    markerColor = '#F59E0B';
+                    symbol = '&#9888;';
+                } else if (currentFilter === 'exception') {
+                    markerColor = '#EF4444';
+                    symbol = '!';
+                } else {
+                    if (shipment.category === 'exception') symbol = '!';
+                    else if (shipment.category === 'delivered') symbol = '&#10003;';
+                    else if (shipment.category === 'delayed') symbol = '&#9888;';
+                }
 
-                const isPulsing = shipment.category === 'exception' || shipment.category === 'in_transit';
+                const isPulsing = shipment.category === 'exception' || shipment.category === 'delayed';
 
                 const marker = L.marker(latLng, {
-                    icon: createFleetPin(shipment.color, symbol, isPulsing)
+                    icon: createFleetPin(markerColor, symbol, isPulsing)
                 });
 
                 // Status badge styling

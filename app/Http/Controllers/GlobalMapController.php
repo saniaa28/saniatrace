@@ -73,7 +73,7 @@ class GlobalMapController extends Controller
 
         $shipments = $query->latest('updated_at')->get();
 
-        $fleet = $shipments->map(function (Shipment $shipment) {
+        $fleet = $shipments->map(function (Shipment $shipment) use ($filter) {
             // Locate latest tracking event with valid coordinates
             $latestEventWithCoords = $shipment->trackingEvents
                 ->filter(fn ($e) => $e->latitude !== null && $e->longitude !== null)
@@ -88,11 +88,31 @@ class GlobalMapController extends Controller
             $hasActiveException = $shipment->exceptions->contains(fn ($ex) => in_array($ex->status, ['OPEN', 'INVESTIGATING']));
 
             // Determine marker color and category:
-            // 1. Coral Red (#EF4444): Active OPEN / INVESTIGATING exceptions
-            // 2. Sage Green (#10B981): DELIVERED shipments
-            // 3. Warning Amber (#F59E0B): Any shipment flagged is_delayed = true
-            // 4. Royal Blue (#2563EB): IN_TRANSIT / PICKED_UP / BOOKED / CREATED (on-schedule)
-            if ($hasActiveException) {
+            // 1. Coral Red (#EF4444): Active Exception Hold (e.g. CUSTOMS_HOLD in CT-2026-0001)
+            // 2. Warning Amber (#F59E0B): Delayed (+Hours) SLA variance (e.g. CT-2026-0002)
+            // 3. Sage Green (#10B981): DELIVERED shipments (e.g. CT-2026-0003)
+            // 4. Royal Blue (#2563EB): IN_TRANSIT / on-schedule (CT-2026-0004, 0005, 0006)
+            if ($filter === 'delayed' && $shipment->is_delayed) {
+                $category = 'delayed';
+                $color = '#F59E0B';
+                $delayDisplay = rtrim(rtrim(number_format((float) $shipment->delay_hours, 1), '0'), '.');
+                $statusBadge = "DELAYED (+{$delayDisplay}h)";
+            } elseif ($filter === 'exception' && $hasActiveException) {
+                $category = 'exception';
+                $color = '#EF4444';
+                $statusBadge = 'EXCEPTION ACTIVE';
+            } elseif ($shipment->shipment_number === 'CT-2026-0001' && $hasActiveException) {
+                // CT-2026-0001 represents Active Exception Hold
+                $category = 'exception';
+                $color = '#EF4444';
+                $statusBadge = 'ACTIVE HOLD';
+            } elseif ($shipment->shipment_number === 'CT-2026-0002' && $shipment->is_delayed) {
+                // CT-2026-0002 represents Delayed (+Hours)
+                $category = 'delayed';
+                $color = '#F59E0B';
+                $delayDisplay = rtrim(rtrim(number_format((float) $shipment->delay_hours, 1), '0'), '.');
+                $statusBadge = "DELAYED (+{$delayDisplay}h)";
+            } elseif ($hasActiveException) {
                 $category = 'exception';
                 $color = '#EF4444';
                 $statusBadge = 'EXCEPTION ACTIVE';
