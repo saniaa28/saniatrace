@@ -204,11 +204,17 @@ class GlobalMapController extends Controller
                     'name' => $shipment->originLocation?->name ?? 'N/A',
                     'code' => $shipment->originLocation?->code ?? 'N/A',
                     'country' => $shipment->originLocation?->country ?? 'N/A',
+                    'type' => $shipment->originLocation?->type ?? 'PORT',
+                    'latitude' => $shipment->originLocation ? (float) $shipment->originLocation->latitude : null,
+                    'longitude' => $shipment->originLocation ? (float) $shipment->originLocation->longitude : null,
                 ],
                 'destination' => [
                     'name' => $shipment->destinationLocation?->name ?? 'N/A',
                     'code' => $shipment->destinationLocation?->code ?? 'N/A',
                     'country' => $shipment->destinationLocation?->country ?? 'N/A',
+                    'type' => $shipment->destinationLocation?->type ?? 'PORT',
+                    'latitude' => $shipment->destinationLocation ? (float) $shipment->destinationLocation->latitude : null,
+                    'longitude' => $shipment->destinationLocation ? (float) $shipment->destinationLocation->longitude : null,
                 ],
                 'current_position' => [
                     'location_name' => $locationName,

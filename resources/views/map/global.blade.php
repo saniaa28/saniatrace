@@ -242,19 +242,32 @@
                     </span>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium border-t sm:border-t-0 sm:border-l border-slate-200 pt-2 sm:pt-0 sm:pl-4">
-                    <span class="inline-flex items-center gap-1 text-slate-700 font-semibold">
-                        <span class="text-sm">⚓</span>
-                        <span>Laut (Kapal)</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1 text-slate-700 font-semibold">
-                        <span class="text-sm">✈️</span>
-                        <span>Udara (Pesawat)</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1 text-slate-700 font-semibold">
-                        <span class="text-sm">🚛</span>
-                        <span>Darat (Truk & Kereta)</span>
-                    </span>
+                <div class="flex flex-wrap items-center gap-4 text-[11px] font-medium border-t sm:border-t-0 sm:border-l border-slate-200 pt-2 sm:pt-0 sm:pl-4">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center gap-1 text-slate-700 font-semibold">
+                            <span class="text-sm">⚓</span>
+                            <span>Laut</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 text-slate-700 font-semibold">
+                            <span class="text-sm">✈️</span>
+                            <span>Udara</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 text-slate-700 font-semibold">
+                            <span class="text-sm">🚛</span>
+                            <span>Darat</span>
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-3 border-l border-slate-200 pl-3">
+                        <span class="inline-flex items-center gap-1.5 text-slate-700 font-semibold" title="Rute yang telah dilalui armada">
+                            <span class="w-4 h-1 bg-emerald-500 rounded-full inline-block"></span>
+                            <span>Sudah Ditempuh</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-slate-700 font-semibold" title="Estimasi rute berikutnya menuju tujuan">
+                            <span class="w-4 border-b-2 border-dashed border-slate-400 inline-block"></span>
+                            <span>Menuju Tujuan</span>
+                        </span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -526,26 +539,76 @@
 
                 const isPulsing = shipment.category === 'exception' || shipment.category === 'delayed' || shipment.category === 'in_transit';
 
-                // Draw corridor route lines between origin and destination
-                if (shipment.origin && shipment.origin.latitude && shipment.destination && shipment.destination.latitude) {
+                // Draw corridor route lines between origin, current vehicle position, and destination
+                if (shipment.origin && shipment.origin.latitude !== null && shipment.destination && shipment.destination.latitude !== null) {
                     const originPt = [shipment.origin.latitude, shipment.origin.longitude];
                     const destPt = [shipment.destination.latitude, shipment.destination.longitude];
                     
-                    let routeColor = '#38BDF8';
-                    if (shipment.transport_mode === 'OCEAN') routeColor = '#34D399';
-                    else if (shipment.transport_mode === 'LAND') routeColor = '#FBBF24';
+                    let solidRouteColor = '#38BDF8'; // Udara: Sky blue
+                    let dashedRouteColor = '#BAE6FD';
+                    if (shipment.transport_mode === 'OCEAN') {
+                        solidRouteColor = '#10B981'; // Laut: Emerald
+                        dashedRouteColor = '#6EE7B7';
+                    } else if (shipment.transport_mode === 'LAND') {
+                        solidRouteColor = '#F59E0B'; // Darat: Amber/Gold
+                        dashedRouteColor = '#FDE68A';
+                    }
 
-                    if (shipment.category === 'delayed') routeColor = '#F59E0B';
-                    if (shipment.category === 'exception') routeColor = '#EF4444';
+                    if (shipment.category === 'delayed') {
+                        solidRouteColor = '#F97316';
+                        dashedRouteColor = '#FED7AA';
+                    } else if (shipment.category === 'exception') {
+                        solidRouteColor = '#EF4444';
+                        dashedRouteColor = '#FECACA';
+                    }
 
-                    const lineCoords = [originPt, latLng, destPt];
-                    L.polyline(lineCoords, {
-                        color: routeColor,
-                        weight: 2,
-                        opacity: 0.65,
-                        dashArray: shipment.transport_mode === 'AIR' ? '6, 8' : null,
-                        smoothFactor: 1.5,
+                    const isDelivered = shipment.current_status === 'DELIVERED';
+
+                    // 1. SOLID LINE: Completed Transit from Origin to Current Vehicle Position
+                    L.polyline([originPt, latLng], {
+                        color: solidRouteColor,
+                        weight: 3.5,
+                        opacity: 0.9,
+                        lineCap: 'round',
+                        lineJoin: 'round',
+                        smoothFactor: 1.0,
                     }).addTo(routesLayer);
+
+                    // 2. DASHED LINE: Projected Transit from Current Vehicle Position to Destination (if not DELIVERED)
+                    if (!isDelivered) {
+                        L.polyline([latLng, destPt], {
+                            color: dashedRouteColor,
+                            weight: 2.5,
+                            opacity: 0.85,
+                            dashArray: '6, 8',
+                            lineCap: 'round',
+                            smoothFactor: 1.0,
+                        }).addTo(routesLayer);
+                    }
+
+                    // 3. Origin Hub Node (Circular terminal pin)
+                    const originNode = L.circleMarker(originPt, {
+                        radius: 5.5,
+                        fillColor: '#0B1F44',
+                        color: '#FFFFFF',
+                        weight: 2,
+                        opacity: 1,
+                        fillOpacity: 1
+                    });
+                    originNode.bindTooltip(`<b>Asal:</b> ${shipment.origin.name} (${shipment.origin.code})`, { direction: 'top' });
+                    routesLayer.addLayer(originNode);
+
+                    // 4. Destination Hub Node (Circular terminal pin)
+                    const destNode = L.circleMarker(destPt, {
+                        radius: 5.5,
+                        fillColor: isDelivered ? '#10B981' : '#047857',
+                        color: '#FFFFFF',
+                        weight: 2,
+                        opacity: 1,
+                        fillOpacity: 1
+                    });
+                    destNode.bindTooltip(`<b>Tujuan:</b> ${shipment.destination.name} (${shipment.destination.code})`, { direction: 'top' });
+                    routesLayer.addLayer(destNode);
                 }
 
                 const marker = L.marker(latLng, {
@@ -571,8 +634,9 @@
                     badgeBorder = '#FDE68A';
                 }
 
+                const isDelivered = shipment.current_status === 'DELIVERED';
                 const popupHtml = `
-                    <div class="p-1 space-y-2.5 min-w-[270px] font-sans">
+                    <div class="p-1 space-y-2.5 min-w-[280px] font-sans">
                         <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
                             <div>
                                 <span class="font-mono font-extrabold text-sm text-midnight">${shipment.shipment_number}</span>
@@ -587,30 +651,56 @@
                             </span>
                         </div>
 
-                        <div class="space-y-1.5 text-xs">
+                        <div class="space-y-2 text-xs">
                             <div class="flex items-center justify-between text-slate-500 text-[11px]">
                                 <span class="text-slate-400">Armada / Carrier:</span>
                                 <span class="font-semibold text-slate-800">${shipment.carrier.name} (${shipment.carrier.code})</span>
                             </div>
 
                             <div class="text-[11px]">
-                                <span class="text-slate-400 text-[10px] uppercase font-bold block">Corridor</span>
-                                <span class="font-semibold text-slate-800">${shipment.origin.name} (${shipment.origin.code}) &rarr; ${shipment.destination.name} (${shipment.destination.code})</span>
+                                <span class="text-slate-400 text-[10px] uppercase font-bold block mb-1">Koridor Perjalanan</span>
+                                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200/80">
+                                    <div class="text-left">
+                                        <div class="text-[9px] uppercase font-bold text-slate-400">Titik Asal</div>
+                                        <div class="font-bold text-slate-800 text-[11px]">${shipment.origin.code}</div>
+                                        <div class="text-[9px] text-slate-500 truncate max-w-[90px]">${shipment.origin.name}</div>
+                                    </div>
+                                    <div class="flex flex-col items-center px-1">
+                                        <span class="text-slate-400 text-xs">&rarr;</span>
+                                        <span class="text-[9px] font-semibold text-royal">${isDelivered ? 'Tiba' : 'In Transit'}</span>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="text-[9px] uppercase font-bold text-slate-400">Titik Tujuan</div>
+                                        <div class="font-bold text-slate-800 text-[11px]">${shipment.destination.code}</div>
+                                        <div class="text-[9px] text-slate-500 truncate max-w-[90px]">${shipment.destination.name}</div>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="pt-1.5 border-t border-slate-100 text-[11px]">
-                                <span class="text-slate-400 text-[10px] uppercase font-bold block">Current Checkpoint</span>
-                                <span class="font-semibold text-royal block">${pos.location_name}</span>
-                                <div class="font-mono text-[10px] text-slate-400 mt-0.5">
-                                    Coords: ${pos.latitude.toFixed(4)}, ${pos.longitude.toFixed(4)}
+                            <!-- Live GPS Checkpoint & Trajectory Explanation -->
+                            <div class="p-2 rounded-lg bg-blue-50/60 border border-blue-100 text-[11px] space-y-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-blue-700 text-[10px] uppercase font-bold">Posisi Armada (Live GPS)</span>
+                                    <span class="font-bold text-[10px] ${isDelivered ? 'text-emerald-600' : 'text-blue-700'}">
+                                        ${isDelivered ? 'Tiba di Tujuan (100%)' : 'Sedang Bergerak'}
+                                    </span>
                                 </div>
-                                <div class="font-mono text-[10px] text-slate-400">
-                                    Last Updated: ${pos.updated_at} UTC
+                                <div class="font-bold text-slate-900 text-xs">
+                                    ${pos.location_name}
+                                </div>
+                                <div class="text-[10px] text-slate-600 leading-snug">
+                                    ${isDelivered 
+                                        ? 'Barang telah sukses tiba di pelabuhan/gudang tujuan.' 
+                                        : '— Garis solid = jalur yang sudah dilalui.<br>- - - Garis putus-putus = jalur menuju tujuan.'}
+                                </div>
+                                <div class="flex items-center justify-between font-mono text-[9px] text-slate-400 pt-1 border-t border-blue-200/60">
+                                    <span>Koordinat GPS:</span>
+                                    <span class="font-semibold text-slate-700">${pos.latitude.toFixed(4)}°, ${pos.longitude.toFixed(4)}°</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="pt-2.5 border-t border-slate-100">
+                        <div class="pt-2 border-t border-slate-100">
                             <a href="${shipment.details_url}"
                                class="popup-details-btn block text-center w-full px-3 py-2 bg-royal hover:bg-blue-700 font-bold rounded-lg text-xs transition shadow-sm"
                                style="background-color: #2563EB !important; color: #ffffff !important; text-decoration: none !important; display: block;">
