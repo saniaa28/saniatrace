@@ -24,6 +24,14 @@
                         {{ __('Shipments') }}
                     </x-nav-link>
 
+                    <x-nav-link :href="route('global-map.index')" :active="request()->routeIs('global-map.*')">
+                        {{ __('Global Fleet Map') }}
+                    </x-nav-link>
+
+                    <x-nav-link :href="route('reports.index')" :active="request()->routeIs('reports.*')">
+                        {{ __('Reports') }}
+                    </x-nav-link>
+
                     <x-nav-link :href="route('notifications.index')" :active="request()->routeIs('notifications.*')">
                         <span class="inline-flex items-center gap-1.5">
                             <span>{{ __('Notifications') }}</span>
@@ -36,6 +44,10 @@
                     </x-nav-link>
 
                     @if (Auth::user()->isAdmin())
+                        <x-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
+                            {{ __('Users') }}
+                        </x-nav-link>
+
                         <x-nav-link :href="route('carriers.index')" :active="request()->routeIs('carriers.*')">
                             {{ __('Carriers') }}
                         </x-nav-link>
@@ -120,6 +132,14 @@
                 {{ __('Shipments') }}
             </x-responsive-nav-link>
 
+            <x-responsive-nav-link :href="route('global-map.index')" :active="request()->routeIs('global-map.*')">
+                {{ __('Global Fleet Map') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('reports.index')" :active="request()->routeIs('reports.*')">
+                {{ __('Reports') }}
+            </x-responsive-nav-link>
+
             <x-responsive-nav-link :href="route('notifications.index')" :active="request()->routeIs('notifications.*')">
                 {{ __('Notifications') }}
                 @if ($unreadNotificationsCount > 0)
@@ -130,6 +150,10 @@
             </x-responsive-nav-link>
 
             @if (Auth::user()->isAdmin())
+                <x-responsive-nav-link :href="route('users.index')" :active="request()->routeIs('users.*')">
+                    {{ __('Users') }}
+                </x-responsive-nav-link>
+
                 <x-responsive-nav-link :href="route('carriers.index')" :active="request()->routeIs('carriers.*')">
                     {{ __('Carriers') }}
                 </x-responsive-nav-link>

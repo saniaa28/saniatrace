@@ -405,17 +405,25 @@
                 }
 
                 const popupHtml = `
-                    <div class="p-1 space-y-2.5 min-w-[260px] font-sans">
+                    <div class="p-1 space-y-2.5 min-w-[270px] font-sans">
                         <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
-                            <span class="font-mono font-extrabold text-sm text-midnight">${shipment.shipment_number}</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono uppercase" style="background-color: ${badgeBg}; color: ${badgeColor}; border: 1px solid ${badgeBorder};">
+                            <div>
+                                <span class="font-mono font-extrabold text-sm text-midnight">${shipment.shipment_number}</span>
+                                <div class="mt-0.5">
+                                    <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold border ${shipment.transport_mode_details?.class || 'bg-slate-100 text-slate-700 border-slate-200'}">
+                                        <span>${shipment.transport_mode_details?.icon || '🚢'}</span>
+                                        <span>${shipment.transport_mode_details?.badge || 'Laut'}</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono uppercase shrink-0" style="background-color: ${badgeBg}; color: ${badgeColor}; border: 1px solid ${badgeBorder};">
                                 ${shipment.status_badge}
                             </span>
                         </div>
 
                         <div class="space-y-1.5 text-xs">
                             <div class="flex items-center justify-between text-slate-500 text-[11px]">
-                                <span class="text-slate-400">Carrier:</span>
+                                <span class="text-slate-400">Armada / Carrier:</span>
                                 <span class="font-semibold text-slate-800">${shipment.carrier.name} (${shipment.carrier.code})</span>
                             </div>
 

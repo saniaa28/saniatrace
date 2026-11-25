@@ -54,6 +54,11 @@ class DashboardController extends Controller
             ? round(($shipmentsWithExceptionsCount / $totalShipments) * 100, 1)
             : 0.0;
 
+        // Transport Mode Breakdown
+        $oceanShipmentsCount = $allShipments->filter(fn ($s) => $s->transport_mode === 'OCEAN')->count();
+        $airShipmentsCount = $allShipments->filter(fn ($s) => $s->transport_mode === 'AIR')->count();
+        $landShipmentsCount = $allShipments->filter(fn ($s) => $s->transport_mode === 'LAND')->count();
+
         // Chart 1: Shipments by Status
         $statusLabels = ['CREATED', 'BOOKED', 'PICKED_UP', 'IN_TRANSIT', 'DELIVERED', 'CANCELLED'];
         $statusCounts = [];
@@ -91,6 +96,9 @@ class DashboardController extends Controller
             'statusCounts' => $statusCounts,
             'carrierLabels' => $carrierLabels,
             'carrierCounts' => $carrierCounts,
+            'oceanShipmentsCount' => $oceanShipmentsCount,
+            'airShipmentsCount' => $airShipmentsCount,
+            'landShipmentsCount' => $landShipmentsCount,
             'recentShipments' => $recentShipments,
             'recentExceptions' => $recentExceptions,
         ]);

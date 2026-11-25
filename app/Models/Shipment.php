@@ -91,4 +91,67 @@ class Shipment extends Model
     {
         return $this->hasMany(Notification::class);
     }
+
+    /**
+     * Determine the primary transport mode (OCEAN, AIR, LAND).
+     */
+    public function getTransportModeAttribute(): string
+    {
+        $carrierCode = strtoupper((string) ($this->carrier?->code ?? ''));
+        $carrierName = strtolower((string) ($this->carrier?->name ?? ''));
+        $originType = strtoupper((string) ($this->originLocation?->type ?? ''));
+        $destType = strtoupper((string) ($this->destinationLocation?->type ?? ''));
+
+        if ($originType === 'AIRPORT' || $destType === 'AIRPORT' || str_contains($carrierName, 'air') || str_contains($carrierName, 'dhl') || $carrierCode === 'DHLG') {
+            return 'AIR';
+        }
+
+        if ($originType === 'PORT' || $destType === 'PORT' || in_array($carrierCode, ['MAEU', 'MSCU', 'CMDU', 'HLCU', 'EGLV'], true) || str_contains($carrierName, 'line') || str_contains($carrierName, 'shipping')) {
+            return 'OCEAN';
+        }
+
+        if ($originType === 'WAREHOUSE' || $destType === 'WAREHOUSE' || $originType === 'CITY' || $destType === 'CITY') {
+            return 'LAND';
+        }
+
+        return 'OCEAN';
+    }
+
+    /**
+     * Get visual presentation details for the transport mode.
+     *
+     * @return array{mode: string, label: string, badge: string, icon: string, vehicle_type: string, class: string, accent: string}
+     */
+    public function getTransportModeDetailsAttribute(): array
+    {
+        return match ($this->transport_mode) {
+            'AIR' => [
+                'mode' => 'AIR',
+                'label' => 'Air Freight (Udara)',
+                'badge' => 'Udara / Air',
+                'icon' => '✈️',
+                'vehicle_type' => 'Cargo Aircraft / Flight',
+                'class' => 'bg-sky-50 text-sky-700 border-sky-200 ring-sky-600/20',
+                'accent' => 'text-sky-600',
+            ],
+            'LAND' => [
+                'mode' => 'LAND',
+                'label' => 'Road / Land Freight (Darat)',
+                'badge' => 'Darat / Land',
+                'icon' => '🚛',
+                'vehicle_type' => 'Haulage Truck / Inland Transfer',
+                'class' => 'bg-amber-50 text-amber-700 border-amber-200 ring-amber-600/20',
+                'accent' => 'text-amber-600',
+            ],
+            default => [
+                'mode' => 'OCEAN',
+                'label' => 'Ocean Freight (Laut)',
+                'badge' => 'Laut / Sea',
+                'icon' => '🚢',
+                'vehicle_type' => 'Container Vessel',
+                'class' => 'bg-indigo-50 text-indigo-700 border-indigo-200 ring-indigo-600/20',
+                'accent' => 'text-indigo-600',
+            ],
+        };
+    }
 }

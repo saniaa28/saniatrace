@@ -124,10 +124,14 @@
                         <div class="bg-white rounded-xl shadow-lg border border-slate-200 p-6 sm:p-8">
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 border-b border-slate-100 gap-4">
                                 <div>
-                                    <div class="flex items-center gap-3">
+                                    <div class="flex flex-wrap items-center gap-3">
                                         <h2 class="font-heading font-bold text-2xl text-midnight font-mono">
                                             {{ $trackedShipment->shipment_number }}
                                         </h2>
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border {{ $trackedShipment->transport_mode_details['class'] }}">
+                                            <span>{{ $trackedShipment->transport_mode_details['icon'] }}</span>
+                                            <span>{{ $trackedShipment->transport_mode_details['label'] }}</span>
+                                        </span>
                                         <x-status-badge :status="$trackedShipment->current_status" />
                                         @if ($trackedShipment->is_delayed)
                                             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-coral-red border border-red-200">
@@ -135,7 +139,9 @@
                                             </span>
                                         @endif
                                     </div>
-                                    <p class="text-xs text-slate-500 mt-1">Carrier: <span class="font-semibold text-slate-800">{{ $trackedShipment->carrier->name }}</span> ({{ $trackedShipment->carrier->code }})</p>
+                                    <p class="text-xs text-slate-500 mt-1">
+                                        Carrier: <span class="font-semibold text-slate-800">{{ $trackedShipment->carrier->name }}</span> ({{ $trackedShipment->carrier->code }}) &bull; Armada: <span class="font-medium text-slate-700">{{ $trackedShipment->transport_mode_details['vehicle_type'] }}</span>
+                                    </p>
                                 </div>
 
                                 <div class="sm:text-right">

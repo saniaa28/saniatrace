@@ -26,6 +26,10 @@
                 <h1 class="font-heading font-extrabold text-xl sm:text-2xl text-midnight font-mono tabular-nums whitespace-nowrap truncate">
                     {{ $shipment->shipment_number }}
                 </h1>
+                <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold border {{ $shipment->transport_mode_details['class'] }} shrink-0">
+                    <span>{{ $shipment->transport_mode_details['icon'] }}</span>
+                    <span>{{ $shipment->transport_mode_details['label'] }}</span>
+                </span>
                 <x-status-badge :status="$shipment->current_status" class="shrink-0" />
                 @if ($shipment->is_delayed)
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-coral-red border border-red-200 font-mono shrink-0 whitespace-nowrap">
@@ -55,7 +59,7 @@
 
         <!-- Top Summary & Deterministic ETA Intelligence Card -->
         <div class="bg-white rounded-xl border border-slate-200 shadow-card p-6">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 pb-6 border-b border-slate-100">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 pb-6 border-b border-slate-100">
                 <!-- Shipping Corridor -->
                 <div>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Shipping Corridor</span>
@@ -63,11 +67,28 @@
                         <div class="font-bold text-midnight text-sm">
                             {{ $shipment->originLocation->code }} &rarr; {{ $shipment->destinationLocation->code }}
                         </div>
-                        <div class="text-slate-600 font-medium">
+                        <div class="text-slate-600 font-medium truncate" title="{{ $shipment->originLocation->name }} to {{ $shipment->destinationLocation->name }}">
                             {{ $shipment->originLocation->name }} to {{ $shipment->destinationLocation->name }}
                         </div>
                         <div class="text-slate-400 text-[11px]">
-                            Corridor: <span class="text-slate-700 font-semibold">{{ config('cargotrace.primary_route') }}</span>
+                            Route: <span class="text-slate-700 font-semibold">{{ config('cargotrace.primary_route') }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Moda & Armada -->
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Moda Transportasi</span>
+                    <div class="mt-2 text-xs space-y-1">
+                        <div class="font-bold text-midnight text-sm flex items-center gap-1.5">
+                            <span>{{ $shipment->transport_mode_details['icon'] }}</span>
+                            <span>{{ $shipment->transport_mode_details['label'] }}</span>
+                        </div>
+                        <div class="text-slate-600 font-medium">
+                            Armada: {{ $shipment->transport_mode_details['vehicle_type'] }}
+                        </div>
+                        <div class="text-slate-400 text-[11px]">
+                            Simpul: <span class="font-mono text-slate-700">{{ $shipment->originLocation->type }} &rarr; {{ $shipment->destinationLocation->type }}</span>
                         </div>
                     </div>
                 </div>
@@ -85,7 +106,7 @@
                             <span class="text-slate-400">Customer:</span>
                             <span class="font-bold text-slate-900">{{ $shipment->customer->name }}</span>
                         </div>
-                        <div class="text-slate-400 text-[11px] font-mono">
+                        <div class="text-slate-400 text-[11px] font-mono truncate">
                             {{ $shipment->customer->email }}
                         </div>
                     </div>

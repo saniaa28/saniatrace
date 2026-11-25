@@ -75,7 +75,29 @@ class ShipmentController extends Controller
             $query->whereDate('expected_departure', '<=', $dateTo);
         }
 
-        // 7. Server-Side Sorting
+        // 7. Transport Mode Filter (ocean, air, land)
+        if ($mode = strtolower(trim((string) $request->input('mode')))) {
+            if ($mode === 'air') {
+                $query->where(function ($q) {
+                    $q->whereHas('originLocation', fn ($l) => $l->where('type', 'AIRPORT'))
+                      ->orWhereHas('destinationLocation', fn ($l) => $l->where('type', 'AIRPORT'))
+                      ->orWhereHas('carrier', fn ($c) => $c->where('code', 'DHLG')->orWhere('name', 'like', '%Air%')->orWhere('name', 'like', '%DHL%'));
+                });
+            } elseif ($mode === 'ocean') {
+                $query->where(function ($q) {
+                    $q->whereHas('originLocation', fn ($l) => $l->where('type', 'PORT'))
+                      ->orWhereHas('destinationLocation', fn ($l) => $l->where('type', 'PORT'))
+                      ->orWhereHas('carrier', fn ($c) => $c->whereIn('code', ['MAEU', 'MSCU', 'CMDU', 'HLCU', 'EGLV'])->orWhere('name', 'like', '%Line%')->orWhere('name', 'like', '%Shipping%'));
+                });
+            } elseif ($mode === 'land') {
+                $query->where(function ($q) {
+                    $q->whereHas('originLocation', fn ($l) => $l->whereIn('type', ['WAREHOUSE', 'CITY']))
+                      ->orWhereHas('destinationLocation', fn ($l) => $l->whereIn('type', ['WAREHOUSE', 'CITY']));
+                });
+            }
+        }
+
+        // 8. Server-Side Sorting
         $sort = $request->input('sort', 'newest');
         match ($sort) {
             'oldest' => $query->oldest('created_at'),
@@ -86,11 +108,38 @@ class ShipmentController extends Controller
 
         $shipments = $query->paginate(10)->withQueryString();
 
+        // Mode breakdown metrics for quick tabs
+        $baseCountQuery = Shipment::query();
+        if ($user->isCustomer()) {
+            $baseCountQuery->where('customer_id', $user->id);
+        }
+        $allCount = (clone $baseCountQuery)->count();
+        $airCount = (clone $baseCountQuery)->where(function ($q) {
+            $q->whereHas('originLocation', fn ($l) => $l->where('type', 'AIRPORT'))
+              ->orWhereHas('destinationLocation', fn ($l) => $l->where('type', 'AIRPORT'))
+              ->orWhereHas('carrier', fn ($c) => $c->where('code', 'DHLG')->orWhere('name', 'like', '%Air%')->orWhere('name', 'like', '%DHL%'));
+        })->count();
+        $oceanCount = (clone $baseCountQuery)->where(function ($q) {
+            $q->whereHas('originLocation', fn ($l) => $l->where('type', 'PORT'))
+              ->orWhereHas('destinationLocation', fn ($l) => $l->where('type', 'PORT'))
+              ->orWhereHas('carrier', fn ($c) => $c->whereIn('code', ['MAEU', 'MSCU', 'CMDU', 'HLCU', 'EGLV'])->orWhere('name', 'like', '%Line%')->orWhere('name', 'like', '%Shipping%'));
+        })->count();
+        $landCount = max(0, $allCount - $oceanCount - $airCount);
+
         $carriers = Carrier::where('is_active', true)->orderBy('name')->get();
         $locations = Location::orderBy('name')->get();
         $statuses = Shipment::STATUSES;
 
-        return view('shipments.index', compact('shipments', 'carriers', 'locations', 'statuses'));
+        return view('shipments.index', compact(
+            'shipments',
+            'carriers',
+            'locations',
+            'statuses',
+            'allCount',
+            'oceanCount',
+            'airCount',
+            'landCount'
+        ));
     }
 
     public function create(): View

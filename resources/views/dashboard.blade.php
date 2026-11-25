@@ -117,6 +117,60 @@
             </a>
         </div>
 
+        <!-- Multimodal Transport Mode Breakdown Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Ocean Freight -->
+            <div class="bg-gradient-to-br from-indigo-900 via-midnight to-slate-900 rounded-xl p-4 text-white border border-indigo-800/40 shadow-card flex items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-1.5 text-indigo-300 text-[11px] font-bold uppercase tracking-wider">
+                        <span>🚢</span>
+                        <span>Laut / Ocean Freight</span>
+                    </div>
+                    <div class="mt-2 text-2xl font-mono font-extrabold text-white">
+                        {{ $oceanShipmentsCount ?? 0 }} <span class="text-xs font-normal text-indigo-200">Kargo Aktif</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 mt-1">Armada Kapal Kontainer FCL / LCL</p>
+                </div>
+                <a href="{{ route('shipments.index', ['mode' => 'ocean']) }}" class="px-3 py-1.5 rounded-lg bg-indigo-600/40 hover:bg-indigo-600 text-white text-xs font-semibold border border-indigo-400/30 transition">
+                    Filter Laut &rarr;
+                </a>
+            </div>
+
+            <!-- Air Freight -->
+            <div class="bg-gradient-to-br from-sky-900 via-slate-900 to-midnight rounded-xl p-4 text-white border border-sky-800/40 shadow-card flex items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-1.5 text-sky-300 text-[11px] font-bold uppercase tracking-wider">
+                        <span>✈️</span>
+                        <span>Udara / Air Freight</span>
+                    </div>
+                    <div class="mt-2 text-2xl font-mono font-extrabold text-white">
+                        {{ $airShipmentsCount ?? 0 }} <span class="text-xs font-normal text-sky-200">Kargo Aktif</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 mt-1">Priority Air Waybill & Medis</p>
+                </div>
+                <a href="{{ route('shipments.index', ['mode' => 'air']) }}" class="px-3 py-1.5 rounded-lg bg-sky-600/40 hover:bg-sky-600 text-white text-xs font-semibold border border-sky-400/30 transition">
+                    Filter Udara &rarr;
+                </a>
+            </div>
+
+            <!-- Land Freight -->
+            <div class="bg-gradient-to-br from-amber-950 via-slate-900 to-midnight rounded-xl p-4 text-white border border-amber-800/40 shadow-card flex items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-1.5 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+                        <span>🚛</span>
+                        <span>Darat / Land & Rail</span>
+                    </div>
+                    <div class="mt-2 text-2xl font-mono font-extrabold text-white">
+                        {{ $landShipmentsCount ?? 0 }} <span class="text-xs font-normal text-amber-200">Kargo Aktif</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 mt-1">First & Last Mile Haulage</p>
+                </div>
+                <a href="{{ route('shipments.index', ['mode' => 'land']) }}" class="px-3 py-1.5 rounded-lg bg-amber-600/40 hover:bg-amber-600 text-white text-xs font-semibold border border-amber-400/30 transition">
+                    Filter Darat &rarr;
+                </a>
+            </div>
+        </div>
+
         <!-- Chart.js Visualizations (2 Columns) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <!-- Chart 1: Status Distribution (Doughnut) -->

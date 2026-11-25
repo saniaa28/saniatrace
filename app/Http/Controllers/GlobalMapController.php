@@ -121,6 +121,8 @@ class GlobalMapController extends Controller
                 'delay_severity' => $shipment->delay_severity,
                 'has_active_exception' => $hasActiveException,
                 'cargo_type' => $shipment->cargo_type,
+                'transport_mode' => $shipment->transport_mode,
+                'transport_mode_details' => $shipment->transport_mode_details,
                 'carrier' => [
                     'name' => $shipment->carrier?->name ?? 'N/A',
                     'code' => $shipment->carrier?->code ?? 'N/A',
