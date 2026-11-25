@@ -20,6 +20,7 @@
         .custom-fleet-pin-wrapper {
             background: transparent !important;
             border: none !important;
+            overflow: visible !important;
         }
         .leaflet-popup-content-wrapper {
             border-radius: 12px;
@@ -144,49 +145,80 @@
         <!-- Global Fleet Map Card -->
         <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5">
             <!-- Filter Pills Bar & Counter -->
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 mb-4 border-b border-slate-100 gap-3">
-                <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between pb-4 mb-4 border-b border-slate-100 gap-3">
+                <!-- Status Filter Pills -->
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">Filter Fleet:</span>
                     <button type="button"
                             onclick="setFilter('all')"
                             id="filter-btn-all"
-                            class="px-3 py-1 rounded-lg text-xs font-semibold transition filter-pill bg-royal text-white shadow-xs">
+                            class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition filter-pill bg-royal text-white shadow-xs">
                         All (<span id="pill-count-all">{{ $summary['total'] }}</span>)
                     </button>
                     <button type="button"
                             onclick="setFilter('in_transit')"
                             id="filter-btn-in_transit"
-                            class="px-3 py-1 rounded-lg text-xs font-semibold transition filter-pill bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition filter-pill bg-slate-100 text-slate-600 hover:bg-slate-200">
                         In Transit (<span id="pill-count-in_transit">{{ $summary['in_transit'] }}</span>)
                     </button>
                     <button type="button"
                             onclick="setFilter('delayed')"
                             id="filter-btn-delayed"
-                            class="px-3 py-1 rounded-lg text-xs font-semibold transition filter-pill bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition filter-pill bg-slate-100 text-slate-600 hover:bg-slate-200">
                         Delayed (<span id="pill-count-delayed">{{ $summary['delayed'] }}</span>)
                     </button>
                     <button type="button"
                             onclick="setFilter('exception')"
                             id="filter-btn-exception"
-                            class="px-3 py-1 rounded-lg text-xs font-semibold transition filter-pill bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition filter-pill bg-slate-100 text-slate-600 hover:bg-slate-200">
                         With Exceptions (<span id="pill-count-exception">{{ $summary['exceptions'] }}</span>)
                     </button>
                     <button type="button"
                             onclick="setFilter('delivered')"
                             id="filter-btn-delivered"
-                            class="px-3 py-1 rounded-lg text-xs font-semibold transition filter-pill bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            class="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition filter-pill bg-slate-100 text-slate-600 hover:bg-slate-200">
                         Delivered (<span id="pill-count-delivered">{{ $summary['delivered'] }}</span>)
                     </button>
                 </div>
 
-                <div class="text-xs text-slate-500 font-medium">
-                    Showing <span id="visible-count" class="font-bold text-midnight font-mono">0</span> plotted consignments (Laut, Udara & Darat)
+                <!-- Moda Filter Tabs & Counter -->
+                <div class="flex flex-wrap items-center justify-between md:justify-end gap-2 sm:gap-3">
+                    <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+                        <button type="button"
+                                onclick="setModa('all')"
+                                id="moda-btn-all"
+                                class="px-2.5 py-1 rounded-md text-xs font-bold transition moda-pill bg-white text-slate-800 shadow-xs">
+                            Semua Moda
+                        </button>
+                        <button type="button"
+                                onclick="setModa('OCEAN')"
+                                id="moda-btn-ocean"
+                                class="px-2 py-1 rounded-md text-xs font-semibold transition moda-pill text-slate-600 hover:text-slate-900">
+                            ⚓ Laut
+                        </button>
+                        <button type="button"
+                                onclick="setModa('AIR')"
+                                id="moda-btn-air"
+                                class="px-2 py-1 rounded-md text-xs font-semibold transition moda-pill text-slate-600 hover:text-slate-900">
+                            ✈️ Udara
+                        </button>
+                        <button type="button"
+                                onclick="setModa('LAND')"
+                                id="moda-btn-land"
+                                class="px-2 py-1 rounded-md text-xs font-semibold transition moda-pill text-slate-600 hover:text-slate-900">
+                            🚛 Darat
+                        </button>
+                    </div>
+
+                    <div class="text-xs text-slate-500 font-medium">
+                        Showing <span id="visible-count" class="font-bold text-midnight font-mono">0</span> plotted
+                    </div>
                 </div>
             </div>
 
             <!-- Leaflet Map Container with Floating Satellite & Regional Controls -->
             <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 shadow-card" style="height: 620px !important; min-height: 620px !important;">
-                <!-- Top-Right Floating Satellite Layer Switcher (Matches user reference photo) -->
+                <!-- Top-Right Floating Satellite Layer Switcher -->
                 <div class="absolute top-3 right-3 z-[500] flex items-center bg-slate-900/85 backdrop-blur-md rounded-xl p-1 shadow-lg border border-white/20">
                     <button type="button"
                             id="layer-btn-satellite"
@@ -204,17 +236,31 @@
                     </button>
                 </div>
 
-                <!-- Top-Left Floating Regional Preset (Quick zoom to Nusantara / Indonesia archipelago) -->
-                <div class="absolute top-3 left-14 z-[500] hidden sm:flex items-center bg-slate-900/85 backdrop-blur-md rounded-xl p-1 shadow-lg border border-white/20">
+                <!-- Top-Left Floating Controls: Regional Presets + Smart Route Mode Toggle -->
+                <div class="absolute top-3 left-14 z-[500] hidden sm:flex items-center gap-1.5 bg-slate-900/85 backdrop-blur-md rounded-xl p-1 shadow-lg border border-white/20">
                     <button type="button"
                             onclick="focusRegion('nusantara')"
-                            class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-white hover:bg-white/10 transition flex items-center gap-1.5">
+                            id="region-btn-nusantara"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-white bg-white/20 transition flex items-center gap-1">
                         <span>Fokus Nusantara (ID)</span>
                     </button>
                     <button type="button"
                             onclick="focusRegion('global')"
-                            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition flex items-center gap-1.5">
+                            id="region-btn-global"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1">
                         <span>Koridor Global</span>
+                    </button>
+
+                    <span class="w-px h-4 bg-white/20 mx-0.5"></span>
+
+                    <!-- Smart Route Declutter Toggle -->
+                    <button type="button"
+                            onclick="toggleRouteDisplayMode()"
+                            id="route-display-toggle-btn"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-300 hover:text-white transition flex items-center gap-1.5"
+                            title="Klik untuk beralih antara fokus rute terpilih atau tampilkan semua jalur">
+                        <span id="route-mode-icon">🎯</span>
+                        <span id="route-mode-text">Rute Terpilih</span>
                     </button>
                 </div>
 
@@ -282,7 +328,10 @@
         let streetLayer = null;
         let satelliteHybridGroup = null;
         let allFleetData = [];
-        let currentFilter = 'all';
+        let currentFilter = 'all'; // 'all', 'in_transit', 'delayed', 'exception', 'delivered'
+        let currentModa = 'all';   // 'all', 'OCEAN', 'AIR', 'LAND'
+        let showAllRoutes = false; // Default: clean focused mode (only show selected/hovered route)
+        let selectedShipmentId = null;
         let autoRefreshInterval = null;
 
         const fleetDataUrl = "{{ route('global-map.data') }}";
@@ -313,31 +362,38 @@
             }
         }
 
-        function createFleetPin(shipment, color, isPulsing = false) {
+        function createFleetPin(shipment, color, isPulsing = false, isSelected = false) {
             const label = shipment.marker_label || shipment.shipment_number;
             const mode = shipment.transport_mode || 'OCEAN';
             const iconSvg = getTransportIconSvg(mode);
+            const isZoomed = globalMap && globalMap.getZoom() >= 7;
 
             const pulseHtml = isPulsing
-                ? `<span class="absolute -inset-1.5 rounded-full animate-ping opacity-75" style="background-color: ${color};"></span>`
+                ? `<span class="absolute -inset-1 rounded-full animate-ping opacity-60" style="background-color: ${color};"></span>`
                 : '';
+
+            // Anti-collision: labels only show permanently when zoomed in (zoom >= 7) OR when pin is selected.
+            // When zoomed out, labels smoothly appear on hover without stacking/colliding!
+            const labelVisibilityClass = (isZoomed || isSelected)
+                ? 'opacity-100 scale-100'
+                : 'opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100';
 
             return L.divIcon({
                 className: 'custom-fleet-pin-wrapper',
                 html: `
-                    <div class="relative flex flex-col items-center justify-center cursor-pointer select-none group transform hover:scale-110 transition-transform -translate-x-1/2 -translate-y-1/2" style="width: max-content;">
-                        <div class="relative flex items-center justify-center w-8 h-8 rounded-full shadow-lg border-2 border-white transition-all group-hover:ring-4 group-hover:ring-white/50" style="background-color: ${color};">
+                    <div class="fleet-pin-container relative flex flex-col items-center justify-center cursor-pointer select-none group transform hover:scale-115 transition-all -translate-x-1/2 -translate-y-1/2 ${isSelected ? 'z-[1000] scale-110' : 'hover:z-[999]'}" style="width: max-content;">
+                        <div class="relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full shadow-md border-2 border-white transition-all group-hover:ring-4 group-hover:ring-white/70" style="background-color: ${color};">
                             ${pulseHtml}
                             ${iconSvg}
                         </div>
-                        <div class="mt-1 px-2.5 py-0.5 rounded-full bg-slate-900/90 backdrop-blur-md text-white text-[10px] font-bold tracking-tight shadow-lg border border-white/30 whitespace-nowrap">
+                        <div class="fleet-pin-label mt-1 px-2.5 py-0.5 rounded-full bg-slate-900/95 backdrop-blur-md text-white text-[10px] font-bold tracking-tight shadow-md border border-white/25 whitespace-nowrap transition-all duration-200 pointer-events-none ${labelVisibilityClass}">
                             ${label}
                         </div>
                     </div>
                 `,
-                iconSize: [32, 54],
-                iconAnchor: [16, 27],
-                popupAnchor: [0, -28],
+                iconSize: [28, 28],
+                iconAnchor: [14, 14],
+                popupAnchor: [0, -20],
             });
         }
 
@@ -345,7 +401,7 @@
             const mapContainer = document.getElementById('global-fleet-map');
             if (!mapContainer) return;
 
-            // Global centered view defaults (defaults to Nusantara / Southeast Asia view)
+            // Global centered view defaults (Defaults to Nusantara archipelago at clean zoom 5)
             globalMap = L.map('global-fleet-map', {
                 scrollWheelZoom: true,
                 minZoom: 2,
@@ -353,7 +409,7 @@
                 maxBounds: [[-85, -180], [85, 180]],
                 maxBoundsViscosity: 1.0,
                 worldCopyJump: false,
-            }).setView([-1.5, 115.0], 5);
+            }).setView([-2.0, 118.0], 5);
 
             // 1. Esri World Imagery (High-Resolution Satellite Earth View)
             const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -390,6 +446,19 @@
             routesLayer = L.layerGroup().addTo(globalMap);
             markersLayer = L.layerGroup().addTo(globalMap);
 
+            // Close selection on map background click
+            globalMap.on('click', () => {
+                if (selectedShipmentId !== null) {
+                    selectedShipmentId = null;
+                    renderFilteredMarkers();
+                }
+            });
+
+            // Auto-update label visibility when user zooms in or out
+            globalMap.on('zoomend', () => {
+                renderFilteredMarkers();
+            });
+
             window.addEventListener('resize', () => {
                 if (globalMap) {
                     setTimeout(() => globalMap.invalidateSize(), 200);
@@ -422,11 +491,73 @@
 
         function focusRegion(region) {
             if (!globalMap) return;
+            const regNusantaraBtn = document.getElementById('region-btn-nusantara');
+            const regGlobalBtn = document.getElementById('region-btn-global');
+
             if (region === 'nusantara') {
-                globalMap.flyTo([-2.5, 115.0], 5, { duration: 1.2 });
+                globalMap.flyTo([-2.2, 118.0], 5, { duration: 1.2 });
+                if (regNusantaraBtn) regNusantaraBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-white bg-white/20 transition flex items-center gap-1';
+                if (regGlobalBtn) regGlobalBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1';
             } else {
                 globalMap.flyTo([15.0, 60.0], 3, { duration: 1.2 });
+                if (regNusantaraBtn) regNusantaraBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1';
+                if (regGlobalBtn) regGlobalBtn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-white bg-white/20 transition flex items-center gap-1';
             }
+        }
+
+        function toggleRouteDisplayMode() {
+            showAllRoutes = !showAllRoutes;
+            const iconEl = document.getElementById('route-mode-icon');
+            const textEl = document.getElementById('route-mode-text');
+            const btnEl = document.getElementById('route-display-toggle-btn');
+
+            if (showAllRoutes) {
+                if (iconEl) iconEl.innerText = '🌐';
+                if (textEl) textEl.innerText = 'Semua Rute Aktif';
+                if (btnEl) btnEl.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-emerald-300 bg-white/10 transition flex items-center gap-1.5';
+            } else {
+                if (iconEl) iconEl.innerText = '🎯';
+                if (textEl) textEl.innerText = 'Rute Terpilih';
+                if (btnEl) btnEl.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-300 hover:text-white transition flex items-center gap-1.5';
+            }
+
+            renderFilteredMarkers();
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.className = 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition filter-pill bg-slate-100 text-slate-600 hover:bg-slate-200';
+            });
+
+            const activeBtn = document.getElementById(`filter-btn-${filter}`);
+            if (activeBtn) {
+                activeBtn.className = 'px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition filter-pill bg-royal text-white shadow-xs';
+            }
+
+            renderFilteredMarkers();
+        }
+
+        function setModa(moda) {
+            currentModa = moda;
+
+            document.querySelectorAll('.moda-pill').forEach(btn => {
+                btn.className = 'px-2 sm:px-2.5 py-1 rounded-md text-xs font-semibold transition moda-pill text-slate-600 hover:text-slate-900';
+            });
+
+            const targetKey = moda === 'all' ? 'all' : moda.toLowerCase();
+            const activeModaBtn = document.getElementById(`moda-btn-${targetKey}`);
+            if (activeModaBtn) {
+                activeModaBtn.className = 'px-2.5 py-1 rounded-md text-xs font-bold transition moda-pill bg-white text-slate-800 shadow-xs';
+            }
+
+            // Auto-focus region if user picks Darat (Land is all in Java/Europe)
+            if (moda === 'LAND' && globalMap) {
+                focusRegion('nusantara');
+            }
+
+            renderFilteredMarkers();
         }
 
         async function refreshFleetData() {
@@ -484,20 +615,85 @@
             if (pillDelivered) pillDelivered.innerText = summary.delivered;
         }
 
-        function setFilter(filter) {
-            currentFilter = filter;
+        function drawShipmentTrajectory(shipment, isHighlighted = false) {
+            if (!shipment.origin || shipment.origin.latitude === null || !shipment.destination || shipment.destination.latitude === null) return;
+            const pos = shipment.current_position;
+            if (!pos || pos.latitude === null || pos.longitude === null) return;
 
-            // Update filter pill UI classes
-            document.querySelectorAll('.filter-pill').forEach(btn => {
-                btn.className = 'px-3 py-1 rounded-lg text-xs font-semibold transition filter-pill bg-slate-100 text-slate-600 hover:bg-slate-200';
-            });
+            const originPt = [shipment.origin.latitude, shipment.origin.longitude];
+            const destPt = [shipment.destination.latitude, shipment.destination.longitude];
+            const currentPt = [pos.latitude, pos.longitude];
+            const isDelivered = shipment.current_status === 'DELIVERED';
 
-            const activeBtn = document.getElementById(`filter-btn-${filter}`);
-            if (activeBtn) {
-                activeBtn.className = 'px-3 py-1 rounded-lg text-xs font-semibold transition filter-pill bg-royal text-white shadow-xs';
+            let solidRouteColor = '#38BDF8'; // Udara: Sky blue
+            let dashedRouteColor = '#BAE6FD';
+            if (shipment.transport_mode === 'OCEAN') {
+                solidRouteColor = '#10B981'; // Laut: Emerald
+                dashedRouteColor = '#6EE7B7';
+            } else if (shipment.transport_mode === 'LAND') {
+                solidRouteColor = '#F59E0B'; // Darat: Amber/Gold
+                dashedRouteColor = '#FDE68A';
             }
 
-            renderFilteredMarkers();
+            if (shipment.category === 'delayed') {
+                solidRouteColor = '#F97316';
+                dashedRouteColor = '#FED7AA';
+            } else if (shipment.category === 'exception') {
+                solidRouteColor = '#EF4444';
+                dashedRouteColor = '#FECACA';
+            }
+
+            const solidWeight = isHighlighted ? 4 : 1.5;
+            const solidOpacity = isHighlighted ? 0.95 : 0.35;
+            const dashWeight = isHighlighted ? 2.5 : 1.2;
+            const dashOpacity = isHighlighted ? 0.85 : 0.30;
+
+            // 1. Solid line: Completed Transit
+            L.polyline([originPt, currentPt], {
+                color: solidRouteColor,
+                weight: solidWeight,
+                opacity: solidOpacity,
+                lineCap: 'round',
+                lineJoin: 'round',
+                smoothFactor: 1.0,
+            }).addTo(routesLayer);
+
+            // 2. Dashed line: Pending path to destination
+            if (!isDelivered) {
+                L.polyline([currentPt, destPt], {
+                    color: dashedRouteColor,
+                    weight: dashWeight,
+                    opacity: dashOpacity,
+                    dashArray: isHighlighted ? '6, 8' : '4, 6',
+                    lineCap: 'round',
+                    smoothFactor: 1.0,
+                }).addTo(routesLayer);
+            }
+
+            // 3. Origin & Destination hub markers (Only rendered when highlighted to prevent map clutter)
+            if (isHighlighted) {
+                const originDot = L.circleMarker(originPt, {
+                    radius: 5.5,
+                    fillColor: '#0B1F44',
+                    color: '#FFFFFF',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 1
+                });
+                originDot.bindTooltip(`<b>Titik Asal:</b> ${shipment.origin.name} (${shipment.origin.code})`, { direction: 'top' });
+                routesLayer.addLayer(originDot);
+
+                const destDot = L.circleMarker(destPt, {
+                    radius: 5.5,
+                    fillColor: isDelivered ? '#10B981' : '#047857',
+                    color: '#FFFFFF',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 1
+                });
+                destDot.bindTooltip(`<b>Titik Tujuan:</b> ${shipment.destination.name} (${shipment.destination.code})`, { direction: 'top' });
+                routesLayer.addLayer(destDot);
+            }
         }
 
         function renderFilteredMarkers() {
@@ -507,112 +703,56 @@
             routesLayer.clearLayers();
 
             let visibleFleet = allFleetData;
+
+            // 1. Status Filter
             if (currentFilter === 'in_transit') {
-                visibleFleet = allFleetData.filter(s => s.category === 'in_transit' || ['IN_TRANSIT', 'PICKED_UP', 'BOOKED', 'CREATED'].includes(s.current_status));
+                visibleFleet = visibleFleet.filter(s => s.category === 'in_transit' || ['IN_TRANSIT', 'PICKED_UP', 'BOOKED', 'CREATED'].includes(s.current_status));
             } else if (currentFilter === 'delayed') {
-                visibleFleet = allFleetData.filter(s => s.is_delayed === true);
+                visibleFleet = visibleFleet.filter(s => s.is_delayed === true);
             } else if (currentFilter === 'exception') {
-                visibleFleet = allFleetData.filter(s => s.has_active_exception === true);
+                visibleFleet = visibleFleet.filter(s => s.has_active_exception === true);
             } else if (currentFilter === 'delivered') {
-                visibleFleet = allFleetData.filter(s => s.current_status === 'DELIVERED');
+                visibleFleet = visibleFleet.filter(s => s.current_status === 'DELIVERED');
+            }
+
+            // 2. Moda Filter (Laut, Udara, Darat)
+            if (currentModa !== 'all') {
+                visibleFleet = visibleFleet.filter(s => s.transport_mode === currentModa);
             }
 
             const visibleCountEl = document.getElementById('visible-count');
             if (visibleCountEl) visibleCountEl.innerText = visibleFleet.length;
 
-            const bounds = [];
+            // If showAllRoutes is active, draw all visible routes subtly
+            if (showAllRoutes) {
+                visibleFleet.forEach(shipment => {
+                    const isSelected = selectedShipmentId === shipment.id;
+                    drawShipmentTrajectory(shipment, isSelected);
+                });
+            } else if (selectedShipmentId !== null) {
+                // Focused route mode: only draw the selected shipment's trajectory
+                const selShipment = visibleFleet.find(s => s.id === selectedShipmentId);
+                if (selShipment) {
+                    drawShipmentTrajectory(selShipment, true);
+                }
+            }
 
+            // Render fleet pins
             visibleFleet.forEach(shipment => {
                 const pos = shipment.current_position;
                 if (!pos || pos.latitude === null || pos.longitude === null) return;
 
                 const latLng = [pos.latitude, pos.longitude];
-                bounds.push(latLng);
+                const isSelected = selectedShipmentId === shipment.id;
 
-                // Symbol indicator & dynamic color
                 let markerColor = shipment.color;
-                if (currentFilter === 'delayed') {
-                    markerColor = '#F59E0B';
-                } else if (currentFilter === 'exception') {
-                    markerColor = '#EF4444';
-                }
+                if (currentFilter === 'delayed') markerColor = '#F59E0B';
+                else if (currentFilter === 'exception') markerColor = '#EF4444';
 
                 const isPulsing = shipment.category === 'exception' || shipment.category === 'delayed' || shipment.category === 'in_transit';
 
-                // Draw corridor route lines between origin, current vehicle position, and destination
-                if (shipment.origin && shipment.origin.latitude !== null && shipment.destination && shipment.destination.latitude !== null) {
-                    const originPt = [shipment.origin.latitude, shipment.origin.longitude];
-                    const destPt = [shipment.destination.latitude, shipment.destination.longitude];
-                    
-                    let solidRouteColor = '#38BDF8'; // Udara: Sky blue
-                    let dashedRouteColor = '#BAE6FD';
-                    if (shipment.transport_mode === 'OCEAN') {
-                        solidRouteColor = '#10B981'; // Laut: Emerald
-                        dashedRouteColor = '#6EE7B7';
-                    } else if (shipment.transport_mode === 'LAND') {
-                        solidRouteColor = '#F59E0B'; // Darat: Amber/Gold
-                        dashedRouteColor = '#FDE68A';
-                    }
-
-                    if (shipment.category === 'delayed') {
-                        solidRouteColor = '#F97316';
-                        dashedRouteColor = '#FED7AA';
-                    } else if (shipment.category === 'exception') {
-                        solidRouteColor = '#EF4444';
-                        dashedRouteColor = '#FECACA';
-                    }
-
-                    const isDelivered = shipment.current_status === 'DELIVERED';
-
-                    // 1. SOLID LINE: Completed Transit from Origin to Current Vehicle Position
-                    L.polyline([originPt, latLng], {
-                        color: solidRouteColor,
-                        weight: 3.5,
-                        opacity: 0.9,
-                        lineCap: 'round',
-                        lineJoin: 'round',
-                        smoothFactor: 1.0,
-                    }).addTo(routesLayer);
-
-                    // 2. DASHED LINE: Projected Transit from Current Vehicle Position to Destination (if not DELIVERED)
-                    if (!isDelivered) {
-                        L.polyline([latLng, destPt], {
-                            color: dashedRouteColor,
-                            weight: 2.5,
-                            opacity: 0.85,
-                            dashArray: '6, 8',
-                            lineCap: 'round',
-                            smoothFactor: 1.0,
-                        }).addTo(routesLayer);
-                    }
-
-                    // 3. Origin Hub Node (Circular terminal pin)
-                    const originNode = L.circleMarker(originPt, {
-                        radius: 5.5,
-                        fillColor: '#0B1F44',
-                        color: '#FFFFFF',
-                        weight: 2,
-                        opacity: 1,
-                        fillOpacity: 1
-                    });
-                    originNode.bindTooltip(`<b>Asal:</b> ${shipment.origin.name} (${shipment.origin.code})`, { direction: 'top' });
-                    routesLayer.addLayer(originNode);
-
-                    // 4. Destination Hub Node (Circular terminal pin)
-                    const destNode = L.circleMarker(destPt, {
-                        radius: 5.5,
-                        fillColor: isDelivered ? '#10B981' : '#047857',
-                        color: '#FFFFFF',
-                        weight: 2,
-                        opacity: 1,
-                        fillOpacity: 1
-                    });
-                    destNode.bindTooltip(`<b>Tujuan:</b> ${shipment.destination.name} (${shipment.destination.code})`, { direction: 'top' });
-                    routesLayer.addLayer(destNode);
-                }
-
                 const marker = L.marker(latLng, {
-                    icon: createFleetPin(shipment, markerColor, isPulsing)
+                    icon: createFleetPin(shipment, markerColor, isPulsing, isSelected)
                 });
 
                 // Status badge styling
@@ -691,7 +831,7 @@
                                 <div class="text-[10px] text-slate-600 leading-snug">
                                     ${isDelivered 
                                         ? 'Barang telah sukses tiba di pelabuhan/gudang tujuan.' 
-                                        : '— Garis solid = jalur yang sudah dilalui.<br>- - - Garis putus-putus = jalur menuju tujuan.'}
+                                        : '— Garis solid = rute yang sudah dilalui.<br>- - - Garis putus-putus = rute menuju tujuan.'}
                                 </div>
                                 <div class="flex items-center justify-between font-mono text-[9px] text-slate-400 pt-1 border-t border-blue-200/60">
                                     <span>Koordinat GPS:</span>
@@ -711,23 +851,42 @@
                 `;
 
                 marker.bindPopup(popupHtml);
+
+                // Click event: Select shipment & focus its route
+                marker.on('click', () => {
+                    selectedShipmentId = shipment.id;
+                    if (!showAllRoutes) {
+                        routesLayer.clearLayers();
+                        drawShipmentTrajectory(shipment, true);
+                    }
+                });
+
+                // Deselect & clean route when popup is closed
+                marker.on('popupclose', () => {
+                    if (selectedShipmentId === shipment.id) {
+                        selectedShipmentId = null;
+                        if (!showAllRoutes) {
+                            routesLayer.clearLayers();
+                        }
+                    }
+                });
+
+                // Hover event: Temporarily show trajectory if in clean mode and no shipment clicked
+                marker.on('mouseover', () => {
+                    if (!showAllRoutes && selectedShipmentId === null) {
+                        routesLayer.clearLayers();
+                        drawShipmentTrajectory(shipment, true);
+                    }
+                });
+
+                marker.on('mouseout', () => {
+                    if (!showAllRoutes && selectedShipmentId === null) {
+                        routesLayer.clearLayers();
+                    }
+                });
+
                 markersLayer.addLayer(marker);
             });
-
-            // Focus on markers or default to Nusantara archipelago
-            if (bounds.length > 0) {
-                try {
-                    globalMap.fitBounds(bounds, { padding: [50, 50], maxZoom: 6 });
-                } catch (e) {
-                    globalMap.setView([-2.5, 115.0], 5);
-                }
-            } else {
-                globalMap.setView([-2.5, 115.0], 5);
-            }
-
-            setTimeout(() => {
-                if (globalMap) globalMap.invalidateSize();
-            }, 100);
         }
     </script>
 </x-app-layout>
