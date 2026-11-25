@@ -10,6 +10,18 @@
         .leaflet-container {
             background-color: #AAD3DF !important;
         }
+        .leaflet-popup-content-wrapper {
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(11, 31, 68, 0.15), 0 8px 10px -6px rgba(11, 31, 68, 0.1);
+        }
+        .leaflet-popup-content a.popup-details-btn,
+        .leaflet-popup-content a.popup-details-btn:hover,
+        .leaflet-popup-content a.popup-details-btn:focus,
+        .leaflet-popup-content a.popup-details-btn:visited,
+        .leaflet-popup-content a.popup-details-btn span {
+            color: #ffffff !important;
+            text-decoration: none !important;
+        }
     </style>
 
     <x-slot name="header">
@@ -452,9 +464,11 @@
                             </div>
                         </div>
 
-                        <div class="pt-2 border-t border-slate-100">
-                            <a href="${shipment.details_url}" class="block text-center w-full px-3 py-1.5 bg-royal hover:bg-blue-700 text-white font-semibold rounded-lg text-xs transition shadow-xs">
-                                View Shipment Details &rarr;
+                        <div class="pt-2.5 border-t border-slate-100">
+                            <a href="${shipment.details_url}"
+                               class="popup-details-btn block text-center w-full px-3 py-2 bg-royal hover:bg-blue-700 font-bold rounded-lg text-xs transition shadow-sm"
+                               style="background-color: #2563EB !important; color: #ffffff !important; text-decoration: none !important; display: block;">
+                                <span style="color: #ffffff !important; font-weight: 700 !important; letter-spacing: 0.025em;">View Shipment Details &rarr;</span>
                             </a>
                         </div>
                     </div>
