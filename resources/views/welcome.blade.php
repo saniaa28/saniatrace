@@ -148,7 +148,7 @@
                     @else
                         <a href="{{ route('login') }}" class="font-bold text-royal hover:underline inline-flex items-center gap-1 bg-white px-2.5 py-1 rounded-md border border-slate-200 shadow-xs">
                             <svg class="w-3.5 h-3.5 text-royal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
-                            <span>Masuk ke Halaman Login (Admin / Operator / Customer) &rarr;</span>
+                            <span>Masuk ke Halaman Login &rarr;</span>
                         </a>
                     @endauth
                 </div>

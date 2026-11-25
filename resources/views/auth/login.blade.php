@@ -11,33 +11,6 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <!-- Subtle Demo Accounts One-Click Fill Panel -->
-    <div class="mb-6 p-3 bg-slate-50 border border-slate-200 rounded-lg">
-        <div class="flex items-center justify-between mb-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                Demo Accounts (1-Click Fill)
-            </span>
-            <span class="text-[10px] text-slate-400">Password: password</span>
-        </div>
-        <div class="grid grid-cols-3 gap-1.5 text-xs">
-            <button type="button"
-                    onclick="fillCredentials('admin@saniatrace.test', 'password')"
-                    class="px-2 py-1.5 rounded bg-white border border-slate-200 hover:border-royal hover:text-royal text-slate-700 font-semibold transition text-center shadow-xs">
-                Admin
-            </button>
-            <button type="button"
-                    onclick="fillCredentials('operator@saniatrace.test', 'password')"
-                    class="px-2 py-1.5 rounded bg-white border border-slate-200 hover:border-royal hover:text-royal text-slate-700 font-semibold transition text-center shadow-xs">
-                Operator
-            </button>
-            <button type="button"
-                    onclick="fillCredentials('customer@saniatrace.test', 'password')"
-                    class="px-2 py-1.5 rounded bg-white border border-slate-200 hover:border-royal hover:text-royal text-slate-700 font-semibold transition text-center shadow-xs">
-                Customer
-            </button>
-        </div>
-    </div>
-
     <form method="POST" action="{{ route('login') }}" class="space-y-4">
         @csrf
 
@@ -86,11 +59,4 @@
             </p>
         @endif
     </form>
-
-    <script>
-        function fillCredentials(email, password) {
-            document.getElementById('email').value = email;
-            document.getElementById('password').value = password;
-        }
-    </script>
 </x-guest-layout>

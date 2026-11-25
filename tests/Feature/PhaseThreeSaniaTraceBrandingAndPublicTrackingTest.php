@@ -65,16 +65,16 @@ class PhaseThreeSaniaTraceBrandingAndPublicTrackingTest extends TestCase
         $response->assertSee('NON-EXISTENT-999');
     }
 
-    public function test_login_screen_includes_saniatrace_demo_account_fillers(): void
+    public function test_login_screen_renders_clean_authentication_form(): void
     {
         $response = $this->get('/login');
 
         $response->assertOk();
         $response->assertSee('Sign In to SaniaTrace');
-        $response->assertSee('Demo Accounts (1-Click Fill)');
-        $response->assertSee('admin@saniatrace.test');
-        $response->assertSee('operator@saniatrace.test');
-        $response->assertSee('customer@saniatrace.test');
+        $response->assertSee('Work Email Address');
+        $response->assertSee('Password');
+        $response->assertSee('Sign In to Account');
+        $response->assertDontSee('Demo Accounts (1-Click Fill)');
     }
 
     public function test_saniatrace_seeded_users_can_authenticate(): void
