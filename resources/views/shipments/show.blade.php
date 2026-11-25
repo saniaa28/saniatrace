@@ -10,9 +10,16 @@
 
     <style>
         #shipment-route-map, #shipment-map {
+            height: 384px !important;
+            min-height: 320px !important;
+            width: 100% !important;
+            display: block !important;
             background-color: #AAD3DF !important;
         }
         .leaflet-container {
+            height: 384px !important;
+            min-height: 320px !important;
+            width: 100% !important;
             background-color: #AAD3DF !important;
         }
     </style>
@@ -251,7 +258,7 @@
                     </div>
 
                     <!-- Map Container -->
-                    <div id="shipment-route-map" class="w-full h-80 sm:h-96 rounded-lg border border-slate-200 z-10 bg-[#AAD3DF]" style="background-color: #AAD3DF;"></div>
+                    <div id="shipment-route-map" class="w-full h-80 sm:h-96 rounded-lg border border-slate-200 z-10 bg-[#AAD3DF]" style="height: 384px !important; min-height: 320px !important; width: 100% !important; background-color: #AAD3DF;"></div>
                 </div>
 
                 <!-- Route Map Legend -->

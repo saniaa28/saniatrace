@@ -5,10 +5,21 @@
 
     <style>
         #global-fleet-map, #global-map {
+            height: 620px !important;
+            min-height: 550px !important;
+            width: 100% !important;
+            display: block !important;
             background-color: #AAD3DF !important;
         }
         .leaflet-container {
+            height: 620px !important;
+            min-height: 550px !important;
+            width: 100% !important;
             background-color: #AAD3DF !important;
+        }
+        .custom-fleet-pin-wrapper {
+            background: transparent !important;
+            border: none !important;
         }
         .leaflet-popup-content-wrapper {
             border-radius: 12px;
@@ -174,9 +185,9 @@
             </div>
 
             <!-- Leaflet Map Container with Floating Satellite & Regional Controls -->
-            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 shadow-card">
+            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 shadow-card" style="height: 620px !important; min-height: 620px !important;">
                 <!-- Top-Right Floating Satellite Layer Switcher (Matches user reference photo) -->
-                <div class="absolute top-3 right-3 z-[400] flex items-center bg-slate-900/85 backdrop-blur-md rounded-xl p-1 shadow-lg border border-white/20">
+                <div class="absolute top-3 right-3 z-[500] flex items-center bg-slate-900/85 backdrop-blur-md rounded-xl p-1 shadow-lg border border-white/20">
                     <button type="button"
                             id="layer-btn-satellite"
                             onclick="switchBaseLayer('satellite')"
@@ -194,7 +205,7 @@
                 </div>
 
                 <!-- Top-Left Floating Regional Preset (Quick zoom to Nusantara / Indonesia archipelago) -->
-                <div class="absolute top-3 left-14 z-[400] hidden sm:flex items-center bg-slate-900/85 backdrop-blur-md rounded-xl p-1 shadow-lg border border-white/20">
+                <div class="absolute top-3 left-14 z-[500] hidden sm:flex items-center bg-slate-900/85 backdrop-blur-md rounded-xl p-1 shadow-lg border border-white/20">
                     <button type="button"
                             onclick="focusRegion('nusantara')"
                             class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-white hover:bg-white/10 transition flex items-center gap-1.5">
@@ -207,7 +218,7 @@
                     </button>
                 </div>
 
-                <div id="global-fleet-map" class="w-full h-[640px] z-10 bg-[#AAD3DF]" style="background-color: #AAD3DF;"></div>
+                <div id="global-fleet-map" class="w-full z-10" style="height: 620px !important; min-height: 620px !important; width: 100% !important; display: block !important; background-color: #AAD3DF;"></div>
             </div>
 
             <!-- Map Legend -->
@@ -604,14 +615,18 @@
 
             // Focus on markers or default to Nusantara archipelago
             if (bounds.length > 0) {
-                globalMap.fitBounds(bounds, { padding: [50, 50], maxZoom: 6 });
+                try {
+                    globalMap.fitBounds(bounds, { padding: [50, 50], maxZoom: 6 });
+                } catch (e) {
+                    globalMap.setView([-2.5, 115.0], 5);
+                }
             } else {
                 globalMap.setView([-2.5, 115.0], 5);
             }
 
             setTimeout(() => {
                 if (globalMap) globalMap.invalidateSize();
-            }, 200);
+            }, 100);
         }
     </script>
 </x-app-layout>
