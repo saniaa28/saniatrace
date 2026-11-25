@@ -41,15 +41,33 @@
                 <a href="#how-it-works" class="hover:text-royal transition">Tracking Process</a>
             </nav>
 
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 sm:gap-3">
                 @if (Route::has('login'))
                     @auth
-                        <a href="{{ url('/dashboard') }}" class="inline-flex items-center px-4 py-2 bg-midnight text-white text-xs font-semibold rounded-lg hover:bg-slate-800 transition shadow-sm">
-                            Dashboard &rarr;
+                        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="text-slate-500 text-[11px]">User:</span>
+                            <span class="font-bold text-midnight font-mono">{{ Auth::user()->name }}</span>
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase font-mono {{ Auth::user()->role === 'ADMIN' ? 'bg-royal text-white' : (Auth::user()->role === 'OPERATOR' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700') }}">
+                                {{ Auth::user()->role }}
+                            </span>
+                        </div>
+
+                        <a href="{{ url('/dashboard') }}" class="inline-flex items-center gap-1 px-4 py-2 bg-midnight text-white text-xs font-semibold rounded-lg hover:bg-slate-800 transition shadow-sm">
+                            <span>Dashboard</span>
+                            <span>&rarr;</span>
                         </a>
+
+                        <form method="POST" action="{{ route('logout') }}" class="inline">
+                            @csrf
+                            <button type="submit" class="inline-flex items-center px-3 py-2 border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-200 hover:bg-red-50 text-xs font-semibold rounded-lg transition" title="Log Out / Ganti Akun">
+                                Log Out
+                            </button>
+                        </form>
                     @else
-                        <a href="{{ route('login') }}" class="inline-flex items-center px-4 py-2 bg-royal text-white text-xs font-semibold rounded-lg hover:bg-royal-700 transition shadow-sm">
-                            Sign In
+                        <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-royal text-white text-xs font-semibold rounded-lg hover:bg-royal-700 transition shadow-sm">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                            <span>Sign In / Login</span>
                         </a>
                         @if (Route::has('register'))
                             <a href="{{ route('register') }}" class="hidden sm:inline-flex items-center px-4 py-2 border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-50 transition">
@@ -114,6 +132,25 @@
                             @endif
                         </a>
                     @endforeach
+                </div>
+
+                <!-- Portal Access Bar -->
+                <div class="mt-5 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
+                    <span>Portal Akses & Manajemen:</span>
+                    @auth
+                        <span class="inline-flex items-center gap-1.5 font-medium text-slate-700 bg-white px-2.5 py-1 rounded-md border border-slate-200 shadow-xs">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <span>Sedang login sebagai <strong>{{ Auth::user()->name }}</strong> ({{ Auth::user()->role }})</span>
+                        </span>
+                        <a href="{{ url('/dashboard') }}" class="font-bold text-royal hover:underline inline-flex items-center gap-0.5">
+                            Buka Dashboard &rarr;
+                        </a>
+                    @else
+                        <a href="{{ route('login') }}" class="font-bold text-royal hover:underline inline-flex items-center gap-1 bg-white px-2.5 py-1 rounded-md border border-slate-200 shadow-xs">
+                            <svg class="w-3.5 h-3.5 text-royal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                            <span>Masuk ke Halaman Login (Admin / Operator / Customer) &rarr;</span>
+                        </a>
+                    @endauth
                 </div>
             </div>
 
