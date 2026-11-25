@@ -102,18 +102,41 @@ class Shipment extends Model
         $originType = strtoupper((string) ($this->originLocation?->type ?? ''));
         $destType = strtoupper((string) ($this->destinationLocation?->type ?? ''));
 
-        if ($originType === 'AIRPORT' || $destType === 'AIRPORT' || str_contains($carrierName, 'air') || str_contains($carrierName, 'dhl') || $carrierCode === 'DHLG') {
+        // 1. Air Freight Check
+        if (
+            $originType === 'AIRPORT' ||
+            $destType === 'AIRPORT' ||
+            in_array($carrierCode, ['DHLG', 'GIAC', 'LION'], true) ||
+            str_contains($carrierName, 'air') ||
+            str_contains($carrierName, 'flight') ||
+            str_contains($carrierName, 'dhl')
+        ) {
             return 'AIR';
         }
 
-        if ($originType === 'PORT' || $destType === 'PORT' || in_array($carrierCode, ['MAEU', 'MSCU', 'CMDU', 'HLCU', 'EGLV'], true) || str_contains($carrierName, 'line') || str_contains($carrierName, 'shipping')) {
-            return 'OCEAN';
-        }
-
-        if ($originType === 'WAREHOUSE' || $destType === 'WAREHOUSE' || $originType === 'CITY' || $destType === 'CITY') {
+        // 2. Land / Road & Rail Freight Check
+        // Explicit land/rail carrier codes or keywords, or inland trips to/from warehouse / dry port / rail hub
+        if (
+            in_array($carrierCode, ['DBSK', 'KALOG', 'POSI'], true) ||
+            str_contains($carrierName, 'rail') ||
+            str_contains($carrierName, 'truck') ||
+            str_contains($carrierName, 'kereta') ||
+            str_contains($carrierName, 'haulage') ||
+            str_contains($carrierName, 'darat') ||
+            str_contains($carrierName, 'schenker') ||
+            ($originType === 'WAREHOUSE' && $destType === 'WAREHOUSE') ||
+            (($originType === 'WAREHOUSE' || $destType === 'WAREHOUSE' || $originType === 'CITY' || $destType === 'CITY') &&
+                !in_array($carrierCode, ['MAEU', 'MSCU', 'CMDU', 'HLCU', 'EGLV', 'PLNI', 'SMDR', 'SPIL'], true) &&
+                !str_contains($carrierName, 'line') &&
+                !str_contains($carrierName, 'shipping') &&
+                !str_contains($carrierName, 'samudera') &&
+                !str_contains($carrierName, 'pelni') &&
+                !str_contains($carrierName, 'spil'))
+        ) {
             return 'LAND';
         }
 
+        // 3. Ocean Freight
         return 'OCEAN';
     }
 
@@ -124,8 +147,8 @@ class Shipment extends Model
      */
     public function getTransportModeDetailsAttribute(): array
     {
-        return match ($this->transport_mode) {
-            'AIR' => [
+        if ($this->transport_mode === 'AIR') {
+            return [
                 'mode' => 'AIR',
                 'label' => 'Air Freight (Udara)',
                 'badge' => 'Udara / Air',
@@ -133,25 +156,35 @@ class Shipment extends Model
                 'vehicle_type' => 'Cargo Aircraft / Flight',
                 'class' => 'bg-sky-50 text-sky-700 border-sky-200 ring-sky-600/20',
                 'accent' => 'text-sky-600',
-            ],
-            'LAND' => [
+            ];
+        }
+
+        if ($this->transport_mode === 'LAND') {
+            $carrierCode = strtoupper((string) ($this->carrier?->code ?? ''));
+            $carrierName = strtolower((string) ($this->carrier?->name ?? ''));
+            $isRail = in_array($carrierCode, ['KALOG'], true)
+                || str_contains($carrierName, 'rail')
+                || str_contains($carrierName, 'kereta');
+
+            return [
                 'mode' => 'LAND',
-                'label' => 'Road / Land Freight (Darat)',
-                'badge' => 'Darat / Land',
+                'label' => $isRail ? 'Rail Freight (Kereta Logistik)' : 'Road Freight (Truk Kontainer)',
+                'badge' => $isRail ? 'Darat / Kereta' : 'Darat / Truk',
                 'icon' => '',
-                'vehicle_type' => 'Haulage Truck / Inland Transfer',
+                'vehicle_type' => $isRail ? 'Freight Train / Container Rail' : 'Prime Mover Container Truck',
                 'class' => 'bg-amber-50 text-amber-700 border-amber-200 ring-amber-600/20',
                 'accent' => 'text-amber-600',
-            ],
-            default => [
-                'mode' => 'OCEAN',
-                'label' => 'Ocean Freight (Laut)',
-                'badge' => 'Laut / Sea',
-                'icon' => '',
-                'vehicle_type' => 'Container Vessel',
-                'class' => 'bg-indigo-50 text-indigo-700 border-indigo-200 ring-indigo-600/20',
-                'accent' => 'text-indigo-600',
-            ],
-        };
+            ];
+        }
+
+        return [
+            'mode' => 'OCEAN',
+            'label' => 'Ocean Freight (Laut)',
+            'badge' => 'Laut / Sea',
+            'icon' => '',
+            'vehicle_type' => 'Container Vessel',
+            'class' => 'bg-indigo-50 text-indigo-700 border-indigo-200 ring-indigo-600/20',
+            'accent' => 'text-indigo-600',
+        ];
     }
 }

@@ -118,6 +118,22 @@ class ExpandedFleetSeeder extends Seeder
                 'latitude' => -7.3798000,
                 'longitude' => 112.7875000,
             ],
+            [
+                'name' => 'Terminal Petikemas Gedebage, Bandung',
+                'code' => 'IDBDG',
+                'type' => 'WAREHOUSE',
+                'country' => 'Indonesia',
+                'latitude' => -6.9425000,
+                'longitude' => 107.6890000,
+            ],
+            [
+                'name' => 'Logistics Distribution Hub, Semarang',
+                'code' => 'IDSMG-HUB',
+                'type' => 'WAREHOUSE',
+                'country' => 'Indonesia',
+                'latitude' => -6.9740000,
+                'longitude' => 110.4200000,
+            ],
         ];
 
         foreach ($extraLocations as $loc) {
@@ -166,6 +182,18 @@ class ExpandedFleetSeeder extends Seeder
                 'name' => 'Lion Cargo & Express',
                 'code' => 'LION',
                 'contact_email' => 'cargo@lionair.cargotrace.test',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'PT Kereta Api Logistik (KALOG)',
+                'code' => 'KALOG',
+                'contact_email' => 'cs@kalogistics.cargotrace.test',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Pos Logistik Indonesia (PosLog)',
+                'code' => 'POSI',
+                'contact_email' => 'freight@poslogistics.cargotrace.test',
                 'is_active' => true,
             ],
         ];
@@ -691,6 +719,92 @@ class ExpandedFleetSeeder extends Seeder
                 ],
                 'exceptions' => [],
                 'notifications' => [],
+                'audit' => [
+                    ['user_id' => $operator->id, 'action' => 'shipment.tracking_updated', 'old_values' => ['current_status' => 'PICKED_UP'], 'new_values' => ['current_status' => 'IN_TRANSIT']],
+                ],
+            ],
+
+            // CT-2026-0020: Land / Rail Freight - Jakarta (Tanjung Priok) to Bandung (Gedebage Rail Terminal)
+            [
+                'shipment' => [
+                    'shipment_number' => 'CT-2026-0020',
+                    'customer_id' => $customer1->id,
+                    'carrier_id' => $carriers['KALOG']->id,
+                    'origin_location_id' => $locations['IDJKT']->id,
+                    'destination_location_id' => $locations['IDBDG']->id,
+                    'cargo_type' => 'Heavy Industrial Machining Parts & Textile Fabrics',
+                    'weight_kg' => 18500.00,
+                    'volume_cbm' => 45.00,
+                    'expected_departure' => $now->copy()->subHours(8),
+                    'expected_arrival' => $now->copy()->addHours(4),
+                    'estimated_arrival' => $now->copy()->addHours(4),
+                    'current_status' => 'IN_TRANSIT',
+                    'is_delayed' => false,
+                    'delay_hours' => 0.00,
+                    'delay_severity' => null,
+                    'delay_reason' => null,
+                ],
+                'items' => [
+                    ['description' => 'Industrial Diesel Generator Spares', 'quantity' => 12, 'unit' => 'skids', 'weight_kg' => 11000.00],
+                    ['description' => 'High-Density Textile & Garment Fabrics', 'quantity' => 240, 'unit' => 'rolls', 'weight_kg' => 7500.00],
+                ],
+                'events' => [
+                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 12, 'location' => $locations['IDJKT'], 'description' => 'Dedicated intermodal container rail service booked.'],
+                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 8, 'location' => $locations['IDJKT'], 'description' => 'Loaded onto KALOG flatcar rail consist at Priok siding.'],
+                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 2, 'location' => $locations['IDBDG'], 'location_name' => 'Koridor Rel Purwakarta - Padalarang (KALOG)', 'latitude' => -6.5500, 'longitude' => 107.4500, 'description' => 'Freight train KLB Logistik passing mountainous rail segment en route to Terminal Gedebage.'],
+                ],
+                'exceptions' => [],
+                'notifications' => [
+                    [
+                        'user_id' => $customer1->id,
+                        'title' => 'Shipment CT-2026-0020 Kereta Logistik Bergerak',
+                        'message' => 'Pengiriman kargo kereta api CT-2026-0020 sedang melintas di jalur Purwakarta menuju Bandung.',
+                        'read_at' => null,
+                    ],
+                ],
+                'audit' => [
+                    ['user_id' => $operator->id, 'action' => 'shipment.tracking_updated', 'old_values' => ['current_status' => 'PICKED_UP'], 'new_values' => ['current_status' => 'IN_TRANSIT']],
+                ],
+            ],
+
+            // CT-2026-0021: Land Freight - Cikarang Dry Port to Semarang Logistics Hub (Trans-Java Trucking)
+            [
+                'shipment' => [
+                    'shipment_number' => 'CT-2026-0021',
+                    'customer_id' => $customer2->id,
+                    'carrier_id' => $carriers['POSI']->id,
+                    'origin_location_id' => $locations['IDCKG']->id,
+                    'destination_location_id' => $locations['IDSMG-HUB']->id,
+                    'cargo_type' => 'Fast-Moving Consumer Goods & Industrial Polymer',
+                    'weight_kg' => 16800.00,
+                    'volume_cbm' => 42.00,
+                    'expected_departure' => $now->copy()->subHours(6),
+                    'expected_arrival' => $now->copy()->addHours(3),
+                    'estimated_arrival' => $now->copy()->addHours(3),
+                    'current_status' => 'IN_TRANSIT',
+                    'is_delayed' => false,
+                    'delay_hours' => 0.00,
+                    'delay_severity' => null,
+                    'delay_reason' => null,
+                ],
+                'items' => [
+                    ['description' => 'Industrial Polymer Resin Pellets', 'quantity' => 300, 'unit' => 'heavy sacks', 'weight_kg' => 9000.00],
+                    ['description' => 'Packaged FMCG Food Products', 'quantity' => 450, 'unit' => 'cartons', 'weight_kg' => 7800.00],
+                ],
+                'events' => [
+                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 10, 'location' => $locations['IDCKG'], 'description' => 'Trans-Java expressway linehaul truck dispatch booked.'],
+                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 6, 'location' => $locations['IDCKG'], 'description' => 'Prime mover 40ft container trailer departed Cikarang Dry Port.'],
+                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 1, 'location' => $locations['IDSMG-HUB'], 'location_name' => 'Tol Trans-Jawa Pantura KM 365 (Batang-Kendal)', 'latitude' => -6.9100, 'longitude' => 109.8200, 'description' => 'Pos Logistik container truck convoy cruising eastbound towards Semarang distribution hub.'],
+                ],
+                'exceptions' => [],
+                'notifications' => [
+                    [
+                        'user_id' => $customer2->id,
+                        'title' => 'Shipment CT-2026-0021 Truk Trans-Jawa',
+                        'message' => 'Truk kontainer pengiriman CT-2026-0021 melintasi Tol Trans-Jawa KM 365 menuju Semarang.',
+                        'read_at' => null,
+                    ],
+                ],
                 'audit' => [
                     ['user_id' => $operator->id, 'action' => 'shipment.tracking_updated', 'old_values' => ['current_status' => 'PICKED_UP'], 'new_values' => ['current_status' => 'IN_TRANSIT']],
                 ],

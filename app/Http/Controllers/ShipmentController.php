@@ -75,25 +75,29 @@ class ShipmentController extends Controller
             $query->whereDate('expected_departure', '<=', $dateTo);
         }
 
+        // Base user-scoped shipments for tabs and mode breakdown
+        $baseCountQuery = Shipment::query();
+        if ($user->isCustomer()) {
+            $baseCountQuery->where('customer_id', $user->id);
+        }
+        $userScopeShipments = (clone $baseCountQuery)->with(['carrier', 'originLocation', 'destinationLocation'])->get();
+        $allCount = $userScopeShipments->count();
+        $oceanCount = $userScopeShipments->filter(fn ($s) => $s->transport_mode === 'OCEAN')->count();
+        $airCount = $userScopeShipments->filter(fn ($s) => $s->transport_mode === 'AIR')->count();
+        $landCount = $userScopeShipments->filter(fn ($s) => $s->transport_mode === 'LAND')->count();
+
         // 7. Transport Mode Filter (ocean, air, land)
         if ($mode = strtolower(trim((string) $request->input('mode')))) {
-            if ($mode === 'air') {
-                $query->where(function ($q) {
-                    $q->whereHas('originLocation', fn ($l) => $l->where('type', 'AIRPORT'))
-                      ->orWhereHas('destinationLocation', fn ($l) => $l->where('type', 'AIRPORT'))
-                      ->orWhereHas('carrier', fn ($c) => $c->where('code', 'DHLG')->orWhere('name', 'like', '%Air%')->orWhere('name', 'like', '%DHL%'));
-                });
-            } elseif ($mode === 'ocean') {
-                $query->where(function ($q) {
-                    $q->whereHas('originLocation', fn ($l) => $l->where('type', 'PORT'))
-                      ->orWhereHas('destinationLocation', fn ($l) => $l->where('type', 'PORT'))
-                      ->orWhereHas('carrier', fn ($c) => $c->whereIn('code', ['MAEU', 'MSCU', 'CMDU', 'HLCU', 'EGLV'])->orWhere('name', 'like', '%Line%')->orWhere('name', 'like', '%Shipping%'));
-                });
-            } elseif ($mode === 'land') {
-                $query->where(function ($q) {
-                    $q->whereHas('originLocation', fn ($l) => $l->whereIn('type', ['WAREHOUSE', 'CITY']))
-                      ->orWhereHas('destinationLocation', fn ($l) => $l->whereIn('type', ['WAREHOUSE', 'CITY']));
-                });
+            $targetMode = match ($mode) {
+                'air' => 'AIR',
+                'land' => 'LAND',
+                'ocean' => 'OCEAN',
+                default => null,
+            };
+
+            if ($targetMode) {
+                $matchingIds = $userScopeShipments->filter(fn ($s) => $s->transport_mode === $targetMode)->pluck('id');
+                $query->whereIn('id', $matchingIds);
             }
         }
 
@@ -107,24 +111,6 @@ class ShipmentController extends Controller
         };
 
         $shipments = $query->paginate(10)->withQueryString();
-
-        // Mode breakdown metrics for quick tabs
-        $baseCountQuery = Shipment::query();
-        if ($user->isCustomer()) {
-            $baseCountQuery->where('customer_id', $user->id);
-        }
-        $allCount = (clone $baseCountQuery)->count();
-        $airCount = (clone $baseCountQuery)->where(function ($q) {
-            $q->whereHas('originLocation', fn ($l) => $l->where('type', 'AIRPORT'))
-              ->orWhereHas('destinationLocation', fn ($l) => $l->where('type', 'AIRPORT'))
-              ->orWhereHas('carrier', fn ($c) => $c->where('code', 'DHLG')->orWhere('name', 'like', '%Air%')->orWhere('name', 'like', '%DHL%'));
-        })->count();
-        $oceanCount = (clone $baseCountQuery)->where(function ($q) {
-            $q->whereHas('originLocation', fn ($l) => $l->where('type', 'PORT'))
-              ->orWhereHas('destinationLocation', fn ($l) => $l->where('type', 'PORT'))
-              ->orWhereHas('carrier', fn ($c) => $c->whereIn('code', ['MAEU', 'MSCU', 'CMDU', 'HLCU', 'EGLV'])->orWhere('name', 'like', '%Line%')->orWhere('name', 'like', '%Shipping%'));
-        })->count();
-        $landCount = max(0, $allCount - $oceanCount - $airCount);
 
         $carriers = Carrier::where('is_active', true)->orderBy('name')->get();
         $locations = Location::orderBy('name')->get();

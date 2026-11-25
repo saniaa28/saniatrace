@@ -180,7 +180,7 @@
                 </div>
 
                 <div class="text-xs text-slate-500 font-medium">
-                    Showing <span id="visible-count" class="font-bold text-midnight font-mono">0</span> plotted vessels
+                    Showing <span id="visible-count" class="font-bold text-midnight font-mono">0</span> plotted consignments (Laut, Udara & Darat)
                 </div>
             </div>
 
@@ -242,8 +242,19 @@
                     </span>
                 </div>
 
-                <div class="text-[11px] font-mono text-slate-400">
-                    Live OpenStreetMap Geospatial Intelligence
+                <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium border-t sm:border-t-0 sm:border-l border-slate-200 pt-2 sm:pt-0 sm:pl-4">
+                    <span class="inline-flex items-center gap-1 text-slate-700 font-semibold">
+                        <span class="text-sm">⚓</span>
+                        <span>Laut (Kapal)</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1 text-slate-700 font-semibold">
+                        <span class="text-sm">✈️</span>
+                        <span>Udara (Pesawat)</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1 text-slate-700 font-semibold">
+                        <span class="text-sm">🚛</span>
+                        <span>Darat (Truk & Kereta)</span>
+                    </span>
                 </div>
             </div>
         </div>

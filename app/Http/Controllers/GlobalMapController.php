@@ -131,7 +131,7 @@ class GlobalMapController extends Controller
                 $statusBadge = $shipment->current_status;
             }
 
-            // High-fidelity map marker label matching real-world transport ops
+            // High-fidelity map marker label matching real-world multimodal transport ops
             $markerLabel = match ($shipment->transport_mode) {
                 'AIR' => 'Pesawat',
                 'LAND' => 'Truk',
@@ -145,8 +145,41 @@ class GlobalMapController extends Controller
                     $markerLabel = 'Kapal Makassar';
                 } elseif (str_contains($shipment->originLocation?->name ?? '', 'Medan')) {
                     $markerLabel = 'Kapal Medan';
+                } elseif (str_contains($shipment->destinationLocation?->name ?? '', 'Balikpapan') || str_contains($shipment->originLocation?->name ?? '', 'Balikpapan')) {
+                    $markerLabel = 'Kapal Balikpapan';
                 } elseif (str_contains($shipment->destinationLocation?->name ?? '', 'Singapore') || str_contains($shipment->originLocation?->name ?? '', 'Singapore')) {
                     $markerLabel = 'Kapal Singapura';
+                }
+            } elseif ($shipment->transport_mode === 'AIR') {
+                if (str_contains($shipment->carrier?->name ?? '', 'Garuda') || $shipment->carrier?->code === 'GIAC') {
+                    $markerLabel = 'Pesawat Garuda';
+                } elseif (str_contains($shipment->carrier?->name ?? '', 'Lion') || $shipment->carrier?->code === 'LION') {
+                    $markerLabel = 'Pesawat Lion';
+                } elseif (str_contains($shipment->carrier?->name ?? '', 'DHL') || $shipment->carrier?->code === 'DHLG') {
+                    $markerLabel = 'Pesawat DHL';
+                } else {
+                    $markerLabel = 'Pesawat Kargo';
+                }
+            } elseif ($shipment->transport_mode === 'LAND') {
+                $carrierCode = strtoupper((string) ($shipment->carrier?->code ?? ''));
+                $carrierName = strtolower((string) ($shipment->carrier?->name ?? ''));
+                $destName = strtolower((string) ($shipment->destinationLocation?->name ?? ''));
+                $origName = strtolower((string) ($shipment->originLocation?->name ?? ''));
+                $destCode = strtoupper((string) ($shipment->destinationLocation?->code ?? ''));
+                $origCode = strtoupper((string) ($shipment->originLocation?->code ?? ''));
+
+                if ($destCode === 'IDBDG' || $origCode === 'IDBDG' || str_contains($destName, 'gedebage') || str_contains($destName, 'bandung')) {
+                    $markerLabel = 'Kereta KALOG Bandung';
+                } elseif ($destCode === 'IDSMG-HUB' || str_contains($destName, 'semarang')) {
+                    $markerLabel = 'Truk Trans-Jawa';
+                } elseif ($destCode === 'IDCKG' || $origCode === 'IDCKG' || str_contains($destName, 'cikarang') || str_contains($origName, 'cikarang')) {
+                    $markerLabel = 'Truk Cikarang';
+                } elseif ($destCode === 'DEDUI' || str_contains($destName, 'duisburg')) {
+                    $markerLabel = 'Kereta Logistik';
+                } elseif ($carrierCode === 'KALOG' || str_contains($carrierName, 'kereta')) {
+                    $markerLabel = 'Kereta Api Logistik';
+                } else {
+                    $markerLabel = 'Truk Kontainer';
                 }
             }
 
