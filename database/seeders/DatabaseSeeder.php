@@ -20,5 +20,9 @@ class DatabaseSeeder extends Seeder
             LocationSeeder::class,
             ShipmentSeeder::class,
         ]);
+
+        if (!app()->environment('testing')) {
+            $this->call(ExpandedFleetSeeder::class);
+        }
     }
 }
