@@ -27,7 +27,6 @@
                     {{ $shipment->shipment_number }}
                 </h1>
                 <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold border {{ $shipment->transport_mode_details['class'] }} shrink-0">
-                    <span>{{ $shipment->transport_mode_details['icon'] }}</span>
                     <span>{{ $shipment->transport_mode_details['label'] }}</span>
                 </span>
                 <x-status-badge :status="$shipment->current_status" class="shrink-0" />
@@ -80,9 +79,8 @@
                 <div>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Moda Transportasi</span>
                     <div class="mt-2 text-xs space-y-1">
-                        <div class="font-bold text-midnight text-sm flex items-center gap-1.5">
-                            <span>{{ $shipment->transport_mode_details['icon'] }}</span>
-                            <span>{{ $shipment->transport_mode_details['label'] }}</span>
+                        <div class="font-bold text-midnight text-sm">
+                            {{ $shipment->transport_mode_details['label'] }}
                         </div>
                         <div class="text-slate-600 font-medium">
                             Armada: {{ $shipment->transport_mode_details['vehicle_type'] }}

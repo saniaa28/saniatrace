@@ -123,7 +123,7 @@
             <div class="bg-gradient-to-br from-indigo-900 via-midnight to-slate-900 rounded-xl p-4 text-white border border-indigo-800/40 shadow-card flex items-center justify-between">
                 <div>
                     <div class="flex items-center gap-1.5 text-indigo-300 text-[11px] font-bold uppercase tracking-wider">
-                        <span>🚢</span>
+                        <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
                         <span>Laut / Ocean Freight</span>
                     </div>
                     <div class="mt-2 text-2xl font-mono font-extrabold text-white">
@@ -140,7 +140,7 @@
             <div class="bg-gradient-to-br from-sky-900 via-slate-900 to-midnight rounded-xl p-4 text-white border border-sky-800/40 shadow-card flex items-center justify-between">
                 <div>
                     <div class="flex items-center gap-1.5 text-sky-300 text-[11px] font-bold uppercase tracking-wider">
-                        <span>✈️</span>
+                        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
                         <span>Udara / Air Freight</span>
                     </div>
                     <div class="mt-2 text-2xl font-mono font-extrabold text-white">
@@ -157,7 +157,7 @@
             <div class="bg-gradient-to-br from-amber-950 via-slate-900 to-midnight rounded-xl p-4 text-white border border-amber-800/40 shadow-card flex items-center justify-between">
                 <div>
                     <div class="flex items-center gap-1.5 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
-                        <span>🚛</span>
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
                         <span>Darat / Land & Rail</span>
                     </div>
                     <div class="mt-2 text-2xl font-mono font-extrabold text-white">

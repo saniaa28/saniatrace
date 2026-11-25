@@ -166,7 +166,6 @@
                                             {{ $trackedShipment->shipment_number }}
                                         </h2>
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border {{ $trackedShipment->transport_mode_details['class'] }}">
-                                            <span>{{ $trackedShipment->transport_mode_details['icon'] }}</span>
                                             <span>{{ $trackedShipment->transport_mode_details['label'] }}</span>
                                         </span>
                                         <x-status-badge :status="$trackedShipment->current_status" />

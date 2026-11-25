@@ -420,7 +420,6 @@
                                 <span class="font-mono font-extrabold text-sm text-midnight">${shipment.shipment_number}</span>
                                 <div class="mt-0.5">
                                     <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold border ${shipment.transport_mode_details?.class || 'bg-slate-100 text-slate-700 border-slate-200'}">
-                                        <span>${shipment.transport_mode_details?.icon || '🚢'}</span>
                                         <span>${shipment.transport_mode_details?.badge || 'Laut'}</span>
                                     </span>
                                 </div>

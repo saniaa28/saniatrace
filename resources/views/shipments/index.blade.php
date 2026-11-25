@@ -33,25 +33,25 @@
             @endphp
             <a href="{{ request()->fullUrlWithQuery(['mode' => null]) }}"
                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === '' ? 'bg-midnight text-white border-midnight shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50' }}">
-                <span>🌐 Semua Moda (All)</span>
+                <span>Semua Moda (All)</span>
                 <span class="px-1.5 py-0.5 rounded-full text-[10px] {{ $activeMode === '' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700' }}">{{ $allCount ?? $shipments->total() }}</span>
             </a>
 
             <a href="{{ request()->fullUrlWithQuery(['mode' => 'ocean']) }}"
                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === 'ocean' ? 'bg-indigo-700 text-white border-indigo-700 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50' }}">
-                <span>🚢 Laut / Ocean Freight</span>
+                <span>Laut / Ocean Freight</span>
                 <span class="px-1.5 py-0.5 rounded-full text-[10px] {{ $activeMode === 'ocean' ? 'bg-white/20 text-white' : 'bg-indigo-50 text-indigo-700' }}">{{ $oceanCount ?? 0 }}</span>
             </a>
 
             <a href="{{ request()->fullUrlWithQuery(['mode' => 'air']) }}"
                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === 'air' ? 'bg-sky-700 text-white border-sky-700 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50' }}">
-                <span>✈️ Udara / Air Freight</span>
+                <span>Udara / Air Freight</span>
                 <span class="px-1.5 py-0.5 rounded-full text-[10px] {{ $activeMode === 'air' ? 'bg-white/20 text-white' : 'bg-sky-50 text-sky-700' }}">{{ $airCount ?? 0 }}</span>
             </a>
 
             <a href="{{ request()->fullUrlWithQuery(['mode' => 'land']) }}"
                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === 'land' ? 'bg-amber-700 text-white border-amber-700 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50' }}">
-                <span>🚛 Darat / Land & Rail</span>
+                <span>Darat / Land & Rail</span>
                 <span class="px-1.5 py-0.5 rounded-full text-[10px] {{ $activeMode === 'land' ? 'bg-white/20 text-white' : 'bg-amber-50 text-amber-700' }}">{{ $landCount ?? 0 }}</span>
             </a>
         </div>
@@ -229,7 +229,6 @@
                                 @endif
                                 <td class="px-5 py-4">
                                     <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border {{ $shipment->transport_mode_details['class'] }}">
-                                        <span>{{ $shipment->transport_mode_details['icon'] }}</span>
                                         <span>{{ $shipment->transport_mode_details['badge'] }}</span>
                                     </div>
                                     <div class="font-medium text-slate-900 mt-1">{{ $shipment->carrier->name }}</div>
