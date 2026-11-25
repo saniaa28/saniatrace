@@ -32,27 +32,43 @@
                 $activeMode = strtolower((string) request('mode', ''));
             @endphp
             <a href="{{ request()->fullUrlWithQuery(['mode' => null]) }}"
-               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === '' ? 'bg-midnight text-white border-midnight shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50' }}">
+               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === '' ? 'bg-midnight text-white border-midnight shadow-xs font-bold' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:text-midnight' }}"
+               style="{{ $activeMode === '' ? 'background-color: #0B1F44 !important; color: #ffffff !important; border-color: #0B1F44 !important;' : 'background-color: #ffffff; color: #334155; border-color: #cbd5e1;' }}">
                 <span>Semua Moda (All)</span>
-                <span class="px-1.5 py-0.5 rounded-full text-[10px] {{ $activeMode === '' ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700' }}">{{ $allCount ?? $shipments->total() }}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold"
+                      style="{{ $activeMode === '' ? 'background-color: rgba(255,255,255,0.2) !important; color: #ffffff !important;' : 'background-color: #f1f5f9; color: #334155;' }}">
+                    {{ $allCount ?? $shipments->total() }}
+                </span>
             </a>
 
             <a href="{{ request()->fullUrlWithQuery(['mode' => 'ocean']) }}"
-               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === 'ocean' ? 'bg-indigo-700 text-white border-indigo-700 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50' }}">
+               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === 'ocean' ? 'bg-midnight text-white border-midnight shadow-xs font-bold' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:text-midnight' }}"
+               style="{{ $activeMode === 'ocean' ? 'background-color: #0B1F44 !important; color: #ffffff !important; border-color: #0B1F44 !important;' : 'background-color: #ffffff; color: #334155; border-color: #cbd5e1;' }}">
                 <span>Laut / Ocean Freight</span>
-                <span class="px-1.5 py-0.5 rounded-full text-[10px] {{ $activeMode === 'ocean' ? 'bg-white/20 text-white' : 'bg-indigo-50 text-indigo-700' }}">{{ $oceanCount ?? 0 }}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold"
+                      style="{{ $activeMode === 'ocean' ? 'background-color: rgba(255,255,255,0.2) !important; color: #ffffff !important;' : 'background-color: #f1f5f9; color: #334155;' }}">
+                    {{ $oceanCount ?? 0 }}
+                </span>
             </a>
 
             <a href="{{ request()->fullUrlWithQuery(['mode' => 'air']) }}"
-               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === 'air' ? 'bg-sky-700 text-white border-sky-700 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50' }}">
+               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === 'air' ? 'bg-midnight text-white border-midnight shadow-xs font-bold' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:text-midnight' }}"
+               style="{{ $activeMode === 'air' ? 'background-color: #0B1F44 !important; color: #ffffff !important; border-color: #0B1F44 !important;' : 'background-color: #ffffff; color: #334155; border-color: #cbd5e1;' }}">
                 <span>Udara / Air Freight</span>
-                <span class="px-1.5 py-0.5 rounded-full text-[10px] {{ $activeMode === 'air' ? 'bg-white/20 text-white' : 'bg-sky-50 text-sky-700' }}">{{ $airCount ?? 0 }}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold"
+                      style="{{ $activeMode === 'air' ? 'background-color: rgba(255,255,255,0.2) !important; color: #ffffff !important;' : 'background-color: #f1f5f9; color: #334155;' }}">
+                    {{ $airCount ?? 0 }}
+                </span>
             </a>
 
             <a href="{{ request()->fullUrlWithQuery(['mode' => 'land']) }}"
-               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === 'land' ? 'bg-amber-700 text-white border-amber-700 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50' }}">
+               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === 'land' ? 'bg-midnight text-white border-midnight shadow-xs font-bold' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:text-midnight' }}"
+               style="{{ $activeMode === 'land' ? 'background-color: #0B1F44 !important; color: #ffffff !important; border-color: #0B1F44 !important;' : 'background-color: #ffffff; color: #334155; border-color: #cbd5e1;' }}">
                 <span>Darat / Land & Rail</span>
-                <span class="px-1.5 py-0.5 rounded-full text-[10px] {{ $activeMode === 'land' ? 'bg-white/20 text-white' : 'bg-amber-50 text-amber-700' }}">{{ $landCount ?? 0 }}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold"
+                      style="{{ $activeMode === 'land' ? 'background-color: rgba(255,255,255,0.2) !important; color: #ffffff !important;' : 'background-color: #f1f5f9; color: #334155;' }}">
+                    {{ $landCount ?? 0 }}
+                </span>
             </a>
         </div>
 
