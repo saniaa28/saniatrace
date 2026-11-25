@@ -216,8 +216,23 @@
                             <span class="text-[11px] font-mono text-slate-400 hidden sm:inline">&bull; OpenStreetMap & Leaflet.js</span>
                         </div>
 
-                        <!-- Real-Time Map Refresh Controls -->
-                        <div class="flex items-center gap-3 text-xs">
+                        <!-- Real-Time Map Refresh Controls & Satellite Switcher -->
+                        <div class="flex items-center gap-2 sm:gap-3 text-xs">
+                            <div class="flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+                                <button type="button"
+                                        id="detail-layer-btn-satellite"
+                                        onclick="switchDetailBaseLayer('satellite')"
+                                        class="px-2 py-0.5 rounded text-[10px] font-bold transition flex items-center gap-1 bg-royal text-white shadow-xs">
+                                    <span>Satelit</span>
+                                </button>
+                                <button type="button"
+                                        id="detail-layer-btn-street"
+                                        onclick="switchDetailBaseLayer('street')"
+                                        class="px-2 py-0.5 rounded text-[10px] font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1 bg-transparent">
+                                    <span>Peta</span>
+                                </button>
+                            </div>
+
                             <label class="hidden sm:inline-flex items-center gap-1.5 text-slate-600 cursor-pointer">
                                 <input type="checkbox" id="auto-refresh-toggle" class="rounded border-slate-300 text-royal shadow-xs focus:ring-royal w-3.5 h-3.5">
                                 <span class="text-[11px]">Auto (30s)</span>
@@ -712,24 +727,32 @@
             }
         });
 
-        function createCustomPin(color, label, isPulsing = false) {
+        let mapStreetLayer = null;
+        let mapSatelliteHybrid = null;
+
+        function createCustomPin(color, label, isPulsing = false, pillText = '') {
             const pulseHtml = isPulsing 
-                ? `<span class="absolute -inset-1 rounded-full bg-blue-500 opacity-75 animate-ping"></span>` 
+                ? `<span class="absolute -inset-1 rounded-full animate-ping opacity-75" style="background-color: ${color};"></span>` 
+                : '';
+
+            const pillHtml = pillText 
+                ? `<div class="mt-1 px-2 py-0.5 rounded-full bg-slate-900/90 backdrop-blur-md text-white text-[9px] font-bold tracking-tight shadow-md border border-white/30 whitespace-nowrap">${pillText}</div>` 
                 : '';
 
             return L.divIcon({
                 className: 'custom-map-marker',
                 html: `
-                    <div class="relative flex items-center justify-center">
-                        ${pulseHtml}
-                        <div class="w-6 h-6 rounded-full flex items-center justify-center shadow-md border-2 border-white text-white font-bold text-[10px]" style="background-color: ${color};">
-                            ${label}
+                    <div class="relative flex flex-col items-center justify-center select-none transform hover:scale-110 transition-transform -translate-x-1/2 -translate-y-1/2" style="width: max-content;">
+                        <div class="relative flex items-center justify-center w-7 h-7 rounded-full shadow-lg border-2 border-white text-white font-bold text-[10px]" style="background-color: ${color};">
+                            ${pulseHtml}
+                            <span>${label}</span>
                         </div>
+                        ${pillHtml}
                     </div>
                 `,
-                iconSize: [24, 24],
-                iconAnchor: [12, 12],
-                popupAnchor: [0, -14],
+                iconSize: [28, pillText ? 48 : 28],
+                iconAnchor: [14, pillText ? 24 : 14],
+                popupAnchor: [0, -18],
             });
         }
 
@@ -746,14 +769,37 @@
                 worldCopyJump: false,
             });
 
-            // OpenStreetMap Tile Layer with visible attribution
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            // 1. Esri World Imagery (High-Resolution Earth Satellite View)
+            const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                minZoom: 2,
+                maxZoom: 18,
+                noWrap: true,
+                bounds: [[-85, -180], [85, 180]],
+                attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+            });
+
+            // 2. Esri World Boundaries and Places (Borders & Coastal Place Names Overlay)
+            const labelsLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+                minZoom: 2,
+                maxZoom: 18,
+                noWrap: true,
+                bounds: [[-85, -180], [85, 180]],
+                opacity: 0.95
+            });
+
+            mapSatelliteHybrid = L.layerGroup([satLayer, labelsLayer]);
+
+            // 3. OpenStreetMap Streets Layer
+            mapStreetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 minZoom: 2,
                 maxZoom: 18,
                 noWrap: true,
                 bounds: [[-85, -180], [85, 180]],
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
-            }).addTo(map);
+            });
+
+            // Default: Satellite Earth Hybrid
+            mapSatelliteHybrid.addTo(map);
 
             window.addEventListener('resize', () => {
                 if (map) {
@@ -762,6 +808,27 @@
             });
 
             await refreshLiveMap();
+        }
+
+        function switchDetailBaseLayer(type) {
+            if (!map || !mapSatelliteHybrid || !mapStreetLayer) return;
+
+            const satBtn = document.getElementById('detail-layer-btn-satellite');
+            const streetBtn = document.getElementById('detail-layer-btn-street');
+
+            if (type === 'satellite') {
+                if (map.hasLayer(mapStreetLayer)) map.removeLayer(mapStreetLayer);
+                if (!map.hasLayer(mapSatelliteHybrid)) mapSatelliteHybrid.addTo(map);
+
+                if (satBtn) satBtn.className = 'px-2 py-0.5 rounded text-[10px] font-bold transition flex items-center gap-1 bg-royal text-white shadow-xs';
+                if (streetBtn) streetBtn.className = 'px-2 py-0.5 rounded text-[10px] font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1 bg-transparent';
+            } else {
+                if (map.hasLayer(mapSatelliteHybrid)) map.removeLayer(mapSatelliteHybrid);
+                if (!map.hasLayer(mapStreetLayer)) mapStreetLayer.addTo(map);
+
+                if (satBtn) satBtn.className = 'px-2 py-0.5 rounded text-[10px] font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1 bg-transparent';
+                if (streetBtn) streetBtn.className = 'px-2 py-0.5 rounded text-[10px] font-bold transition flex items-center gap-1 bg-royal text-white shadow-xs';
+            }
         }
 
         async function refreshLiveMap() {
@@ -806,7 +873,7 @@
                 transitCoords.push(originPt);
 
                 const originMarker = L.marker(originPt, {
-                    icon: createCustomPin('#0B1F44', 'O')
+                    icon: createCustomPin('#0B1F44', 'O', false, data.origin.code)
                 }).addTo(map);
 
                 originMarker.bindPopup(`
@@ -832,9 +899,10 @@
                         const isException = ev.is_exception;
                         const markerColor = isException ? '#EF4444' : '#2563EB';
                         const label = isException ? '!' : (index + 1);
+                        const pillLabel = ev.location_name ? ev.location_name.replace(/^(port of|pelabuhan)\s+/i, '').substring(0, 15) : '';
 
                         const marker = L.marker(pt, {
-                            icon: createCustomPin(markerColor, label)
+                            icon: createCustomPin(markerColor, label, false, pillLabel)
                         }).addTo(map);
 
                         marker.bindPopup(`
@@ -858,7 +926,7 @@
                 const latestPt = [data.latest_position.latitude, data.latest_position.longitude];
                 
                 const currentMarker = L.marker(latestPt, {
-                    icon: createCustomPin('#2563EB', '&bull;', true)
+                    icon: createCustomPin('#2563EB', '&bull;', true, 'Posisi Terkini')
                 }).addTo(map);
 
                 currentMarker.bindPopup(`
@@ -879,7 +947,7 @@
                 bounds.push(destPt);
 
                 const destMarker = L.marker(destPt, {
-                    icon: createCustomPin('#10B981', 'D')
+                    icon: createCustomPin('#10B981', 'D', false, data.destination.code)
                 }).addTo(map);
 
                 destMarker.bindPopup(`
@@ -897,9 +965,9 @@
             // 5. Solid Line: Completed Transit
             if (transitCoords.length >= 2) {
                 const completedPolyline = L.polyline(transitCoords, {
-                    color: '#2563EB',
+                    color: '#38BDF8',
                     weight: 3.5,
-                    opacity: 0.85,
+                    opacity: 0.9,
                     lineJoin: 'round'
                 }).addTo(map);
 
@@ -910,10 +978,10 @@
             if (data.shipment.current_status !== 'DELIVERED' && destPt && transitCoords.length > 0) {
                 const lastCoord = transitCoords[transitCoords.length - 1];
                 const pendingPolyline = L.polyline([lastCoord, destPt], {
-                    color: '#64748B',
+                    color: '#94A3B8',
                     weight: 2.5,
                     dashArray: '6, 8',
-                    opacity: 0.7
+                    opacity: 0.8
                 }).addTo(map);
 
                 mapLayers.push(pendingPolyline);

@@ -77,6 +77,47 @@ class ExpandedFleetSeeder extends Seeder
                 'latitude' => 25.0113000,
                 'longitude' => 55.0617000,
             ],
+            // Indonesian Domestic Strategic Corridors (Nusantara Maritime & Air Logistics)
+            [
+                'name' => 'Pelabuhan Belawan, Medan',
+                'code' => 'IDBLW',
+                'type' => 'PORT',
+                'country' => 'Indonesia',
+                'latitude' => 3.7844000,
+                'longitude' => 98.6853000,
+            ],
+            [
+                'name' => 'Pelabuhan Tanjung Perak, Surabaya',
+                'code' => 'IDSUB',
+                'type' => 'PORT',
+                'country' => 'Indonesia',
+                'latitude' => -7.2014000,
+                'longitude' => 112.7378000,
+            ],
+            [
+                'name' => 'Pelabuhan Soekarno-Hatta, Makassar',
+                'code' => 'IDMAK',
+                'type' => 'PORT',
+                'country' => 'Indonesia',
+                'latitude' => -5.1214000,
+                'longitude' => 119.4131000,
+            ],
+            [
+                'name' => 'Pelabuhan Semayang, Balikpapan',
+                'code' => 'IDBPN',
+                'type' => 'PORT',
+                'country' => 'Indonesia',
+                'latitude' => -1.2785000,
+                'longitude' => 116.8122000,
+            ],
+            [
+                'name' => 'Juanda Cargo Terminal, Surabaya',
+                'code' => 'SUB-CARGO',
+                'type' => 'AIRPORT',
+                'country' => 'Indonesia',
+                'latitude' => -7.3798000,
+                'longitude' => 112.7875000,
+            ],
         ];
 
         foreach ($extraLocations as $loc) {
@@ -101,6 +142,30 @@ class ExpandedFleetSeeder extends Seeder
                 'name' => 'DB Schenker Logistics & Rail',
                 'code' => 'DBSK',
                 'contact_email' => 'freight@dbschenker.cargotrace.test',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'PELNI Logistik Nusantara',
+                'code' => 'PLNI',
+                'contact_email' => 'logistics@pelni.cargotrace.test',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Samudera Indonesia Lines',
+                'code' => 'SMDR',
+                'contact_email' => 'booking@samudera.cargotrace.test',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Salam Pacific Indonesia Lines (SPIL)',
+                'code' => 'SPIL',
+                'contact_email' => 'cs@spil.cargotrace.test',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Lion Cargo & Express',
+                'code' => 'LION',
+                'contact_email' => 'cargo@lionair.cargotrace.test',
                 'is_active' => true,
             ],
         ];
@@ -448,6 +513,186 @@ class ExpandedFleetSeeder extends Seeder
                 ],
                 'audit' => [
                     ['user_id' => $operator->id, 'action' => 'shipment.exception_reported', 'old_values' => ['is_delayed' => false], 'new_values' => ['is_delayed' => true, 'delay_hours' => 22]],
+                ],
+            ],
+
+            // CT-2026-0015: Ocean Freight - Medan (Belawan) to Jakarta (Tanjung Priok)
+            [
+                'shipment' => [
+                    'shipment_number' => 'CT-2026-0015',
+                    'customer_id' => $customer1->id,
+                    'carrier_id' => $carriers['SMDR']->id,
+                    'origin_location_id' => $locations['IDBLW']->id,
+                    'destination_location_id' => $locations['IDJKT']->id,
+                    'cargo_type' => 'Refined Palm Oil Derivatives & Consumer Goods',
+                    'weight_kg' => 24000.00,
+                    'volume_cbm' => 60.00,
+                    'expected_departure' => $now->copy()->subDays(3),
+                    'expected_arrival' => $now->copy()->addHours(18),
+                    'estimated_arrival' => $now->copy()->addHours(18),
+                    'current_status' => 'IN_TRANSIT',
+                    'is_delayed' => false,
+                    'delay_hours' => 0.00,
+                    'delay_severity' => null,
+                    'delay_reason' => null,
+                ],
+                'items' => [
+                    ['description' => 'ISO Tank Containers Palm Olein', 'quantity' => 4, 'unit' => 'tanks', 'weight_kg' => 16000.00],
+                    ['description' => 'FMCG Packaged Goods', 'quantity' => 180, 'unit' => 'cartons', 'weight_kg' => 8000.00],
+                ],
+                'events' => [
+                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 72, 'location' => $locations['IDBLW'], 'description' => 'Medan to Jakarta domestic shipping consignment created.'],
+                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 54, 'location' => $locations['IDBLW'], 'description' => 'Vessel departed Belawan Container Terminal.'],
+                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 6, 'location' => $locations['IDJKT'], 'location_name' => 'Bangka Strait Coastal Corridor', 'latitude' => -1.2500, 'longitude' => 105.1500, 'description' => 'Vessel KM Samudera Mas in transit off Bangka Strait heading for Tanjung Priok.'],
+                ],
+                'exceptions' => [],
+                'notifications' => [],
+                'audit' => [
+                    ['user_id' => $operator->id, 'action' => 'shipment.tracking_updated', 'old_values' => ['current_status' => 'PICKED_UP'], 'new_values' => ['current_status' => 'IN_TRANSIT']],
+                ],
+            ],
+
+            // CT-2026-0016: Ocean Freight - Jakarta (Tanjung Priok) to Surabaya (Tanjung Perak)
+            [
+                'shipment' => [
+                    'shipment_number' => 'CT-2026-0016',
+                    'customer_id' => $customer2->id,
+                    'carrier_id' => $carriers['PLNI']->id,
+                    'origin_location_id' => $locations['IDJKT']->id,
+                    'destination_location_id' => $locations['IDSUB']->id,
+                    'cargo_type' => 'Industrial Machinery & Building Hardware',
+                    'weight_kg' => 28500.00,
+                    'volume_cbm' => 70.00,
+                    'expected_departure' => $now->copy()->subDays(2),
+                    'expected_arrival' => $now->copy()->addHours(12),
+                    'estimated_arrival' => $now->copy()->addHours(12),
+                    'current_status' => 'IN_TRANSIT',
+                    'is_delayed' => false,
+                    'delay_hours' => 0.00,
+                    'delay_severity' => null,
+                    'delay_reason' => null,
+                ],
+                'items' => [
+                    ['description' => 'Hydraulic Steel Components', 'quantity' => 12, 'unit' => 'crates', 'weight_kg' => 17500.00],
+                    ['description' => 'Fastener & Hardware Bundles', 'quantity' => 320, 'unit' => 'boxes', 'weight_kg' => 11000.00],
+                ],
+                'events' => [
+                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 48, 'location' => $locations['IDJKT'], 'description' => 'Java inter-city maritime transit booked.'],
+                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 36, 'location' => $locations['IDJKT'], 'description' => 'Loaded onto PELNI feeder vessel at Priok.'],
+                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 4, 'location' => $locations['IDSUB'], 'location_name' => 'Java Sea off Karimunjawa', 'latitude' => -6.1000, 'longitude' => 110.4500, 'description' => 'KM Dobonsolo cruising eastward on Java Sea maritime corridor approaching Tanjung Perak.'],
+                ],
+                'exceptions' => [],
+                'notifications' => [],
+                'audit' => [
+                    ['user_id' => $operator->id, 'action' => 'shipment.tracking_updated', 'old_values' => ['current_status' => 'PICKED_UP'], 'new_values' => ['current_status' => 'IN_TRANSIT']],
+                ],
+            ],
+
+            // CT-2026-0017: Ocean Freight - Surabaya (Tanjung Perak) to Makassar (Soekarno-Hatta)
+            [
+                'shipment' => [
+                    'shipment_number' => 'CT-2026-0017',
+                    'customer_id' => $customer1->id,
+                    'carrier_id' => $carriers['SPIL']->id,
+                    'origin_location_id' => $locations['IDSUB']->id,
+                    'destination_location_id' => $locations['IDMAK']->id,
+                    'cargo_type' => 'Heavy Agro-Equipment & Fertilizer Products',
+                    'weight_kg' => 22000.00,
+                    'volume_cbm' => 52.00,
+                    'expected_departure' => $now->copy()->subDays(2),
+                    'expected_arrival' => $now->copy()->addHours(20),
+                    'estimated_arrival' => $now->copy()->addHours(20),
+                    'current_status' => 'IN_TRANSIT',
+                    'is_delayed' => false,
+                    'delay_hours' => 0.00,
+                    'delay_severity' => null,
+                    'delay_reason' => null,
+                ],
+                'items' => [
+                    ['description' => 'Agricultural Tractors & Tillers', 'quantity' => 6, 'unit' => 'units', 'weight_kg' => 14000.00],
+                    ['description' => 'NPK Fertilizer Pallets', 'quantity' => 160, 'unit' => 'bags', 'weight_kg' => 8000.00],
+                ],
+                'events' => [
+                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 50, 'location' => $locations['IDSUB'], 'description' => 'East Indonesia distribution line booked.'],
+                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 38, 'location' => $locations['IDSUB'], 'description' => 'Loaded at Teluk Lamong terminal Surabaya.'],
+                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 5, 'location' => $locations['IDMAK'], 'location_name' => 'Makassar Strait Outer Approach', 'latitude' => -5.2000, 'longitude' => 118.2500, 'description' => 'KM SPIL Citra transiting Makassar Strait outer approach for Makassar Container Terminal.'],
+                ],
+                'exceptions' => [],
+                'notifications' => [],
+                'audit' => [
+                    ['user_id' => $operator->id, 'action' => 'shipment.tracking_updated', 'old_values' => ['current_status' => 'PICKED_UP'], 'new_values' => ['current_status' => 'IN_TRANSIT']],
+                ],
+            ],
+
+            // CT-2026-0018: Air Freight - Jakarta (CGK) to Surabaya (SUB)
+            [
+                'shipment' => [
+                    'shipment_number' => 'CT-2026-0018',
+                    'customer_id' => $customer2->id,
+                    'carrier_id' => $carriers['LION']->id,
+                    'origin_location_id' => $locations['CGK-CARGO']->id,
+                    'destination_location_id' => $locations['SUB-CARGO']->id,
+                    'cargo_type' => 'Express E-Commerce Parcels & Electronics',
+                    'weight_kg' => 1850.00,
+                    'volume_cbm' => 7.40,
+                    'expected_departure' => $now->copy()->subHours(5),
+                    'expected_arrival' => $now->copy()->addHours(2),
+                    'estimated_arrival' => $now->copy()->addHours(2),
+                    'current_status' => 'IN_TRANSIT',
+                    'is_delayed' => false,
+                    'delay_hours' => 0.00,
+                    'delay_severity' => null,
+                    'delay_reason' => null,
+                ],
+                'items' => [
+                    ['description' => 'High-Priority Consumer Electronics', 'quantity' => 120, 'unit' => 'air cargo parcels', 'weight_kg' => 1150.00],
+                    ['description' => 'Spare Component Kits', 'quantity' => 45, 'unit' => 'cases', 'weight_kg' => 700.00],
+                ],
+                'events' => [
+                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 8, 'location' => $locations['CGK-CARGO'], 'description' => 'Domestic air express consignment dispatched.'],
+                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 4, 'location' => $locations['CGK-CARGO'], 'description' => 'ULD containers loaded into freighter.'],
+                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 1, 'location' => $locations['SUB-CARGO'], 'location_name' => 'Airway W45 over Central Java', 'latitude' => -6.9500, 'longitude' => 109.8500, 'description' => 'Flight JT-690 cruising at FL280 en route to Juanda International Airport Cargo Terminal.'],
+                ],
+                'exceptions' => [],
+                'notifications' => [],
+                'audit' => [
+                    ['user_id' => $operator->id, 'action' => 'shipment.tracking_updated', 'old_values' => ['current_status' => 'PICKED_UP'], 'new_values' => ['current_status' => 'IN_TRANSIT']],
+                ],
+            ],
+
+            // CT-2026-0019: Ocean Freight - Jakarta (IDJKT) to Balikpapan (IDBPN)
+            [
+                'shipment' => [
+                    'shipment_number' => 'CT-2026-0019',
+                    'customer_id' => $customer1->id,
+                    'carrier_id' => $carriers['SMDR']->id,
+                    'origin_location_id' => $locations['IDJKT']->id,
+                    'destination_location_id' => $locations['IDBPN']->id,
+                    'cargo_type' => 'Mining Exploration Drilling Equipment',
+                    'weight_kg' => 26000.00,
+                    'volume_cbm' => 58.00,
+                    'expected_departure' => $now->copy()->subDays(3),
+                    'expected_arrival' => $now->copy()->addHours(28),
+                    'estimated_arrival' => $now->copy()->addHours(28),
+                    'current_status' => 'IN_TRANSIT',
+                    'is_delayed' => false,
+                    'delay_hours' => 0.00,
+                    'delay_severity' => null,
+                    'delay_reason' => null,
+                ],
+                'items' => [
+                    ['description' => 'Rotary Drill Bit Assemblies', 'quantity' => 16, 'unit' => 'skids', 'weight_kg' => 16500.00],
+                    ['description' => 'Heavy Hydraulic Mud Pumps', 'quantity' => 4, 'unit' => 'crates', 'weight_kg' => 9500.00],
+                ],
+                'events' => [
+                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 60, 'location' => $locations['IDJKT'], 'description' => 'East Kalimantan energy supply run booked.'],
+                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 44, 'location' => $locations['IDJKT'], 'description' => 'Gated in and stowed aboard container vessel.'],
+                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 8, 'location' => $locations['IDBPN'], 'location_name' => 'Java Sea to Kalimantan Corridor', 'latitude' => -3.4500, 'longitude' => 112.5000, 'description' => 'Inter-island container vessel transiting Java-Kalimantan corridor towards Balikpapan.'],
+                ],
+                'exceptions' => [],
+                'notifications' => [],
+                'audit' => [
+                    ['user_id' => $operator->id, 'action' => 'shipment.tracking_updated', 'old_values' => ['current_status' => 'PICKED_UP'], 'new_values' => ['current_status' => 'IN_TRANSIT']],
                 ],
             ],
         ];

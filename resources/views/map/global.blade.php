@@ -173,8 +173,42 @@
                 </div>
             </div>
 
-            <!-- Leaflet Map Container (height: 600px) -->
-            <div id="global-fleet-map" class="w-full h-[600px] rounded-lg border border-slate-200 z-10 bg-[#AAD3DF]" style="background-color: #AAD3DF;"></div>
+            <!-- Leaflet Map Container with Floating Satellite & Regional Controls -->
+            <div class="relative w-full rounded-xl overflow-hidden border border-slate-200 shadow-card">
+                <!-- Top-Right Floating Satellite Layer Switcher (Matches user reference photo) -->
+                <div class="absolute top-3 right-3 z-[400] flex items-center bg-slate-900/85 backdrop-blur-md rounded-xl p-1 shadow-lg border border-white/20">
+                    <button type="button"
+                            id="layer-btn-satellite"
+                            onclick="switchBaseLayer('satellite')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-royal text-white shadow-xs">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>Satelit</span>
+                    </button>
+                    <button type="button"
+                            id="layer-btn-street"
+                            onclick="switchBaseLayer('street')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1.5 bg-transparent">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                        <span>Peta Standar</span>
+                    </button>
+                </div>
+
+                <!-- Top-Left Floating Regional Preset (Quick zoom to Nusantara / Indonesia archipelago) -->
+                <div class="absolute top-3 left-14 z-[400] hidden sm:flex items-center bg-slate-900/85 backdrop-blur-md rounded-xl p-1 shadow-lg border border-white/20">
+                    <button type="button"
+                            onclick="focusRegion('nusantara')"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-white hover:bg-white/10 transition flex items-center gap-1.5">
+                        <span>Fokus Nusantara (ID)</span>
+                    </button>
+                    <button type="button"
+                            onclick="focusRegion('global')"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition flex items-center gap-1.5">
+                        <span>Koridor Global</span>
+                    </button>
+                </div>
+
+                <div id="global-fleet-map" class="w-full h-[640px] z-10 bg-[#AAD3DF]" style="background-color: #AAD3DF;"></div>
+            </div>
 
             <!-- Map Legend -->
             <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-4">
@@ -209,6 +243,9 @@
     <script>
         let globalMap = null;
         let markersLayer = null;
+        let routesLayer = null;
+        let streetLayer = null;
+        let satelliteHybridGroup = null;
         let allFleetData = [];
         let currentFilter = 'all';
         let autoRefreshInterval = null;
@@ -231,24 +268,41 @@
             }
         });
 
-        function createFleetPin(color, symbol, isPulsing = false) {
+        function getTransportIconSvg(mode) {
+            if (mode === 'AIR') {
+                return `<svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>`;
+            } else if (mode === 'LAND') {
+                return `<svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M18 1c-2.76 0-5 2.24-5 5v1H4c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h1.18c.41 1.16 1.52 2 2.82 2s2.41-.84 2.82-2h4.36c.41 1.16 1.52 2 2.82 2s2.41-.84 2.82-2H22c1.1 0 2-.9 2-2v-7l-3-4h-3V6c0-2.76-2.24-5-5-5zm0 2c1.66 0 3 1.34 3 3v1h-6V6c0-1.66 1.34-3 3-3zM4 9h7v7H4V9zm9 7V9h3v3h4l1.5 2V16H13zm-5 4c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm10 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>`;
+            } else {
+                return `<svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a3 3 0 00-3 3c0 .35.07.69.19 1H4a1 1 0 00-1 1v1a1 1 0 001 1h1.08c.5 4.3 3.65 7.73 7.92 8.7V20H9a1 1 0 100 2h6a1 1 0 100-2h-3v-3.3c4.27-.97 7.42-4.4 7.92-8.7H21a1 1 0 001-1V7a1 1 0 00-1-1h-5.19c.12-.31.19-.65.19-1a3 3 0 00-3-3zm0 2a1 1 0 110 2 1 1 0 010-2z"/></svg>`;
+            }
+        }
+
+        function createFleetPin(shipment, color, isPulsing = false) {
+            const label = shipment.marker_label || shipment.shipment_number;
+            const mode = shipment.transport_mode || 'OCEAN';
+            const iconSvg = getTransportIconSvg(mode);
+
             const pulseHtml = isPulsing
-                ? `<span class="absolute -inset-1 rounded-full animate-ping opacity-75" style="background-color: ${color};"></span>`
+                ? `<span class="absolute -inset-1.5 rounded-full animate-ping opacity-75" style="background-color: ${color};"></span>`
                 : '';
 
             return L.divIcon({
-                className: 'custom-fleet-pin',
+                className: 'custom-fleet-pin-wrapper',
                 html: `
-                    <div class="relative flex items-center justify-center cursor-pointer transform hover:scale-115 transition-transform">
-                        ${pulseHtml}
-                        <div class="w-7 h-7 rounded-full flex items-center justify-center shadow-md border-2 border-white text-white font-bold text-[11px] font-mono select-none" style="background-color: ${color};">
-                            ${symbol}
+                    <div class="relative flex flex-col items-center justify-center cursor-pointer select-none group transform hover:scale-110 transition-transform -translate-x-1/2 -translate-y-1/2" style="width: max-content;">
+                        <div class="relative flex items-center justify-center w-8 h-8 rounded-full shadow-lg border-2 border-white transition-all group-hover:ring-4 group-hover:ring-white/50" style="background-color: ${color};">
+                            ${pulseHtml}
+                            ${iconSvg}
+                        </div>
+                        <div class="mt-1 px-2.5 py-0.5 rounded-full bg-slate-900/90 backdrop-blur-md text-white text-[10px] font-bold tracking-tight shadow-lg border border-white/30 whitespace-nowrap">
+                            ${label}
                         </div>
                     </div>
                 `,
-                iconSize: [28, 28],
-                iconAnchor: [14, 14],
-                popupAnchor: [0, -16],
+                iconSize: [32, 54],
+                iconAnchor: [16, 27],
+                popupAnchor: [0, -28],
             });
         }
 
@@ -256,7 +310,7 @@
             const mapContainer = document.getElementById('global-fleet-map');
             if (!mapContainer) return;
 
-            // Global centered view defaults (Indian Ocean / Maritime corridor)
+            // Global centered view defaults (defaults to Nusantara / Southeast Asia view)
             globalMap = L.map('global-fleet-map', {
                 scrollWheelZoom: true,
                 minZoom: 2,
@@ -264,17 +318,41 @@
                 maxBounds: [[-85, -180], [85, 180]],
                 maxBoundsViscosity: 1.0,
                 worldCopyJump: false,
-            }).setView([15.0, 60.0], 3);
+            }).setView([-1.5, 115.0], 5);
 
-            // Mandatory OpenStreetMap attribution with noWrap & bounds to prevent continent duplication
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            // 1. Esri World Imagery (High-Resolution Satellite Earth View)
+            const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                minZoom: 2,
+                maxZoom: 18,
+                noWrap: true,
+                bounds: [[-85, -180], [85, 180]],
+                attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+            });
+
+            // 2. Esri World Boundaries and Places (Borders, Oceans & Cities Overlay)
+            const labelsLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+                minZoom: 2,
+                maxZoom: 18,
+                noWrap: true,
+                bounds: [[-85, -180], [85, 180]],
+                opacity: 0.95
+            });
+
+            satelliteHybridGroup = L.layerGroup([satelliteLayer, labelsLayer]);
+
+            // 3. OpenStreetMap Streets Layer (For Standard Map Switch)
+            streetLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 minZoom: 2,
                 maxZoom: 18,
                 noWrap: true,
                 bounds: [[-85, -180], [85, 180]],
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
-            }).addTo(globalMap);
+            });
 
+            // Default: Satellite Earth Hybrid
+            satelliteHybridGroup.addTo(globalMap);
+
+            routesLayer = L.layerGroup().addTo(globalMap);
             markersLayer = L.layerGroup().addTo(globalMap);
 
             window.addEventListener('resize', () => {
@@ -284,6 +362,36 @@
             });
 
             await refreshFleetData();
+        }
+
+        function switchBaseLayer(type) {
+            if (!globalMap || !satelliteHybridGroup || !streetLayer) return;
+
+            const satBtn = document.getElementById('layer-btn-satellite');
+            const streetBtn = document.getElementById('layer-btn-street');
+
+            if (type === 'satellite') {
+                if (globalMap.hasLayer(streetLayer)) globalMap.removeLayer(streetLayer);
+                if (!globalMap.hasLayer(satelliteHybridGroup)) satelliteHybridGroup.addTo(globalMap);
+
+                if (satBtn) satBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-royal text-white shadow-xs';
+                if (streetBtn) streetBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1.5 bg-transparent';
+            } else {
+                if (globalMap.hasLayer(satelliteHybridGroup)) globalMap.removeLayer(satelliteHybridGroup);
+                if (!globalMap.hasLayer(streetLayer)) streetLayer.addTo(globalMap);
+
+                if (satBtn) satBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition flex items-center gap-1.5 bg-transparent';
+                if (streetBtn) streetBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-royal text-white shadow-xs';
+            }
+        }
+
+        function focusRegion(region) {
+            if (!globalMap) return;
+            if (region === 'nusantara') {
+                globalMap.flyTo([-2.5, 115.0], 5, { duration: 1.2 });
+            } else {
+                globalMap.flyTo([15.0, 60.0], 3, { duration: 1.2 });
+            }
         }
 
         async function refreshFleetData() {
@@ -358,9 +466,10 @@
         }
 
         function renderFilteredMarkers() {
-            if (!globalMap || !markersLayer) return;
+            if (!globalMap || !markersLayer || !routesLayer) return;
 
             markersLayer.clearLayers();
+            routesLayer.clearLayers();
 
             let visibleFleet = allFleetData;
             if (currentFilter === 'in_transit') {
@@ -387,23 +496,38 @@
 
                 // Symbol indicator & dynamic color
                 let markerColor = shipment.color;
-                let symbol = '&bull;';
                 if (currentFilter === 'delayed') {
                     markerColor = '#F59E0B';
-                    symbol = '&#9888;';
                 } else if (currentFilter === 'exception') {
                     markerColor = '#EF4444';
-                    symbol = '!';
-                } else {
-                    if (shipment.category === 'exception') symbol = '!';
-                    else if (shipment.category === 'delivered') symbol = '&#10003;';
-                    else if (shipment.category === 'delayed') symbol = '&#9888;';
                 }
 
-                const isPulsing = shipment.category === 'exception' || shipment.category === 'delayed';
+                const isPulsing = shipment.category === 'exception' || shipment.category === 'delayed' || shipment.category === 'in_transit';
+
+                // Draw corridor route lines between origin and destination
+                if (shipment.origin && shipment.origin.latitude && shipment.destination && shipment.destination.latitude) {
+                    const originPt = [shipment.origin.latitude, shipment.origin.longitude];
+                    const destPt = [shipment.destination.latitude, shipment.destination.longitude];
+                    
+                    let routeColor = '#38BDF8';
+                    if (shipment.transport_mode === 'OCEAN') routeColor = '#34D399';
+                    else if (shipment.transport_mode === 'LAND') routeColor = '#FBBF24';
+
+                    if (shipment.category === 'delayed') routeColor = '#F59E0B';
+                    if (shipment.category === 'exception') routeColor = '#EF4444';
+
+                    const lineCoords = [originPt, latLng, destPt];
+                    L.polyline(lineCoords, {
+                        color: routeColor,
+                        weight: 2,
+                        opacity: 0.65,
+                        dashArray: shipment.transport_mode === 'AIR' ? '6, 8' : null,
+                        smoothFactor: 1.5,
+                    }).addTo(routesLayer);
+                }
 
                 const marker = L.marker(latLng, {
-                    icon: createFleetPin(markerColor, symbol, isPulsing)
+                    icon: createFleetPin(shipment, markerColor, isPulsing)
                 });
 
                 // Status badge styling
@@ -478,11 +602,11 @@
                 markersLayer.addLayer(marker);
             });
 
-            // Auto-fit map bounds cleanly around visible markers
+            // Focus on markers or default to Nusantara archipelago
             if (bounds.length > 0) {
                 globalMap.fitBounds(bounds, { padding: [50, 50], maxZoom: 6 });
             } else {
-                globalMap.setView([15.0, 60.0], 3);
+                globalMap.setView([-2.5, 115.0], 5);
             }
 
             setTimeout(() => {

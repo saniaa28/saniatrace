@@ -131,9 +131,29 @@ class GlobalMapController extends Controller
                 $statusBadge = $shipment->current_status;
             }
 
+            // High-fidelity map marker label matching real-world transport ops
+            $markerLabel = match ($shipment->transport_mode) {
+                'AIR' => 'Pesawat',
+                'LAND' => 'Truk',
+                default => 'Kapal',
+            };
+
+            if ($shipment->transport_mode === 'OCEAN') {
+                if (str_contains($shipment->destinationLocation?->name ?? '', 'Surabaya')) {
+                    $markerLabel = 'Kapal Surabaya';
+                } elseif (str_contains($shipment->destinationLocation?->name ?? '', 'Makassar')) {
+                    $markerLabel = 'Kapal Makassar';
+                } elseif (str_contains($shipment->originLocation?->name ?? '', 'Medan')) {
+                    $markerLabel = 'Kapal Medan';
+                } elseif (str_contains($shipment->destinationLocation?->name ?? '', 'Singapore') || str_contains($shipment->originLocation?->name ?? '', 'Singapore')) {
+                    $markerLabel = 'Kapal Singapura';
+                }
+            }
+
             return [
                 'id' => $shipment->id,
                 'shipment_number' => $shipment->shipment_number,
+                'marker_label' => $markerLabel,
                 'current_status' => $shipment->current_status,
                 'status_badge' => $statusBadge,
                 'is_delayed' => (bool) $shipment->is_delayed,
