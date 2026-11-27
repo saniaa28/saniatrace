@@ -36,7 +36,9 @@ class GlobalMapController extends Controller
             'exceptions' => $exceptionCount,
         ];
 
-        return view('map.global', compact('summary'));
+        $initialSearch = trim((string) ($request->query('search') ?? $request->query('shipment') ?? $request->query('tracking_number') ?? ''));
+
+        return view('map.global', compact('summary', 'initialSearch'));
     }
 
     /**
@@ -69,6 +71,19 @@ class GlobalMapController extends Controller
             $query->where('current_status', 'DELIVERED');
         } elseif ($filter === 'exception') {
             $query->whereHas('exceptions', fn ($q) => $q->whereIn('status', ['OPEN', 'INVESTIGATING']));
+        }
+
+        // Optional keyword search filter across shipment number, carrier, origin, destination, checkpoint, cargo type
+        $search = trim((string) $request->query('search', ''));
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('shipment_number', 'like', "%{$search}%")
+                    ->orWhere('cargo_type', 'like', "%{$search}%")
+                    ->orWhereHas('carrier', fn ($c) => $c->where('name', 'like', "%{$search}%")->orWhere('code', 'like', "%{$search}%"))
+                    ->orWhereHas('originLocation', fn ($l) => $l->where('name', 'like', "%{$search}%")->orWhere('code', 'like', "%{$search}%"))
+                    ->orWhereHas('destinationLocation', fn ($l) => $l->where('name', 'like', "%{$search}%")->orWhere('code', 'like', "%{$search}%"))
+                    ->orWhereHas('trackingEvents', fn ($e) => $e->where('location_name', 'like', "%{$search}%"));
+            });
         }
 
         $shipments = $query->latest('updated_at')->get();
@@ -244,6 +259,7 @@ class GlobalMapController extends Controller
 
         return response()->json([
             'filter' => $filter,
+            'search' => $search,
             'summary' => $summary,
             'count' => $fleet->count(),
             'fleet' => $fleet,

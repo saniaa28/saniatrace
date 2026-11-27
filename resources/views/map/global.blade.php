@@ -144,6 +144,60 @@
 
         <!-- Global Fleet Map Card -->
         <div class="bg-white rounded-xl border border-slate-200 shadow-card p-5">
+
+            <!-- Interactive Map Search Bar & Quick Location Finder -->
+            <div class="relative mb-4" id="map-search-container">
+                <div class="relative flex items-center">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <svg class="w-4 h-4 text-royal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                    <input type="text"
+                           id="map-search-input"
+                           value="{{ $initialSearch ?? '' }}"
+                           placeholder="Cari pengiriman (cth: CT-2026-0001), armada/kapal/pesawat/truk, rute asal & tujuan, atau lokasi..."
+                           autocomplete="off"
+                           class="w-full pl-10 pr-24 py-2.5 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal transition shadow-xs" />
+                    
+                    <!-- Search Controls: Clear & Shortcut Badge -->
+                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center gap-1.5">
+                        <button type="button"
+                                id="map-search-clear-btn"
+                                onclick="clearMapSearch()"
+                                class="hidden p-1 text-slate-400 hover:text-slate-700 rounded-md hover:bg-slate-100 transition"
+                                title="Reset pencarian (Esc)">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                        <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-400 bg-slate-200/60 rounded border border-slate-300/60 select-none" title="Tekan Ctrl+K atau / untuk mulai mencari">
+                            Ctrl K
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Active Location Focus Alert Banner -->
+                <div id="active-search-indicator" class="hidden mt-2 p-2.5 rounded-xl bg-royal-50 border border-royal-100 flex items-center justify-between text-xs text-royal transition">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-2 h-2 rounded-full bg-royal animate-ping shrink-0"></span>
+                        <span id="active-search-text" class="font-medium text-royal-900 truncate"></span>
+                    </div>
+                    <button type="button"
+                            onclick="clearMapSearch()"
+                            class="shrink-0 font-bold hover:underline text-royal-700 hover:text-royal-900 flex items-center gap-1 text-[11px] bg-white px-2.5 py-1 rounded-md border border-royal-200 shadow-xs ml-2">
+                        <span>Tampilkan Semua Armada</span>
+                        <span>&times;</span>
+                    </button>
+                </div>
+
+                <!-- Autocomplete Dropdown Menu -->
+                <div id="map-search-dropdown"
+                     class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-xl shadow-2xl z-[1200] max-h-84 overflow-y-auto divide-y divide-slate-100">
+                    <!-- Populated dynamically via JavaScript -->
+                </div>
+            </div>
+
             <!-- Filter Pills Bar & Counter -->
             <div class="flex flex-col md:flex-row md:items-center md:justify-between pb-4 mb-4 border-b border-slate-100 gap-3">
                 <!-- Status Filter Pills -->
@@ -328,16 +382,20 @@
         let streetLayer = null;
         let satelliteHybridGroup = null;
         let allFleetData = [];
+        let markersMap = new Map();
         let currentFilter = 'all'; // 'all', 'in_transit', 'delayed', 'exception', 'delivered'
         let currentModa = 'all';   // 'all', 'OCEAN', 'AIR', 'LAND'
         let showAllRoutes = false; // Default: clean focused mode (only show selected/hovered route)
         let selectedShipmentId = null;
+        let activeSearchFilter = '';
+        let initialSearchQuery = @json($initialSearch ?? '');
         let autoRefreshInterval = null;
 
         const fleetDataUrl = "{{ route('global-map.data') }}";
 
         document.addEventListener('DOMContentLoaded', () => {
             initGlobalMap();
+            initMapSearch();
 
             const autoToggle = document.getElementById('auto-refresh-toggle');
             if (autoToggle) {
@@ -578,6 +636,15 @@
 
                 updateSummaryStats(data.summary);
                 renderFilteredMarkers();
+
+                // Auto-focus on initial search query if provided via URL param (?search=... or ?shipment=...)
+                if (initialSearchQuery && initialSearchQuery.trim() !== '') {
+                    const q = initialSearchQuery;
+                    initialSearchQuery = '';
+                    setTimeout(() => {
+                        selectShipmentFromSearchQuery(q);
+                    }, 400);
+                }
             } catch (err) {
                 console.warn('Fleet data refresh error:', err);
             } finally {
@@ -701,8 +768,29 @@
 
             markersLayer.clearLayers();
             routesLayer.clearLayers();
+            markersMap.clear();
 
             let visibleFleet = allFleetData;
+
+            // 0. Active Search Keyword Filter
+            if (activeSearchFilter && activeSearchFilter.trim() !== '') {
+                const q = activeSearchFilter.toLowerCase().trim();
+                visibleFleet = visibleFleet.filter(s => {
+                    return (s.shipment_number && s.shipment_number.toLowerCase().includes(q))
+                        || (s.marker_label && s.marker_label.toLowerCase().includes(q))
+                        || (s.carrier?.name && s.carrier.name.toLowerCase().includes(q))
+                        || (s.carrier?.code && s.carrier.code.toLowerCase().includes(q))
+                        || (s.origin?.name && s.origin.name.toLowerCase().includes(q))
+                        || (s.origin?.code && s.origin.code.toLowerCase().includes(q))
+                        || (s.destination?.name && s.destination.name.toLowerCase().includes(q))
+                        || (s.destination?.code && s.destination.code.toLowerCase().includes(q))
+                        || (s.current_position?.location_name && s.current_position.location_name.toLowerCase().includes(q))
+                        || (s.transport_mode_details?.badge && s.transport_mode_details.badge.toLowerCase().includes(q))
+                        || (s.transport_mode && s.transport_mode.toLowerCase().includes(q))
+                        || (s.cargo_type && s.cargo_type.toLowerCase().includes(q))
+                        || (s.status_badge && s.status_badge.toLowerCase().includes(q));
+                });
+            }
 
             // 1. Status Filter
             if (currentFilter === 'in_transit') {
@@ -721,7 +809,13 @@
             }
 
             const visibleCountEl = document.getElementById('visible-count');
-            if (visibleCountEl) visibleCountEl.innerText = visibleFleet.length;
+            if (visibleCountEl) {
+                if (activeSearchFilter) {
+                    visibleCountEl.innerText = `${visibleFleet.length} (filtered)`;
+                } else {
+                    visibleCountEl.innerText = visibleFleet.length;
+                }
+            }
 
             // If showAllRoutes is active, draw all visible routes subtly
             if (showAllRoutes) {
@@ -731,7 +825,7 @@
                 });
             } else if (selectedShipmentId !== null) {
                 // Focused route mode: only draw the selected shipment's trajectory
-                const selShipment = visibleFleet.find(s => s.id === selectedShipmentId);
+                const selShipment = allFleetData.find(s => s.id === selectedShipmentId);
                 if (selShipment) {
                     drawShipmentTrajectory(selShipment, true);
                 }
@@ -754,6 +848,8 @@
                 const marker = L.marker(latLng, {
                     icon: createFleetPin(shipment, markerColor, isPulsing, isSelected)
                 });
+
+                markersMap.set(shipment.id, marker);
 
                 // Status badge styling
                 let badgeBg = '#EFF6FF';
@@ -886,6 +982,316 @@
                 });
 
                 markersLayer.addLayer(marker);
+            });
+        }
+
+        // --- Interactive Map Search & Auto-Locate Functions ---
+
+        function getMatchingShipments(query) {
+            if (!query || !query.trim()) return [];
+            const q = query.toLowerCase().trim();
+            return allFleetData.filter(s => {
+                return (s.shipment_number && s.shipment_number.toLowerCase().includes(q))
+                    || (s.marker_label && s.marker_label.toLowerCase().includes(q))
+                    || (s.carrier?.name && s.carrier.name.toLowerCase().includes(q))
+                    || (s.carrier?.code && s.carrier.code.toLowerCase().includes(q))
+                    || (s.origin?.name && s.origin.name.toLowerCase().includes(q))
+                    || (s.origin?.code && s.origin.code.toLowerCase().includes(q))
+                    || (s.destination?.name && s.destination.name.toLowerCase().includes(q))
+                    || (s.destination?.code && s.destination.code.toLowerCase().includes(q))
+                    || (s.current_position?.location_name && s.current_position.location_name.toLowerCase().includes(q))
+                    || (s.transport_mode_details?.badge && s.transport_mode_details.badge.toLowerCase().includes(q))
+                    || (s.transport_mode && s.transport_mode.toLowerCase().includes(q))
+                    || (s.cargo_type && s.cargo_type.toLowerCase().includes(q))
+                    || (s.status_badge && s.status_badge.toLowerCase().includes(q));
+            });
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function renderSearchSuggestions(query) {
+            const dropdown = document.getElementById('map-search-dropdown');
+            const clearBtn = document.getElementById('map-search-clear-btn');
+            if (!dropdown) return;
+
+            const q = (query || '').trim();
+            if (!q) {
+                dropdown.classList.add('hidden');
+                dropdown.innerHTML = '';
+                if (clearBtn) clearBtn.classList.add('hidden');
+                if (activeSearchFilter) {
+                    activeSearchFilter = '';
+                    renderFilteredMarkers();
+                    const indicator = document.getElementById('active-search-indicator');
+                    if (indicator) indicator.classList.add('hidden');
+                }
+                return;
+            }
+
+            if (clearBtn) clearBtn.classList.remove('hidden');
+
+            const matches = getMatchingShipments(q);
+
+            if (matches.length === 0) {
+                dropdown.innerHTML = `
+                    <div class="p-4 text-center text-xs text-slate-500">
+                        <svg class="w-6 h-6 text-slate-300 mx-auto mb-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>Tidak ditemukan armada untuk kata kunci "<strong>${escapeHtml(q)}</strong>".</span>
+                        <div class="text-[10px] text-slate-400 mt-1">Coba cari nomor resi (cth: CT-2026-0001), armada/kapal, kota asal, atau tujuan.</div>
+                    </div>
+                `;
+                dropdown.classList.remove('hidden');
+                return;
+            }
+
+            let html = `
+                <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+                    <span>Ditemukan <strong class="text-midnight font-bold font-mono">${matches.length}</strong> armada terkait</span>
+                    <span class="text-[10px] text-slate-400">Klik untuk terbang ke lokasi armada</span>
+                </div>
+                <div class="divide-y divide-slate-100">
+            `;
+
+            matches.slice(0, 8).forEach(s => {
+                let badgeBg = '#EFF6FF';
+                let badgeColor = '#2563EB';
+                let badgeBorder = '#BFDBFE';
+
+                if (s.category === 'exception') {
+                    badgeBg = '#FEF2F2'; badgeColor = '#EF4444'; badgeBorder = '#FECACA';
+                } else if (s.category === 'delivered') {
+                    badgeBg = '#ECFDF5'; badgeColor = '#10B981'; badgeBorder = '#A7F3D0';
+                } else if (s.is_delayed) {
+                    badgeBg = '#FFFBEB'; badgeColor = '#D97706'; badgeBorder = '#FDE68A';
+                }
+
+                const modeIcon = s.transport_mode === 'AIR' ? '✈️' : (s.transport_mode === 'LAND' ? '🚛' : '⚓');
+
+                html += `
+                    <div role="button"
+                         tabindex="0"
+                         onclick="selectShipmentFromSearch(${s.id})"
+                         class="w-full text-left p-3 hover:bg-blue-50/60 cursor-pointer transition flex items-center justify-between gap-3 group">
+                        <div class="flex items-start gap-2.5 min-w-0">
+                            <div class="mt-0.5 w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border shadow-xs" style="background-color: ${s.color}; border-color: rgba(255,255,255,0.4);">
+                                <span class="text-white text-xs">${modeIcon}</span>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="font-mono font-bold text-xs text-midnight group-hover:text-royal transition">${s.shipment_number}</span>
+                                    <span class="px-1.5 py-0.2 rounded text-[10px] font-bold ${s.transport_mode_details?.class || 'bg-slate-100 text-slate-700'}">
+                                        ${s.marker_label}
+                                    </span>
+                                    <span class="text-[10px] text-slate-400">• ${escapeHtml(s.carrier.name)}</span>
+                                </div>
+                                <div class="text-[11px] text-slate-600 mt-0.5 flex items-center gap-1 truncate">
+                                    <span class="font-semibold text-slate-700">${s.origin.code} (${escapeHtml(s.origin.name)})</span>
+                                    <span class="text-slate-400">&rarr;</span>
+                                    <span class="font-semibold text-slate-700">${s.destination.code} (${escapeHtml(s.destination.name)})</span>
+                                </div>
+                                <div class="text-[10px] text-slate-500 mt-0.5 flex items-center gap-1">
+                                    <span class="text-royal font-semibold">📍 ${escapeHtml(s.current_position.location_name)}</span>
+                                    <span class="text-slate-400 font-mono text-[9px]">(${s.current_position.latitude.toFixed(2)}°, ${s.current_position.longitude.toFixed(2)}°)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-right shrink-0">
+                            <span class="px-2 py-0.5 rounded text-[10px] font-bold font-mono uppercase inline-block" style="background-color: ${badgeBg}; color: ${badgeColor}; border: 1px solid ${badgeBorder};">
+                                ${s.status_badge}
+                            </span>
+                            <div class="text-[10px] text-royal font-bold mt-1.5 group-hover:translate-x-0.5 transition flex items-center justify-end gap-0.5">
+                                <span>Lihat Lokasi</span>
+                                <span>&rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            dropdown.innerHTML = html;
+            dropdown.classList.remove('hidden');
+        }
+
+        function selectShipmentFromSearch(shipmentId) {
+            const shipment = allFleetData.find(s => s.id === shipmentId);
+            if (!shipment) return;
+
+            selectedShipmentId = shipment.id;
+            activeSearchFilter = '';
+
+            const searchInput = document.getElementById('map-search-input');
+            if (searchInput) {
+                searchInput.value = `${shipment.shipment_number} (${shipment.marker_label})`;
+            }
+
+            const clearBtn = document.getElementById('map-search-clear-btn');
+            if (clearBtn) clearBtn.classList.remove('hidden');
+
+            const dropdown = document.getElementById('map-search-dropdown');
+            if (dropdown) dropdown.classList.add('hidden');
+
+            // Reset current filters if needed so the marker is always visible
+            if (currentModa !== 'all' && shipment.transport_mode !== currentModa) {
+                setModa('all');
+            }
+            if (currentFilter !== 'all') {
+                setFilter('all');
+            }
+
+            // Update active search indicator banner
+            const indicator = document.getElementById('active-search-indicator');
+            const indicatorText = document.getElementById('active-search-text');
+            if (indicator && indicatorText) {
+                indicator.classList.remove('hidden');
+                indicatorText.innerHTML = `📍 Lokasi Armada: <strong class="font-mono text-royal-900 font-bold">${shipment.shipment_number}</strong> (${shipment.marker_label}) &bull; Koridor: <strong>${shipment.origin.code} &rarr; ${shipment.destination.code}</strong> &bull; Posisi: <strong>${shipment.current_position.location_name}</strong>`;
+            }
+
+            renderFilteredMarkers();
+
+            const pos = shipment.current_position;
+            if (pos && pos.latitude !== null && pos.longitude !== null && globalMap) {
+                const targetZoom = shipment.transport_mode === 'LAND' ? 9 : (shipment.transport_mode === 'AIR' ? 6 : 7);
+                globalMap.flyTo([pos.latitude, pos.longitude], targetZoom, { duration: 1.2 });
+
+                setTimeout(() => {
+                    const marker = markersMap.get(shipment.id);
+                    if (marker) {
+                        marker.openPopup();
+                    }
+                }, 700);
+            }
+        }
+
+        function handleSearchEnter(query) {
+            const q = (query || '').trim();
+            if (!q) {
+                clearMapSearch();
+                return;
+            }
+
+            const matches = getMatchingShipments(q);
+            const dropdown = document.getElementById('map-search-dropdown');
+            if (dropdown) dropdown.classList.add('hidden');
+
+            if (matches.length === 1) {
+                selectShipmentFromSearch(matches[0].id);
+            } else if (matches.length > 1) {
+                activeSearchFilter = q;
+                selectedShipmentId = null;
+                renderFilteredMarkers();
+
+                const validCoords = matches
+                    .filter(s => s.current_position && s.current_position.latitude !== null)
+                    .map(s => [s.current_position.latitude, s.current_position.longitude]);
+
+                if (validCoords.length > 0 && globalMap) {
+                    const bounds = L.latLngBounds(validCoords);
+                    globalMap.fitBounds(bounds, { padding: [50, 50], maxZoom: 9 });
+                }
+
+                const indicator = document.getElementById('active-search-indicator');
+                const indicatorText = document.getElementById('active-search-text');
+                if (indicator && indicatorText) {
+                    indicator.classList.remove('hidden');
+                    indicatorText.innerHTML = `🔍 Menampilkan <strong class="text-royal-900 font-bold">${matches.length} armada</strong> yang cocok dengan kata kunci "<strong>${escapeHtml(q)}</strong>"`;
+                }
+            } else {
+                const indicator = document.getElementById('active-search-indicator');
+                const indicatorText = document.getElementById('active-search-text');
+                if (indicator && indicatorText) {
+                    indicator.classList.remove('hidden');
+                    indicatorText.innerHTML = `⚠️ Tidak ada armada yang cocok dengan kata kunci "<strong>${escapeHtml(q)}</strong>"`;
+                }
+            }
+        }
+
+        function clearMapSearch() {
+            const searchInput = document.getElementById('map-search-input');
+            if (searchInput) searchInput.value = '';
+
+            const clearBtn = document.getElementById('map-search-clear-btn');
+            if (clearBtn) clearBtn.classList.add('hidden');
+
+            const dropdown = document.getElementById('map-search-dropdown');
+            if (dropdown) dropdown.classList.add('hidden');
+
+            const indicator = document.getElementById('active-search-indicator');
+            if (indicator) indicator.classList.add('hidden');
+
+            activeSearchFilter = '';
+            selectedShipmentId = null;
+            renderFilteredMarkers();
+        }
+
+        function selectShipmentFromSearchQuery(query) {
+            if (!query) return;
+            const matches = getMatchingShipments(query);
+            if (matches.length > 0) {
+                selectShipmentFromSearch(matches[0].id);
+            }
+        }
+
+        function initMapSearch() {
+            const searchInput = document.getElementById('map-search-input');
+            const dropdown = document.getElementById('map-search-dropdown');
+            const clearBtn = document.getElementById('map-search-clear-btn');
+
+            if (!searchInput) return;
+
+            let debounceTimer = null;
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    renderSearchSuggestions(e.target.value);
+                }, 150);
+            });
+
+            searchInput.addEventListener('focus', () => {
+                if (searchInput.value.trim()) {
+                    renderSearchSuggestions(searchInput.value);
+                }
+            });
+
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleSearchEnter(searchInput.value);
+                } else if (e.key === 'Escape') {
+                    if (dropdown && !dropdown.classList.contains('hidden')) {
+                        dropdown.classList.add('hidden');
+                    } else {
+                        clearMapSearch();
+                    }
+                }
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', (e) => {
+                const container = document.getElementById('map-search-container');
+                if (container && !container.contains(e.target)) {
+                    if (dropdown) dropdown.classList.add('hidden');
+                }
+            });
+
+            // Global shortcut Ctrl+K or / to focus search input
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey && (e.key === 'k' || e.key === 'K')) || (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA')) {
+                    e.preventDefault();
+                    if (searchInput) {
+                        searchInput.focus();
+                        searchInput.select();
+                    }
+                }
             });
         }
     </script>

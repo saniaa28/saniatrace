@@ -196,4 +196,40 @@ class GlobalFleetMapTest extends TestCase
         $this->actingAs($operator)->get('/dashboard')->assertSee('Global Map');
         $this->actingAs($customer)->get('/dashboard')->assertSee('Global Map');
     }
+
+    public function test_global_map_blade_renders_search_feature_and_controls(): void
+    {
+        $admin = User::where('email', 'admin@saniatrace.test')->firstOrFail();
+
+        $response = $this->actingAs($admin)->get('/global-map');
+        $response->assertOk();
+        $response->assertSee('id="map-search-input"', false);
+        $response->assertSee('id="map-search-dropdown"', false);
+        $response->assertSee('id="active-search-indicator"', false);
+        $response->assertSee('id="map-search-clear-btn"', false);
+        $response->assertSee('Ctrl K', false);
+    }
+
+    public function test_global_map_data_endpoint_supports_search_filter(): void
+    {
+        $admin = User::where('email', 'admin@saniatrace.test')->firstOrFail();
+
+        // 1. Search by exact shipment number
+        $searchResponse = $this->actingAs($admin)->getJson('/global-map/data?search=CT-2026-0001');
+        $searchResponse->assertOk()
+            ->assertJsonPath('count', 1)
+            ->assertJsonPath('fleet.0.shipment_number', 'CT-2026-0001');
+
+        // 2. Search by location code or name
+        $rotterdamResponse = $this->actingAs($admin)->getJson('/global-map/data?search=NLRTM');
+        $rotterdamResponse->assertOk();
+        $rotterdamNumbers = collect($rotterdamResponse->json('fleet'))->pluck('shipment_number')->all();
+        $this->assertContains('CT-2026-0001', $rotterdamNumbers);
+
+        // 3. Customer scoping remains strictly enforced during search
+        $customer1 = User::where('email', 'customer@cargotrace.test')->firstOrFail();
+        $customerUnauthorizedSearch = $this->actingAs($customer1)->getJson('/global-map/data?search=CT-2026-0002');
+        $customerUnauthorizedSearch->assertOk()
+            ->assertJsonPath('count', 0); // Customer 1 does NOT own CT-2026-0002
+    }
 }
