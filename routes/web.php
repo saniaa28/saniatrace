@@ -42,6 +42,9 @@ Route::get('/', function (\Illuminate\Http\Request $request) {
 })->name('home');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/demo-video', function () {
+    return view('demo-video');
+})->name('demo-video');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
