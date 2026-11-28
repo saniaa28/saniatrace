@@ -167,96 +167,96 @@
         const canvas = document.getElementById('videoCanvas');
         const ctx = canvas.getContext('2d');
 
-        // Scene Definitions (10 Complete Menus)
+        // Scene Definitions (10 Menu Lengkap Berbahasa Indonesia)
         const scenes = [
             {
                 id: 'dashboard',
                 menuIndex: 0,
-                menuTitle: 'Dashboard',
-                duration: 15, // seconds
-                subtitle: "Menu 1: Dashboard. Menyajikan 6 kartu metrik kargo global (Total: 21, In Transit: 17, Delayed: 3, Exceptions: 4), breakdown moda Laut, Udara, Darat, dan On-Time SLA Rate 85.7%.",
-                narration: "Menu pertama adalah Dashboard. Di sini Admin memantau 6 indikator utama rantai pasok global secara real-time, grafik status armada, serta peringatan otomatis keterlambatan SLA 12 jam.",
+                menuTitle: 'Dashboard (Beranda Utama)',
+                duration: 15,
+                subtitle: "Menu 1: Dashboard. Menampilkan 6 kartu ringkasan kargo (Total: 21 pengiriman, 17 sedang berjalan, 3 terlambat, 4 tertahan kendala), diagram status, dan peringatan keterlambatan batas waktu 12 jam.",
+                narration: "Menu pertama adalah Dashboard atau Beranda Utama. Di sini Administrator memantau kondisi pengiriman barang di seluruh dunia secara langsung, melihat grafik perjalanan barang, dan menerima peringatan otomatis bila ada barang yang terlambat lebih dari 12 jam.",
                 render: renderDashboardScene
             },
             {
                 id: 'shipments',
                 menuIndex: 1,
-                menuTitle: 'Shipments',
+                menuTitle: 'Shipments (Daftar Pengiriman Barang)',
                 duration: 16,
-                subtitle: "Menu 2: Shipments. Manajemen pengiriman kargo (CRUD). Dilengkapi filter tab Laut, Udara, Darat, tombol Create Consignment, dan fitur eksklusif Admin Override pada status DELIVERED.",
-                narration: "Menu kedua adalah Shipments. Admin dapat mengelola seluruh pengiriman di tiga moda. Keistimewaan Admin adalah fitur Admin Override, di mana hanya Admin yang berhak merevisi kargo yang sudah berstatus Delivered.",
+                subtitle: "Menu 2: Pengiriman Barang. Mengelola seluruh muatan di jalur Laut, Udara, dan Darat. Terdapat tombol Tambah Pengiriman Baru serta hak khusus Admin untuk mengoreksi data barang yang sudah tiba.",
+                narration: "Menu kedua adalah Daftar Pengiriman Barang. Administrator dapat menambah, mengubah, dan menghapus data pengiriman. Hak istimewa Admin adalah dapat membuka dan mengoreksi data barang yang sudah sampai di tujuan jika diperlukan perbaikan data resmi.",
                 render: renderShipmentsScene
             },
             {
                 id: 'global-map',
                 menuIndex: 2,
-                menuTitle: 'Global Map',
+                menuTitle: 'Global Map (Peta Pelacakan Dunia)',
                 duration: 18,
-                subtitle: "Menu 3: Global Map. Memvisualisasikan 21 armada di seluruh dunia pada citra satelit Esri resolusi tinggi, garis rute solid dan putus-putus, serta fitur pencarian pintar Ctrl+K untuk auto-locate.",
-                narration: "Menu ketiga adalah Global Map. Peta satelit resolusi tinggi ini memetakan kapal, pesawat, dan truk kontainer. Fitur pencarian instan baru memungkinkan kita mengetik nomor kargo dan otomatis terbang menuju koordinat GPS-nya.",
+                subtitle: "Menu 3: Peta Dunia. Memetakan 21 armada kapal, pesawat, dan truk di peta satelit bumi resolusi tinggi, garis rute perjalanan, serta pencarian instan untuk terbang langsung ke posisi kargo.",
+                narration: "Menu ketiga adalah Peta Pelacakan Dunia. Peta satelit ini menampilkan posisi kapal, pesawat, dan truk kontainer. Fitur pencarian memudahkan kita mengetik nomor resi atau nama kota untuk langsung terbang menuju titik koordinat armada tersebut.",
                 render: renderGlobalMapScene
             },
             {
                 id: 'reports',
                 menuIndex: 3,
-                menuTitle: 'Reports',
+                menuTitle: 'Reports (Laporan Kinerja & Ketepatan Waktu)',
                 duration: 14,
-                subtitle: "Menu 4: Reports. Laporan kepatuhan SLA maskapai/carrier, filter rentang tanggal, tombol cetak dokumen resmi, dan tombol Export CSV untuk evaluasi performa vendor logistik.",
-                narration: "Menu keempat adalah Reports. Menyajikan analisis persentase kepatuhan SLA setiap maskapai pengangkut, lengkap dengan tombol cetak laporan dan ekspor CSV.",
+                subtitle: "Menu 4: Laporan. Evaluasi ketepatan waktu setiap maskapai pengangkut (Garuda, Samudera, Maersk, KALOG), penyaringan tanggal, tombol cetak laporan resmi, dan tombol unduh data Excel.",
+                narration: "Menu keempat adalah Laporan. Di sini pimpinan dapat mengevaluasi perusahaan pengangkut mana yang paling tepat waktu dan mana yang sering terlambat, lengkap dengan tombol cetak dokumen dan unduh file Excel.",
                 render: renderReportsScene
             },
             {
                 id: 'notifications',
                 menuIndex: 4,
-                menuTitle: 'Notifications',
+                menuTitle: 'Notifications (Pemberitahuan & Peringatan)',
                 duration: 12,
-                subtitle: "Menu 5: Notifications. Pusat peringatan insiden, status hold bea cukai, dan deviasi rute secara langsung dengan tautan cepat menuju kargo bersangkutan.",
-                narration: "Menu kelima adalah Notifications. Menampilkan peringatan real-time saat terjadi penahanan bea cukai atau kargo tiba di pelabuhan tujuan.",
+                subtitle: "Menu 5: Pemberitahuan. Pusat pesan darurat yang memberitahukan secara langsung saat barang tertahan bea cukai pelabuhan atau saat barang berhasil sampai di tujuan.",
+                narration: "Menu kelima adalah Pemberitahuan. Sistem otomatis mengirimkan pesan peringatan saat ada kargo yang tertahan pemeriksaan bea cukai atau saat barang telah sukses diterima pelanggan.",
                 render: renderNotificationsScene
             },
             {
                 id: 'carriers',
                 menuIndex: 5,
-                menuTitle: 'Carriers',
+                menuTitle: 'Carriers (Perusahaan Pengangkut / Maskapai)',
                 duration: 13,
-                subtitle: "Menu 6: Carriers (Master Data). Mengelola mitra maskapai pelayaran, kargo udara, dan rel darat (Garuda Indonesia, Maersk, Samudera, KALOG, PosLog) beserta kode SCAC resminya.",
-                narration: "Menu keenam adalah Master Data Carriers. Admin mengelola maskapai rekanan seperti Garuda Indonesia, Samudera Shipping, dan KALOG beserta status operasionalnya.",
+                subtitle: "Menu 6: Perusahaan Pengangkut. Mengelola data rekanan resmi maskapai kapal laut, kargo udara, dan kereta logistik (Garuda Indonesia, Samudera, Maersk, KALOG) beserta status operasionalnya.",
+                narration: "Menu keenam adalah Data Perusahaan Pengangkut. Administrator mengelola mitra resmi pengangkutan seperti Garuda Indonesia, Samudera Shipping, dan Kereta Logistik KALOG.",
                 render: renderCarriersScene
             },
             {
                 id: 'locations',
                 menuIndex: 6,
-                menuTitle: 'Locations / Hubs',
+                menuTitle: 'Locations / Hubs (Pelabuhan, Bandara, Terminal)',
                 duration: 14,
-                subtitle: "Menu 7: Locations / Hubs (Master Data). Database titik simpul pelabuhan laut (Port), bandar udara (Airport), dan terminal rel lengkap dengan kode internasional UN/LOCODE dan GPS.",
-                narration: "Menu ketujuh adalah Locations. Menyimpan kode internasional UN/LOCODE dan koordinat geografis pelabuhan Tanjung Priok, Rotterdam, hingga Frankfurt yang menjadi acuan plotting peta.",
+                subtitle: "Menu 7: Pelabuhan & Terminal. Menyimpan data pelabuhan laut Tanjung Priok dan Rotterdam, bandara Soekarno-Hatta dan Frankfurt, lengkap dengan titik koordinat garis lintang dan bujur.",
+                narration: "Menu ketujuh adalah Data Pelabuhan dan Bandara. Menyimpan kode resmi dunia dan koordinat GPS pelabuhan laut serta bandara udara yang menjadi titik awal dan akhir rute kargo di peta.",
                 render: renderLocationsScene
             },
             {
                 id: 'warehouses',
                 menuIndex: 7,
-                menuTitle: 'Warehouses',
+                menuTitle: 'Warehouses (Gudang & Kawasan Berikat)',
                 duration: 12,
-                subtitle: "Menu 8: Warehouses. Khusus memfilter fasilitas pergudangan logistik dan kawasan berikat penimbunan sementara seperti Cikarang Dry Port.",
-                narration: "Menu kedelapan adalah Warehouses. Mengelola titik transit pergudangan logistik dan kawasan berikat darat sebelum kargo dimuat ke kapal atau pesawat.",
+                subtitle: "Menu 8: Gudang Logistik. Mengelola titik transit pergudangan dan kawasan berikat penimbunan barang sementara seperti Cikarang Dry Port.",
+                narration: "Menu kedelapan adalah Gudang Logistik. Mengelola fasilitas gudang transit dan kawasan berikat darat sebelum kargo dimuat ke dalam kapal laut atau pesawat kargo.",
                 render: renderWarehousesScene
             },
             {
                 id: 'users',
                 menuIndex: 8,
-                menuTitle: 'Users',
+                menuTitle: 'Users (Pengguna & Pembagian Peran)',
                 duration: 13,
-                subtitle: "Menu 9: Users (Akses & Keamanan). Pengelolaan akun pengguna, pembagian hak akses Role-Based Access Control (ADMIN, OPERATOR, CUSTOMER), dan reset kredensial.",
-                narration: "Menu kesembilan adalah Users. Admin mengelola hak akses berbasis peran, memastikan data pelanggan terisolasi dan hanya Admin serta Operator yang dapat menginput data.",
+                subtitle: "Menu 9: Pengguna Sistem. Pengelolaan akun dan hak akses: Administrator (hak penuh), Operator (input harian), dan Pelanggan (hanya bisa melihat kargonya sendiri).",
+                narration: "Menu kesembilan adalah Manajemen Pengguna. Administrator membagi hak akses ke tiga tingkatan: Admin berkuasa penuh, Operator bertugas memasukkan data harian, dan Pelanggan hanya bisa melihat barang miliknya sendiri.",
                 render: renderUsersScene
             },
             {
                 id: 'audit-logs',
                 menuIndex: 9,
-                menuTitle: 'Audit Logs',
+                menuTitle: 'Audit Logs (Buku Catatan Keamanan Sistem)',
                 duration: 15,
-                subtitle: "Menu 10: Audit Logs. Buku catatan digital yang merekam seluruh mutasi data (Timestamp, Aktor, Status Lama → Baru, dan Alamat IP) untuk transparansi dan kepatuhan hukum enterprise.",
-                narration: "Menu kesepuluh adalah Audit Logs. Fitur keamanan tingkat enterprise yang mencatat setiap perubahan data, aktor pengubah, nilai lama, nilai baru, beserta alamat IP secara permanen.",
+                subtitle: "Menu 10: Catatan Riwayat Keamanan. Rekaman otomatis yang mencatat tanggal, jam, nama pengguna, aksi perubahan data, nilai sebelum dan sesudah diedit, serta alamat IP perangkat.",
+                narration: "Menu kesepuluh adalah Catatan Keamanan Audit. Menu ini membuktikan sistem aman dan transparan karena setiap perubahan data, identitas pengubah, dan alamat IP komputer tercatat secara permanen tanpa bisa dihapus.",
                 render: renderAuditLogsScene
             }
         ];
@@ -526,12 +526,12 @@
 
             ctx.fillStyle = '#94A3B8';
             ctx.font = 'bold 9px Inter, sans-serif';
-            ctx.fillText('GLOBAL VISIBILITY ENGINE', 65, 54);
+            ctx.fillText('SISTEM LOGISTIK MULTIMODA', 65, 54);
 
             // Menu Section 1 Header
             ctx.fillStyle = '#64748B';
             ctx.font = 'bold 10px Inter, sans-serif';
-            ctx.fillText('MAIN MENU (MENU UTAMA)', 20, 95);
+            ctx.fillText('MENU UTAMA OPERASIONAL', 20, 95);
 
             // 10 Menu Items Array
             const menuItems = [
@@ -553,7 +553,7 @@
                     // Menu Section 2 Header
                     ctx.fillStyle = '#64748B';
                     ctx.font = 'bold 10px Inter, sans-serif';
-                    ctx.fillText('ADMINISTRATION (ADMINISTRASI)', 20, y - 10);
+                    ctx.fillText('ADMINISTRASI & MASTER DATA', 20, y - 10);
                     y += 12;
                 }
 
@@ -611,12 +611,12 @@
             // Top Status Indicators
             ctx.fillStyle = '#10B981';
             ctx.beginPath();
-            ctx.arc(880, 36, 4, 0, Math.PI*2);
+            ctx.arc(840, 36, 4, 0, Math.PI*2);
             ctx.fill();
 
             ctx.fillStyle = '#CBD5E1';
             ctx.font = '11px Inter, sans-serif';
-            ctx.fillText('Corridor: Southeast Asia → Europe  |  Delay Threshold: 12h', 892, 40);
+            ctx.fillText('Koridor: Asia Tenggara → Eropa  |  Batas Toleransi Keterlambatan: 12 Jam', 852, 40);
         }
 
         // --- Individual Scene Renderers ---
