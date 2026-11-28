@@ -120,19 +120,6 @@
                     </button>
                 </form>
 
-                <!-- Clickable Demo Chips -->
-                <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
-                    <span class="font-medium text-slate-700">Quick Test Samples:</span>
-                    @foreach ($sampleShipments as $sample)
-                        <a href="{{ url('/?tracking_number=' . $sample->shipment_number . '#track-result') }}"
-                           class="font-mono px-2.5 py-1 rounded bg-white hover:bg-slate-100 border border-slate-200 text-royal transition">
-                            {{ $sample->shipment_number }}
-                            @if ($sample->is_delayed)
-                                <span class="text-coral-red font-sans font-bold">(!)</span>
-                            @endif
-                        </a>
-                    @endforeach
-                </div>
 
                 <!-- Portal Access Bar -->
                 <div class="mt-5 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
