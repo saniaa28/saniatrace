@@ -31,14 +31,9 @@ Route::get('/', function (\Illuminate\Http\Request $request) {
                 'trackingEvents' => fn ($q) => $q->orderBy('event_timestamp', 'desc')->orderBy('id', 'desc'),
             ])->where('shipment_number', $trackingNumber)->first();
         }
-
-        $sampleShipments = \App\Models\Shipment::select('shipment_number', 'current_status', 'is_delayed')
-            ->latest()
-            ->take(4)
-            ->get();
     }
 
-    return view('welcome', compact('trackedShipment', 'trackingNumber', 'hasSearched', 'sampleShipments'));
+    return view('welcome', compact('trackedShipment', 'trackingNumber', 'hasSearched'));
 })->name('home');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
