@@ -15,6 +15,7 @@ use App\Policies\ShipmentPolicy;
 use App\Policies\TrackingEventPolicy;
 use App\Policies\UserPolicy;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -32,6 +33,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if (config('app.env') === 'production' || request()->header('x-forwarded-proto') === 'https') {
+            URL::forceScheme('https');
+        }
+
         Gate::policy(Carrier::class, CarrierPolicy::class);
         Gate::policy(Location::class, LocationPolicy::class);
         Gate::policy(Shipment::class, ShipmentPolicy::class);
