@@ -1,83 +1,56 @@
-# LAPORAN PENGGUNAAN ARTIFICIAL INTELLIGENCE (AI)
-## PENGEMBANGAN SISTEM SANIATRACE (GLOBAL SHIPMENT VISIBILITY & TRACKING)
-**Mata Kuliah:** Pemrograman Web 2 — Ujian Akhir Semester (UAS)  
-**Kelompok Studi Kasus:** Kelompok A (Rute Asia Tenggara &rarr; Eropa, Ambang Batas Delay 12 Jam)  
-**Tautan Live Deployment:** [https://saniatrace-production.up.railway.app](https://saniatrace-production.up.railway.app)  
-**Repositori GitHub:** [https://github.com/saniaa28/saniatrace](https://github.com/saniaa28/saniatrace)  
+# Laporan Penggunaan AI dalam Pengerjaan Projek SaniaTrace
+**Mata Kuliah:** Pemrograman Web 2 (UAS)  
+**Kelompok Kasus:** Kelompok A (Rute Kargo Asia Tenggara – Eropa, Threshold Delay: 12 Jam)  
+**Tautan Projek:** https://saniatrace-production.up.railway.app  
+**Repositori GitHub:** https://github.com/saniaa28/saniatrace  
 
 ---
 
-### 1. Ringkasan Eksekutif & Pernyataan Integritas Akademik
-Dalam rangka memenuhi prinsip transparansi akademik dan keterbukaan metodologi pengembangan perangkat lunak modern, laporan ini mendokumentasikan pemanfaatan teknologi **Artificial Intelligence (AI)** selama proses perancangan, pengembangan, pengujian, hingga tahap *deployment* aplikasi **SaniaTrace**.
+### 1. Pendahuluan
+Dalam menyelesaikan tugas akhir mata kuliah Pemrograman Web 2 ini, saya membangun aplikasi pelacakan pengiriman kontainer dan kargo internasional bernama **SaniaTrace**. 
 
-Pemanfaatan AI dalam proyek ini diposisikan sebagai **Intelligent Pair Programmer & Architectural Co-Pilot** di bawah kendali penuh mahasiswa (*Human-in-the-Loop*). Seluruh rancangan arsitektur, pemilihan dependensi, validasi logika bisnis kelogistikan, serta penyelesaian masalah (*troubleshooting*) ditinjau, diuji, dan divalidasi langsung oleh pengembang.
-
----
-
-### 2. Alat AI yang Digunakan (*Tools & Platforms*)
-
-| Nama Alat AI | Pengembang / Penyedia | Model / Lingkungan | Peran Utama dalam Proyek |
-| :--- | :--- | :--- | :--- |
-| **Google Antigravity** | Google DeepMind | Advanced Agentic Coding Assistant | - Eksekusi & navigasi basis kode Laravel 11<br>- Manajemen migrasi database & seeders kompleks<br>- Otomatisasi pengujian (*Automated Testing*: 80 tests)<br>- Orkestrasi *Docker & Cloud Deployment* (Railway)<br>- *Debugging* runtime lingkungan lokal & cloud |
-| **Google Gemini** | Google | Multimodal Large Language Model | - Riset domain bisnis logistik maritim internasional<br>- Penentuan koordinat rute maritim (Selat Malaka &rarr; Suez &rarr; Rotterdam)<br>- Perancangan struktur tata kelola peran (*Role-Based Access Control*)<br>- Konsultasi sintaks Tailwind CSS & interaktivitas Alpine.js |
+Dalam proses pengerjaannya dari awal sampai aplikasi ini berhasil online di internet, saya memanfaatkan dua tools AI, yaitu **Google Gemini** dan **Google Antigravity**, dengan pembagian fungsi yang jelas: Gemini untuk merancang alur dan menyusun prompt, sedangkan Antigravity untuk seluruh proses teknis pengerjaannya.
 
 ---
 
-### 3. Matriks Pemanfaatan AI Berdasarkan Fase Pengembangan
+### 2. Pembagian Peran AI yang Saya Gunakan
 
-```mermaid
-flowchart TD
-    A["1. Inisiasi & Riset Domain<br>(Google Gemini)"] --> B["2. Perancangan Skema & Arsitektur<br>(Gemini + Antigravity)"]
-    B --> C["3. Implementasi Kode Backend & Frontend<br>(Antigravity Agent)"]
-    C --> D["4. Pengujian Otomatis & QA<br>(Antigravity Testing Suite)"]
-    D --> E["5. Dockerizing & Cloud Deployment<br>(Antigravity + Railway)"]
-    E --> F["6. Validasi & Pengawasan Manusia<br>(Mahasiswa / Human-in-the-Loop)"]
+#### 🔹 1. Google Gemini (Perancang Alur & Pembuat Prompt)
+Peran Gemini difokuskan pada tahap konseptual awal:
+* **Mencari Alur Sistem:** Membantu saya memahami alur logistik pelayaran internasional (dari pembuatan pesanan, kargo naik ke kapal, kemungkinan kendala di pelabuhan seperti *customs hold* atau badai laut, hingga kargo tiba di tujuan).
+* **Menyusun Prompt:** Membantu saya merangkai kata-kata instruksi (*prompt*) yang runut dan jelas sebelum saya masukkan ke Antigravity, agar pengerjaan teknisnya terarah dan tidak salah paham.
+
+#### 🔹 2. Google Antigravity (Pengerjaan Teknis Seluruh Projek)
+Google Antigravity saya gunakan untuk hampir semua aspek teknis pengembangan sistem, antara lain:
+* **Membuat Kode Projek:** Membantu pembuatan struktur backend Laravel 11, tabel-tabel migrasi database relasional, Controller, Service classes, dan tampilan antarmuka (UI) menggunakan Tailwind CSS dan Leaflet.js.
+* **Memperbaiki Eror (*Troubleshooting*):** Memperbaiki berbagai kendala teknis saat proses koding dan deploy, seperti menyelesaikan eror *502 Bad Gateway* di Railway, memperbaiki tampilan CSS yang sempat tidak terbaca akibat masalah SSL HTTPS, dan sinkronisasi notifikasi.
+* **Konfigurasi Lingkungan & Cloud Deployment:** Membantu penulisan file *Dockerfile*, setup variabel *environment* di Railway, menghubungkan repositori GitHub, hingga aplikasi bisa diakses secara publik.
+* **Menjalankan Pengujian (*Testing*):** Membantu menjalankan pengujian otomatis (*automated tests*) untuk memastikan tidak ada fitur atau logika yang patah.
+
+---
+
+### 3. Alur Pengerjaan Praktis yang Saya Jalankan
+
+```text
+Kebutuhan Tugas UAS dari Dosen
+             ⬇️
+1. Konsultasi Alur & Susun Prompt di Google Gemini
+             ⬇️
+2. Berikan Prompt ke Google Antigravity untuk Mengerjakan
+   (Membuat kode, memperbaiki eror, setup database, styling UI, hingga deploy)
+             ⬇️
+3. Uji Coba Manual & Pengecekan Hasil oleh Saya Sendiri di Browser
 ```
 
-#### A. Fase Perencanaan & Analisis Kebutuhan
-* **AI yang Digunakan:** Google Gemini
-* **Aktivitas:**
-  * Merumuskan spesifikasi teknis untuk studi kasus logistik **Kelompok A (Asia Tenggara &rarr; Eropa)**.
-  * Menetapkan aturan bisnis ambang batas keterlambatan (*Delay Threshold*) sebesar **12 jam** sesuai pedoman UAS.
-  * Menyusun skema titik pelabuhan dan bandara dunia (*Tanjung Priok, Port of Singapore, Port of Rotterdam, Hamburg, Frankfurt Airport, Soekarno-Hatta*).
-* **Kontribusi Mahasiswa:** Mengarahkan kebutuhan spesifik tugas dosen, memvalidasi aturan SLA 12 jam, dan menentukan identitas merek sistem (SaniaTrace).
-
-#### B. Fase Rekayasa Backend & Basis Data
-* **AI yang Digunakan:** Google Antigravity & Google Gemini
-* **Aktivitas:**
-  * Membantu penulisan migrasi skema database relasional (MySQL 8.0) yang mencakup 9 tabel inti (`users`, `carriers`, `locations`, `warehouses`, `shipments`, `shipment_items`, `tracking_events`, `shipment_exceptions`, `notifications`, `audit_logs`).
-  * Mengonstruksi pola *Service Repository / Service Classes* (`ShipmentService`, `TrackingService`, `ExceptionService`, `NotificationService`, `AuditService`) untuk memastikan kode bersih (*Clean Architecture*).
-* **Kontribusi Mahasiswa:** Melakukan pengujian alur relasi Eloquent ORM, menentukan hak akses per-role (*Admin, Operator, Customer*), dan memastikan integritas data.
-
-#### C. Fase Antarmuka Pengguna (UI/UX)
-* **AI yang Digunakan:** Google Antigravity & Google Gemini
-* **Aktivitas:**
-  * Membantu pembuatan komponen Blade modern dengan Tailwind CSS versi korporat (palet warna *Midnight Slate, Royal Blue, Emerald Green, Coral Red*).
-  * Membantu integrasi pustaka pemetaan Leaflet.js untuk visualisasi rute interaktif kapal kargo dan penerbangan udara.
-* **Kontribusi Mahasiswa:** Mengatur tata letak halaman agar intuitif dan mudah dipresentasikan, merapikan tampilan kartu login terpusat, dan menyederhanakan formulir input bagi operator.
-
-#### D. Fase Otomatisasi Pengujian (*Testing & QA*)
-* **AI yang Digunakan:** Google Antigravity
-* **Aktivitas:**
-  * Mengotomatisasi eksekusi pengujian PHPUnit (`php artisan test`).
-  * Memastikan seluruh 80 pengujian fitur dan unit (*Feature & Unit Tests*) dengan 800 assertions berjalan **100% lolos (Green)** tanpa kegagalan.
-* **Kontribusi Mahasiswa:** Memverifikasi skenario pengujian otorisasi privasi pelanggan (Customer tidak dapat melihat atau mengedit kargo milik customer lain).
-
-#### E. Fase Deployment & Pemecahan Masalah Cloud (*Troubleshooting*)
-* **AI yang Digunakan:** Google Antigravity
-* **Aktivitas & Studi Kasus Masalah Nyata yang Dipecahkan:**
-  1. **Solusi Error 502 Bad Gateway:** Mendiagnosis container Docker di Railway yang awalnya menjalankan `php-fpm` di port 9000, lalu mengonversinya menjadi `php artisan serve --port=8080` pada Alpine Linux CLI image yang stabil.
-  2. **Solusi Mixed-Content SSL (CSS/JS Unstyled):** Menganalisis terminasi SSL reverse proxy cloud Railway dan menambahkan konfigurasi `$middleware->trustProxies(at: '*')` serta `URL::forceScheme('https')` di `AppServiceProvider.php` agar seluruh aset CSS Tailwind termuat aman via HTTPS.
-  3. **Solusi Sinkronisasi Event Notifikasi:** Mengidentifikasi hubungan isolasi data peran akun pelanggan (*Customer-Centric*) pada pengujian simulasi notifikasi cuaca buruk.
-
 ---
 
-### 4. Batasan AI & Peran Sentral Mahasiswa (*Human Oversight*)
-1. **Verifikasi Kritis Kode:** Kode yang dihasilkan AI tidak pernah diterima secara mentah; setiap baris kode diuji dan disesuaikan dengan standar kurikulum Pemrograman Web 2.
-2. **Kepatuhan Regulasi Tugas:** Aturan 12 jam toleransi keterlambatan Kelompok A dijaga secara ketat oleh mahasiswa melalui pengawasan konfigurasi `.env` dan logika model.
-3. **Penyelarasan Pengalaman Pengguna:** Mahasiswa secara langsung menguji fungsionalitas tombol, navigasi menu, dan responsivitas layar pada berbagai ukuran resolusi browser.
+### 4. Peran dan Pengawasan Saya sebagai Mahasiswa
+Walaupun pengerjaan teknis sangat dibantu oleh Antigravity dan Gemini:
+1. **Pengarah dan Pengambil Keputusan:** Saya yang menentukan batasan tugas, seperti memastikan kriteria khusus Kelompok A (ambang batas keterlambatan 12 jam) diterapkan dengan benar.
+2. **Pengujian Nyata di Browser:** Saya menguji langsung semua alur di web yang sudah online (mencoba fitur lacak kargo publik, login sebagai Admin, membuat kendala kargo sebagai Operator, dan mengecek kotak masuk notifikasi di akun Customer).
+3. **Pemahaman Sistem:** Saya mempelajari bagaimana sistem bekerja sehingga siap mendemokan dan menjawab pertanyaan dosen saat presentasi.
 
 ---
 
 ### 5. Kesimpulan
-Integrasi Google Antigravity dan Google Gemini membuktikan bahwa pemanfaatan AI yang bertanggung jawab mampu meningkatkan efisiensi pengembangan perangkat lunak tingkat korporat secara terukur, mempercepat deteksi *bug*, serta membantu perancangan arsitektur sistem logistik yang tangguh, modular, dan siap digunakan (*production-ready*).
+Dengan memanfaatkan Google Gemini untuk merumuskan alur serta prompt, dan Google Antigravity untuk mengeksekusi seluruh pembuatan kode, perbaikan eror, dan deployment, saya dapat menyelesaikan projek web full-stack yang cukup kompleks ini hingga benar-benar online dan berfungsi dengan baik.
