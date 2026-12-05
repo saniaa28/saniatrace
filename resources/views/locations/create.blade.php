@@ -1,11 +1,16 @@
+@php
+    $backParams = ($defaultType ?? 'PORT') === 'WAREHOUSE' ? ['type' => 'WAREHOUSE'] : [];
+    $isWarehouseCreate = ($defaultType ?? 'PORT') === 'WAREHOUSE';
+@endphp
+
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center gap-3">
-            <a href="{{ route('locations.index') }}" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+            <a href="{{ route('locations.index', $backParams) }}" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
                 &larr;
             </a>
             <h1 class="font-heading font-extrabold text-xl sm:text-2xl text-midnight">
-                Register Logistics Hub / Port
+                {{ $isWarehouseCreate ? 'Register Bonded Port Warehouse' : 'Register Maritime Port' }}
             </h1>
         </div>
     </x-slot>
@@ -45,7 +50,7 @@
                         <select id="type" name="type" class="mt-1 block w-full border-slate-300 focus:border-royal focus:ring-royal rounded-lg shadow-xs text-xs font-mono" required>
                             <option value="">Select Type</option>
                             @foreach ($types as $type)
-                                <option value="{{ $type }}" {{ old('type') === $type ? 'selected' : '' }}>{{ $type }}</option>
+                                <option value="{{ $type }}" {{ old('type', $defaultType ?? 'PORT') === $type ? 'selected' : '' }}>{{ $type }}</option>
                             @endforeach
                         </select>
                         <x-input-error class="mt-1.5" :messages="$errors->get('type')" />
@@ -73,7 +78,7 @@
                 </div>
 
                 <div class="flex items-center justify-end gap-3 pt-6 border-t border-slate-200">
-                    <a href="{{ route('locations.index') }}" class="px-4 py-2.5 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+                    <a href="{{ route('locations.index', $backParams) }}" class="px-4 py-2.5 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
                         Cancel
                     </a>
                     <button type="submit" class="px-5 py-2.5 bg-royal hover:bg-royal-700 text-white font-semibold text-xs rounded-lg uppercase tracking-wider transition shadow-sm">

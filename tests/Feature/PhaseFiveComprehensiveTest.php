@@ -59,6 +59,34 @@ class PhaseFiveComprehensiveTest extends TestCase
         $customerResponse->assertDontSee('Users');
     }
 
+    public function test_locations_and_warehouses_pages_filter_distinctly_by_type(): void
+    {
+        $admin = User::where('email', 'admin@saniatrace.test')->firstOrFail();
+
+        Location::create([
+            'name' => 'Gudang Berikat Uji Tanjung Priok',
+            'code' => 'IDJKT-TSTWH',
+            'type' => 'WAREHOUSE',
+            'country' => 'Indonesia',
+            'latitude' => -6.1085000,
+            'longitude' => 106.8850000,
+        ]);
+
+        // 1. Locations / Hubs displays PORT entries only
+        $portsResponse = $this->actingAs($admin)->get('/locations');
+        $portsResponse->assertOk()
+            ->assertSee('Maritime Ports & Hubs')
+            ->assertSee('Port of Rotterdam')
+            ->assertDontSee('Gudang Berikat Uji Tanjung Priok');
+
+        // 2. Warehouses displays WAREHOUSE entries only
+        $warehousesResponse = $this->actingAs($admin)->get('/locations?type=WAREHOUSE');
+        $warehousesResponse->assertOk()
+            ->assertSee('Bonded Port Warehouses')
+            ->assertSee('Gudang Berikat Uji Tanjung Priok')
+            ->assertDontSee('Port of Rotterdam');
+    }
+
     /*
     |--------------------------------------------------------------------------
     | 2. Role-Aware Analytics Dashboard (Chart.js & Live Metrics)

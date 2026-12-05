@@ -1,15 +1,23 @@
+@php
+    $isWarehouseView = ($activeType ?? 'PORT') === 'WAREHOUSE';
+@endphp
+
 <x-app-layout>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
                 <h1 class="font-heading font-extrabold text-xl sm:text-2xl text-midnight">
-                    Logistics Hubs & Ports
+                    {{ $isWarehouseView ? 'Bonded Port Warehouses' : 'Maritime Ports & Hubs' }}
                 </h1>
-                <p class="text-xs text-slate-500 mt-0.5">Maritime seaports and bonded port warehouses with geocoordinates.</p>
+                <p class="text-xs text-slate-500 mt-0.5">
+                    {{ $isWarehouseView
+                        ? 'Gudang penyimpanan kontainer dan kawasan berikat di area pelabuhan laut.'
+                        : 'Daftar pelabuhan laut internasional dan domestik beserta titik koordinat GPS.' }}
+                </p>
             </div>
             @can('create', App\Models\Location::class)
-                <a href="{{ route('locations.create') }}" class="inline-flex items-center px-4 py-2 bg-royal text-white text-xs font-semibold rounded-lg hover:bg-royal-700 transition shadow-sm uppercase tracking-wider">
-                    + New Location
+                <a href="{{ route('locations.create', $isWarehouseView ? ['type' => 'WAREHOUSE'] : ['type' => 'PORT']) }}" class="inline-flex items-center px-4 py-2 bg-royal text-white text-xs font-semibold rounded-lg hover:bg-royal-700 transition shadow-sm uppercase tracking-wider">
+                    {{ $isWarehouseView ? '+ New Warehouse' : '+ New Port' }}
                 </a>
             @endcan
         </div>
@@ -21,7 +29,7 @@
                 <table class="min-w-full divide-y divide-slate-200 text-xs">
                     <thead class="bg-slate-50 text-slate-600 font-semibold uppercase tracking-wider text-[11px]">
                         <tr>
-                            <th class="px-5 py-3.5 text-left">Hub Name</th>
+                            <th class="px-5 py-3.5 text-left">{{ $isWarehouseView ? 'Warehouse Name' : 'Port Name' }}</th>
                             <th class="px-5 py-3.5 text-left">Code (UN/LOCODE)</th>
                             <th class="px-5 py-3.5 text-left">Facility Type</th>
                             <th class="px-5 py-3.5 text-left">Country</th>
@@ -67,7 +75,7 @@
                         @empty
                             <tr>
                                 <td colspan="7" class="px-5 py-8 text-center text-slate-400">
-                                    No locations recorded yet.
+                                    {{ $isWarehouseView ? 'No bonded port warehouses recorded yet.' : 'No maritime ports recorded yet.' }}
                                 </td>
                             </tr>
                         @endforelse

@@ -1,7 +1,11 @@
+@php
+    $backParams = $location->type === 'WAREHOUSE' ? ['type' => 'WAREHOUSE'] : [];
+@endphp
+
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center gap-3">
-            <a href="{{ route('locations.index') }}" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
+            <a href="{{ route('locations.index', $backParams) }}" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition">
                 &larr;
             </a>
             <h1 class="font-heading font-extrabold text-xl sm:text-2xl text-midnight">
@@ -73,7 +77,7 @@
                 </div>
 
                 <div class="flex items-center justify-end gap-3 pt-6 border-t border-slate-200">
-                    <a href="{{ route('locations.index') }}" class="px-4 py-2.5 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+                    <a href="{{ route('locations.index', $backParams) }}" class="px-4 py-2.5 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
                         Cancel
                     </a>
                     <button type="submit" class="px-5 py-2.5 bg-royal hover:bg-royal-700 text-white font-semibold text-xs rounded-lg uppercase tracking-wider transition shadow-sm">

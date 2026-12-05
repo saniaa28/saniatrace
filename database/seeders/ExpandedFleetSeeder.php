@@ -112,12 +112,28 @@ class ExpandedFleetSeeder extends Seeder
                 'longitude' => 106.8850000,
             ],
             [
+                'name' => 'Gudang Berikat Pelabuhan Tanjung Perak',
+                'code' => 'IDSUB-WH',
+                'type' => 'WAREHOUSE',
+                'country' => 'Indonesia',
+                'latitude' => -7.2040000,
+                'longitude' => 112.7330000,
+            ],
+            [
                 'name' => 'Rotterdam Maasvlakte Bonded Depot',
                 'code' => 'NLRTM-WH',
                 'type' => 'WAREHOUSE',
                 'country' => 'Netherlands',
                 'latitude' => 51.9550000,
                 'longitude' => 4.0550000,
+            ],
+            [
+                'name' => 'Hamburg Port Container Bonded Depot',
+                'code' => 'DEHAM-WH',
+                'type' => 'WAREHOUSE',
+                'country' => 'Germany',
+                'latitude' => 53.5320000,
+                'longitude' => 9.9550000,
             ],
         ];
 
