@@ -2,7 +2,7 @@
     $mode = ($initialMode ?? 'login') === 'register' ? 'register' : 'login';
 @endphp
 
-<div class="st-auth-stage" data-initial-mode="{{ $mode }}">
+<div class="st-auth-stage">
     <!-- LAYER 1: CARD BESAR (Form Login & Register — Chamfer Kanan-Atas & Kiri-Bawah, Sudut Membulat) -->
     <div id="bigCard" class="st-big-card is-hidden">
         <div id="bigCardGlass" class="st-glass-body">
@@ -279,71 +279,71 @@
             @endif
         </div>
 
-        <!-- Border SVG Menyala (mengikuti lekukan sudut membulat secara presisi) -->
         <svg id="bigCardSvg" class="st-card-border-svg" fill="none">
             <defs>
                 <linearGradient id="stBorderGradBig" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.75"/>
+                    <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.78"/>
                     <stop offset="35%" stop-color="#3B82F6" stop-opacity="0.22"/>
                     <stop offset="65%" stop-color="#2563EB" stop-opacity="0.22"/>
-                    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.78"/>
                 </linearGradient>
             </defs>
             <path id="bigCardPath" stroke="url(#stBorderGradBig)" stroke-width="1.5"/>
         </svg>
     </div>
 
-    <!-- LAYER 2: CARD TENGAH / SHIELD (Chamfer Kiri-Atas & Kanan-Bawah + 2 Segitiga Siku-Siku Membulat) -->
+    <!-- LAYER 2: CARD SHIELD TENGAH (Chamfer Kiri-Atas & Kanan-Bawah + 2 Segitiga Membulat) -->
     <div id="shieldWrap" class="st-shield-wrap">
         <div id="shieldCard" class="st-shield-card">
             <div id="shieldGlass" class="st-glass-body st-shield-glass"></div>
             <svg id="shieldSvg" class="st-card-border-svg" fill="none">
                 <defs>
                     <linearGradient id="stBorderGradShield" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.85"/>
-                        <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.28"/>
-                        <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.85"/>
+                        <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.88"/>
+                        <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.3"/>
+                        <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.88"/>
                     </linearGradient>
                 </defs>
-                <path id="shieldPath" stroke="url(#stBorderGradShield)" stroke-width="1.5"/>
+                <path id="shieldPath" stroke="url(#stBorderGradShield)" stroke-width="1.6"/>
             </svg>
         </div>
 
-        <!-- 2 SEGITIGA SIKU-SIKU BERSUDUT MEMBULAT (Menyatu Jadi Kotak Terbelah '/' di Tengah) -->
-        <svg class="st-tri st-tri-tl" viewBox="0 0 72 72" fill="none">
+        <!-- Segitiga Siku-Siku Kiri-Atas -->
+        <svg class="st-tri st-tri-tl" viewBox="0 0 76 76" fill="none">
             <defs>
                 <linearGradient id="triGradTL" x1="0%" y1="0%" x2="100%" y2="100%">
                     <stop offset="0%" stop-color="#93C5FD"/>
-                    <stop offset="45%" stop-color="#3B82F6"/>
+                    <stop offset="48%" stop-color="#3B82F6"/>
                     <stop offset="100%" stop-color="#1D4ED8"/>
                 </linearGradient>
             </defs>
-            <path d="M16 4 L52 4 Q64 4 56 12 L12 56 Q4 64 4 52 L4 16 Q4 4 16 4 Z"
-                  fill="url(#triGradTL)" stroke="rgba(191,219,254,0.85)" stroke-width="1.2"/>
+            <path d="M16 4 L58 4 Q68 4 61 11 L11 61 Q4 68 4 58 L4 16 Q4 4 16 4 Z"
+                  fill="url(#triGradTL)" stroke="rgba(191,219,254,0.9)" stroke-width="1.2"/>
         </svg>
 
-        <svg class="st-tri st-tri-br" viewBox="0 0 72 72" fill="none">
+        <!-- Segitiga Siku-Siku Kanan-Bawah -->
+        <svg class="st-tri st-tri-br" viewBox="0 0 76 76" fill="none">
             <defs>
                 <linearGradient id="triGradBR" x1="100%" y1="100%" x2="0%" y2="0%">
                     <stop offset="0%" stop-color="#93C5FD"/>
-                    <stop offset="45%" stop-color="#3B82F6"/>
+                    <stop offset="48%" stop-color="#3B82F6"/>
                     <stop offset="100%" stop-color="#1D4ED8"/>
                 </linearGradient>
             </defs>
-            <path d="M56 68 L20 68 Q8 68 16 60 L60 16 Q68 8 68 20 L68 56 Q68 68 56 68 Z"
-                  fill="url(#triGradBR)" stroke="rgba(191,219,254,0.85)" stroke-width="1.2"/>
+            <path d="M60 72 L18 72 Q8 72 15 65 L65 15 Q72 8 72 18 L72 60 Q72 72 60 72 Z"
+                  fill="url(#triGradBR)" stroke="rgba(191,219,254,0.9)" stroke-width="1.2"/>
         </svg>
     </div>
 </div>
 
 @once
 <script>
-// Membuat SVG path chamfer 45° dengan SEMUA 6 sudut membulat halus
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 function buildRoundedChamferPath(w, h, r, cut, t, mode, pad = 0) {
     const x0 = pad, y0 = pad, x1 = w - pad, y1 = h - pad;
     const d = t * 0.7071;
     if (mode === 'tr-bl') {
-        // Card Besar: Chamfer Kanan-Atas & Kiri-Bawah
         return [
             `M ${x0 + r} ${y0}`,
             `L ${x1 - cut - t} ${y0}`,
@@ -360,7 +360,6 @@ function buildRoundedChamferPath(w, h, r, cut, t, mode, pad = 0) {
             `Q ${x0} ${y0} ${x0 + r} ${y0} Z`
         ].join(' ');
     } else {
-        // Card Tengah (Shield): Chamfer Kiri-Atas & Kanan-Bawah
         return [
             `M ${x0 + cut + t} ${y0}`,
             `L ${x1 - r} ${y0}`,
@@ -397,116 +396,130 @@ function syncShapes() {
     const shieldPath = document.getElementById('shieldPath');
     if (shieldCard && shieldGlass && shieldSvg && shieldPath && shieldCard.offsetWidth > 0) {
         const w = shieldCard.offsetWidth, h = shieldCard.offsetHeight;
-        shieldGlass.style.clipPath = `path("${buildRoundedChamferPath(w, h, 28, 86, 18, 'tl-br', 0)}")`;
+        shieldGlass.style.clipPath = `path("${buildRoundedChamferPath(w, h, 28, 88, 18, 'tl-br', 0)}")`;
         shieldSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-        shieldPath.setAttribute('d', buildRoundedChamferPath(w, h, 28, 86, 18, 'tl-br', 1));
+        shieldPath.setAttribute('d', buildRoundedChamferPath(w, h, 28, 88, 18, 'tl-br', 1));
     }
 }
 
+const bigCardEl = document.getElementById('bigCard');
+const shieldWrapEl = document.getElementById('shieldWrap');
+const ro = new ResizeObserver(syncShapes);
+ro.observe(bigCardEl);
+ro.observe(document.getElementById('shieldCard'));
+
 let isAnimating = false;
-function switchAuthMode(target, e) {
+
+function setShieldPhase(phaseName) {
+    shieldWrapEl.classList.remove('phase-enter', 'phase-merge', 'phase-split', 'phase-fadeout');
+    void shieldWrapEl.offsetWidth; // Force reflow agar animasi ulang selalu mulus
+    if (phaseName) shieldWrapEl.classList.add(phaseName);
+}
+
+// Menjalankan 1 atau beberapa siklus buka-tutup secara SLOW (~2.2 detik per siklus)
+async function runShieldCycles({ cycles = 1, onCenter = null, endRevealed = true } = {}) {
+    for (let i = 0; i < cycles; i++) {
+        // 1. Card besar menutup pelan, Shield + 2 Segitiga muncul di pojok
+        bigCardEl.classList.add('is-hidden');
+        setShieldPhase('phase-enter');
+        await sleep(360);
+
+        // 2. 2 Segitiga meluncur pelan menyatu ke tengah (kotak terbelah '/')
+        setShieldPhase('phase-merge');
+        await sleep(900);
+
+        // 3. Tahan di tengah agar bentuk kotak terbelah terlihat jelas
+        if (i === 0 && typeof onCenter === 'function') onCenter();
+        await sleep(420);
+
+        // 4. 2 Segitiga meluncur pelan kembali ke pojok sambil Card besar mulai terbuka (2 bingkai bersilangan!)
+        setShieldPhase('phase-split');
+        await sleep(220);
+
+        const isLast = (i === cycles - 1);
+        if (!isLast || endRevealed) {
+            bigCardEl.classList.remove('is-hidden');
+        }
+        await sleep(660);
+
+        // 5. Shield memudar halus setelah membuka penuh
+        setShieldPhase('phase-fadeout');
+        await sleep(520);
+    }
+    setShieldPhase(null);
+}
+
+// Pindah Login <-> Register (bisa diklik berkali-kali, slow & tanpa reload)
+async function switchAuthMode(target, e) {
     if (e) e.preventDefault();
     if (isAnimating) return;
     isAnimating = true;
 
-    const bigCard = document.getElementById('bigCard');
-    const shieldWrap = document.getElementById('shieldWrap');
     const loginPanel = document.getElementById('loginPanel');
     const registerPanel = document.getElementById('registerPanel');
 
-    // 1. Form memudar, Shield + 2 Segitiga muncul di pojok Kiri-Atas & Kanan-Bawah
-    bigCard.classList.add('is-hidden');
-    shieldWrap.classList.remove('phase-exit', 'phase-merge');
-    shieldWrap.classList.add('phase-enter');
+    await runShieldCycles({
+        cycles: 1,
+        onCenter: () => {
+            if (target === 'register') {
+                if (loginPanel) loginPanel.classList.add('hidden');
+                if (registerPanel) registerPanel.classList.remove('hidden');
+            } else {
+                if (registerPanel) registerPanel.classList.add('hidden');
+                if (loginPanel) loginPanel.classList.remove('hidden');
+            }
 
-    // 2. 80ms: Kedua segitiga meluncur diagonal menyatu jadi kotak terbelah '/' di tengah
-    setTimeout(() => {
-        shieldWrap.classList.remove('phase-enter');
-        shieldWrap.classList.add('phase-merge');
-    }, 80);
+            const nextUrl = target === 'register'
+                ? @json(Route::has('register') ? route('register') : route('login'))
+                : @json(route('login'));
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState({}, '', nextUrl);
+            }
 
-    // 3. 540ms: Tukar isi form Login <-> Register di belakang saat kotak masih menyatu di tengah
-    setTimeout(() => {
-        if (target === 'register') {
-            if (loginPanel) loginPanel.classList.add('hidden');
-            if (registerPanel) registerPanel.classList.remove('hidden');
-        } else {
-            if (registerPanel) registerPanel.classList.add('hidden');
-            if (loginPanel) loginPanel.classList.remove('hidden');
-        }
+            syncShapes();
+        },
+        endRevealed: true
+    });
 
-        const nextUrl = target === 'register'
-            ? @json(Route::has('register') ? route('register') : route('login'))
-            : @json(route('login'));
-        if (window.history && window.history.replaceState) {
-            window.history.replaceState({}, '', nextUrl);
-        }
-
-        syncShapes();
-    }, 540);
-
-    // 4. 680ms: Kedua segitiga meluncur kembali keluar ke pojok + Shield memudar BERSAMAAN dengan Card Besar terbuka
-    setTimeout(() => {
-        shieldWrap.classList.remove('phase-merge');
-        shieldWrap.classList.add('phase-exit');
-        bigCard.classList.remove('is-hidden');
-    }, 680);
-
-    // 5. 1150ms: Bersihkan state
-    setTimeout(() => {
-        shieldWrap.classList.remove('phase-exit');
-        isAnimating = false;
-    }, 1150);
+    isAnimating = false;
 }
 
-// Jalankan otomatis saat halaman pertama kali dibuka & pasang ResizeObserver + submit/focus handlers
-document.addEventListener('DOMContentLoaded', () => {
-    const bigCard = document.getElementById('bigCard');
-    const shieldCard = document.getElementById('shieldCard');
-    const shieldWrap = document.getElementById('shieldWrap');
-    const ribbonLayer = document.getElementById('sania-ribbon-layer');
-    if (!bigCard || !shieldCard || !shieldWrap) return;
-
-    const ro = new ResizeObserver(syncShapes);
-    ro.observe(bigCard);
-    ro.observe(shieldCard);
+// Intro Slow saat halaman pertama kali dibuka + handler submit & fokus
+document.addEventListener('DOMContentLoaded', async () => {
     syncShapes();
-
-    // Intro Reveal (mulai dari kotak terbelah di tengah -> membuka jadi Form Login)
     isAnimating = true;
-    shieldWrap.classList.add('phase-merge');
-    setTimeout(() => {
-        shieldWrap.classList.remove('phase-merge');
-        shieldWrap.classList.add('phase-exit');
-        bigCard.classList.remove('is-hidden');
-    }, 420);
-    setTimeout(() => {
-        shieldWrap.classList.remove('phase-exit');
-        isAnimating = false;
-    }, 900);
+    setShieldPhase('phase-merge');
+    await sleep(550);
+    setShieldPhase('phase-split');
+    await sleep(220);
+    bigCardEl.classList.remove('is-hidden');
+    await sleep(680);
+    setShieldPhase('phase-fadeout');
+    await sleep(520);
+    setShieldPhase(null);
+    isAnimating = false;
 
-    // Submit transition: 2 segitiga menyatu ke tengah 450ms sebelum form dikirim ke Laravel
-    [document.getElementById('loginForm'), document.getElementById('registerForm')].forEach((form) => {
-        if (!form) return;
-        form.addEventListener('submit', (e) => {
+    // SAAT TOMBOL "SIGN IN TO ACCOUNT" DITEKAN:
+    // Jalankan animasi buka-tutup BERKALI-KALI (3 siklus slow penuh) sebelum submit ke Laravel!
+    const loginForm = document.getElementById('loginForm');
+    if (loginForm) {
+        loginForm.addEventListener('submit', async function (e) {
+            if (loginForm.dataset.submitted === 'true') return;
+            if (!loginForm.checkValidity()) return;
             e.preventDefault();
             if (isAnimating) return;
             isAnimating = true;
 
-            bigCard.classList.add('is-hidden');
-            shieldWrap.classList.remove('phase-exit', 'phase-merge');
-            shieldWrap.classList.add('phase-enter');
+            await runShieldCycles({ cycles: 3, endRevealed: false });
 
-            setTimeout(() => {
-                shieldWrap.classList.remove('phase-enter');
-                shieldWrap.classList.add('phase-merge');
-            }, 60);
+            bigCardEl.classList.add('is-hidden');
+            setShieldPhase('phase-merge');
+            await sleep(350);
 
-            setTimeout(() => {
-                form.submit();
-            }, 450);
+            loginForm.dataset.submitted = 'true';
+            loginForm.submit();
         });
-    });
+    }
 
     // Toggle Password Visibility
     document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
@@ -518,22 +531,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Efek pergeseran halus pita latar saat input difokuskan / diketik
+    // Subtle background ribbon boost saat input fokus / mengetik
+    const ribbonLayer = document.getElementById('sania-ribbon-layer');
     if (ribbonLayer) {
         let typingTimer = null;
-        bigCard.addEventListener('focusin', (e) => {
+        bigCardEl.addEventListener('focusin', (e) => {
             if (e.target.matches('input[type="email"], input[type="password"], input[type="text"]')) {
                 ribbonLayer.classList.add('is-ribbon-focused');
             }
         });
-        bigCard.addEventListener('focusout', () => {
+        bigCardEl.addEventListener('focusout', () => {
             setTimeout(() => {
-                if (!bigCard.contains(document.activeElement)) {
+                if (!bigCardEl.contains(document.activeElement)) {
                     ribbonLayer.classList.remove('is-ribbon-focused', 'is-ribbon-typing');
                 }
             }, 40);
         });
-        bigCard.addEventListener('input', (e) => {
+        bigCardEl.addEventListener('input', (e) => {
             if (e.target.matches('input[type="email"], input[type="password"], input[type="text"]')) {
                 ribbonLayer.classList.add('is-ribbon-typing');
                 clearTimeout(typingTimer);

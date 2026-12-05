@@ -315,12 +315,12 @@
     100% { transform: translate3d(22px, 18px, 0) scale(1.04); }
 }
 
-/* 2. Exact Auth Stage + 2 Cards + 2 Rounded Triangles CSS */
+/* 2. Exact Slow & Cinematic Auth Stage + 2 Cards + 2 Rounded Triangles CSS */
 .st-auth-stage {
     position: relative;
     width: 100%;
     max-width: 460px;
-    min-height: 490px;
+    min-height: 495px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -334,15 +334,15 @@
     opacity: 1;
     transform: scale(1);
     filter: blur(0px);
-    transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.32s ease;
+    transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.62s ease;
 }
 
 .st-big-card.is-hidden {
     opacity: 0;
     transform: scale(0.95);
-    filter: blur(5px);
+    filter: blur(6px);
     pointer-events: none;
 }
 
@@ -350,7 +350,7 @@
     position: relative;
     width: 100%;
     padding: 36px 34px;
-    background: linear-gradient(155deg, rgba(22, 34, 68, 0.62) 0%, rgba(11, 18, 38, 0.72) 100%);
+    background: linear-gradient(155deg, rgba(22, 34, 68, 0.62) 0%, rgba(11, 18, 38, 0.74) 100%);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
     box-shadow: inset 0 1px 0 rgba(147, 197, 253, 0.16);
@@ -366,9 +366,9 @@
     overflow: visible;
 }
 
-/* Layer 2: Card Tengah (Shield) + 2 Segitiga */
+/* Layer 2: Card Shield Tengah + 2 Segitiga */
 .st-shield-wrap {
-    --tri-offset: 150px;
+    --tri-offset: 134px;
     position: absolute;
     width: 390px;
     height: 390px;
@@ -380,16 +380,17 @@
 }
 
 @media (max-width: 480px) {
-    .st-shield-wrap { width: 320px; height: 320px; --tri-offset: 122px; }
+    .st-shield-wrap { width: 320px; height: 320px; --tri-offset: 108px; }
 }
 
 .st-shield-card {
     position: absolute;
     inset: 0;
     opacity: 0;
-    transform: scale(0.92);
-    transition: opacity 0.34s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-    filter: drop-shadow(0 0 32px rgba(37, 99, 235, 0.32));
+    transform: scale(0.93);
+    transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: drop-shadow(0 0 34px rgba(37, 99, 235, 0.35));
 }
 
 .st-shield-glass {
@@ -400,45 +401,56 @@
     -webkit-backdrop-filter: blur(26px);
 }
 
-/* 2 Segitiga Sudut */
+/* 2 Segitiga Sudut — Durasi Slow 0.85s */
 .st-tri {
     position: absolute;
-    width: 72px;
-    height: 72px;
+    width: 76px;
+    height: 76px;
     opacity: 0;
     z-index: 35;
     filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.78));
-    transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.28s ease,
-                filter 0.32s ease;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.52s ease,
+                filter 0.55s ease;
 }
 
-/* Posisi Awal/Akhir: Menempel di Pojok Kiri-Atas & Kanan-Bawah Card Shield */
-.st-tri-tl { transform: translate(calc(var(--tri-offset) * -1), calc(var(--tri-offset) * -1)) scale(0.95); }
-.st-tri-br { transform: translate(var(--tri-offset), var(--tri-offset)) scale(0.95); }
+/* Posisi Awal/Terbuka: Menempel di Celah Pojok Kiri-Atas & Kanan-Bawah Shield */
+.st-tri-tl { transform: translate(calc(var(--tri-offset) * -1), calc(var(--tri-offset) * -1)) scale(0.94); }
+.st-tri-br { transform: translate(var(--tri-offset), var(--tri-offset)) scale(0.94); }
 
-/* State 1: Muncul di Pojok */
+/* Phase 1: Shield & 2 Segitiga Muncul di Pojok */
 .st-shield-wrap.phase-enter .st-shield-card { opacity: 1; transform: scale(1); }
 .st-shield-wrap.phase-enter .st-tri { opacity: 1; }
 
-/* State 2: Meluncur Diagonal Menyatu di Tengah Membentuk Kotak Terbelah '/' */
+/* Phase 2: Meluncur Slow Diagonal Menyatu di Tengah Membentuk Kotak Terbelah '/' */
 .st-shield-wrap.phase-merge .st-shield-card { opacity: 1; transform: scale(1); }
 .st-shield-wrap.phase-merge .st-tri-tl,
 .st-shield-wrap.phase-merge .st-tri-br {
     opacity: 1;
-    transform: translate(0px, 0px) scale(1);
+    transform: translate(0px, 0px) scale(1.02);
     filter: drop-shadow(0 0 28px rgba(96, 165, 250, 0.95));
 }
 
-/* State 3: Meluncur Kembali ke Pojok & Memudar Sambil Card Besar Terbuka */
-.st-shield-wrap.phase-exit .st-shield-card { opacity: 0; transform: scale(0.96); }
-.st-shield-wrap.phase-exit .st-tri-tl {
-    opacity: 0;
-    transform: translate(calc(var(--tri-offset) * -1), calc(var(--tri-offset) * -1)) scale(0.9);
+/* Phase 3: Meluncur Slow Kembali ke Pojok (Shield Tetap Terlihat Agar 2 Bingkai Card Bersilangan) */
+.st-shield-wrap.phase-split .st-shield-card { opacity: 1; transform: scale(1); }
+.st-shield-wrap.phase-split .st-tri-tl {
+    opacity: 0.92;
+    transform: translate(calc(var(--tri-offset) * -1), calc(var(--tri-offset) * -1)) scale(0.94);
 }
-.st-shield-wrap.phase-exit .st-tri-br {
+.st-shield-wrap.phase-split .st-tri-br {
+    opacity: 0.92;
+    transform: translate(var(--tri-offset), var(--tri-offset)) scale(0.94);
+}
+
+/* Phase 4: Shield & Segitiga Memudar Halus Setelah Membuka */
+.st-shield-wrap.phase-fadeout .st-shield-card { opacity: 0; transform: scale(0.96); }
+.st-shield-wrap.phase-fadeout .st-tri-tl {
     opacity: 0;
-    transform: translate(var(--tri-offset), var(--tri-offset)) scale(0.9);
+    transform: translate(calc(var(--tri-offset) * -1), calc(var(--tri-offset) * -1)) scale(0.88);
+}
+.st-shield-wrap.phase-fadeout .st-tri-br {
+    opacity: 0;
+    transform: translate(var(--tri-offset), var(--tri-offset)) scale(0.88);
 }
 
 /* Input Glass Styling & Focus Glow */
