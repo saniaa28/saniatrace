@@ -237,227 +237,272 @@
 }
 
 /* ==========================================================================
-   Glassy Login & Register Form V3 (True 3D Two-Sided Flip + Kinetic Planes)
+   Glassy Login & Register Form V3 (Kinetic Counter-Rotating Glass Spin)
    ========================================================================== */
 
 .glass-auth-canvas {
-    background-color: #040814;
+    background-color: #040914;
     background-image:
-        radial-gradient(640px circle at 50% 48%, rgba(14, 165, 233, 0.24), transparent 58%),
-        radial-gradient(480px circle at 22% 24%, rgba(37, 99, 235, 0.16), transparent 56%),
-        radial-gradient(480px circle at 78% 76%, rgba(56, 189, 248, 0.15), transparent 56%),
-        linear-gradient(155deg, #030610 0%, #071022 50%, #09142B 100%);
+        radial-gradient(620px circle at 50% 48%, rgba(14, 165, 233, 0.25), transparent 56%),
+        radial-gradient(460px circle at 24% 26%, rgba(37, 99, 235, 0.17), transparent 55%),
+        radial-gradient(460px circle at 76% 74%, rgba(56, 189, 248, 0.16), transparent 55%),
+        linear-gradient(155deg, #030610 0%, #071022 50%, #09152E 100%);
     background-attachment: fixed;
 }
 
 .glass-v3-stage {
-    perspective: 1400px;
+    perspective: 1200px;
     transform-style: preserve-3d;
 }
 
 .glass-v3-aura {
-    background: radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.34), rgba(37, 99, 235, 0.08) 55%, transparent 75%);
-    filter: blur(36px);
-    transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    background: radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.36), rgba(56, 189, 248, 0.12) 52%, transparent 74%);
+    filter: blur(38px);
+    transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.glass-v3-stage.is-flipping .glass-v3-aura {
-    opacity: 0.95;
-    transform: scale(1.16);
+.glass-v3-stage.is-spinning .glass-v3-aura,
+.glass-v3-stage.is-spinning-reverse .glass-v3-aura {
+    opacity: 1;
+    transform: scale(1.22);
 }
 
 .glass-v3-plane-1,
 .glass-v3-plane-2 {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, box-shadow 0.45s ease;
-    will-change: transform;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    will-change: transform, opacity;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .glass-v3-plane-1 {
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.18) 0%, rgba(14, 165, 233, 0.04) 55%, rgba(56, 189, 248, 0.14) 100%);
-    border: 1.5px solid rgba(56, 189, 248, 0.46);
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42), 0 0 26px rgba(56, 189, 248, 0.18);
-    transform: rotate(-5.5deg) scale(1.01);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.20) 0%, rgba(14, 165, 233, 0.04) 50%, rgba(56, 189, 248, 0.18) 100%);
+    border: 1.5px solid rgba(56, 189, 248, 0.50);
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.44), 0 0 28px rgba(56, 189, 248, 0.20);
+    transform: rotate(-6deg) scale(1.01);
     animation: v3FloatA 7s ease-in-out infinite;
 }
 
 .glass-v3-plane-2 {
-    background: linear-gradient(225deg, rgba(96, 165, 250, 0.16) 0%, rgba(15, 23, 42, 0.12) 55%, rgba(56, 189, 248, 0.12) 100%);
-    border: 1.5px solid rgba(96, 165, 250, 0.34);
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
-    transform: rotate(4.5deg) scale(1.01);
+    background: linear-gradient(225deg, rgba(96, 165, 250, 0.18) 0%, rgba(15, 23, 42, 0.08) 50%, rgba(56, 189, 248, 0.16) 100%);
+    border: 1.5px solid rgba(96, 165, 250, 0.38);
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.44);
+    transform: rotate(5deg) scale(1.01);
     animation: v3FloatB 8.5s ease-in-out infinite;
 }
 
-.glass-v3-stage.is-flipping .glass-v3-plane-1 {
-    animation: v3PlaneSweepA 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    border-color: rgba(125, 211, 252, 0.72);
-    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55), 0 0 38px rgba(56, 189, 248, 0.38);
-}
-
-.glass-v3-stage.is-flipping .glass-v3-plane-2 {
-    animation: v3PlaneSweepB 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    border-color: rgba(147, 197, 253, 0.62);
-}
-
 @keyframes v3FloatA {
-    0%, 100% { transform: rotate(-5.5deg) translate3d(0, 0, 0) scale(1.01); }
-    50% { transform: rotate(-3.5deg) translate3d(-3px, -4px, 0) scale(1.02); }
+    0%, 100% { transform: rotate(-6deg) translate3d(0, 0, 0) scale(1.01); }
+    50% { transform: rotate(-4deg) translate3d(-2px, -3px, 0) scale(1.02); }
 }
 
 @keyframes v3FloatB {
-    0%, 100% { transform: rotate(4.5deg) translate3d(0, 0, 0) scale(1.01); }
-    50% { transform: rotate(6.5deg) translate3d(3px, 4px, 0) scale(1.02); }
+    0%, 100% { transform: rotate(5deg) translate3d(0, 0, 0) scale(1.01); }
+    50% { transform: rotate(7deg) translate3d(2px, 3px, 0) scale(1.02); }
 }
 
-@keyframes v3PlaneSweepA {
-    0% { transform: rotate(-5.5deg) scale(1.01); }
-    45% { transform: rotate(-22deg) scale(1.05); }
-    100% { transform: rotate(-5.5deg) scale(1.01); }
-}
-
-@keyframes v3PlaneSweepB {
-    0% { transform: rotate(4.5deg) scale(1.01); }
-    45% { transform: rotate(19deg) scale(1.04); }
-    100% { transform: rotate(4.5deg) scale(1.01); }
-}
-
+/* Entrance choreography on initial page load */
 .glass-v3-stage.entrance-ready .glass-v3-plane-1 {
-    animation: v3PlaneEnterA 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, v3FloatA 7s ease-in-out 0.9s infinite;
+    animation: v3PlaneEnterA 0.85s cubic-bezier(0.22, 1, 0.36, 1) both, v3FloatA 7s ease-in-out 0.85s infinite;
 }
 
 .glass-v3-stage.entrance-ready .glass-v3-plane-2 {
-    animation: v3PlaneEnterB 0.9s cubic-bezier(0.22, 1, 0.36, 1) both, v3FloatB 8.5s ease-in-out 0.9s infinite;
+    animation: v3PlaneEnterB 0.85s cubic-bezier(0.22, 1, 0.36, 1) both, v3FloatB 8.5s ease-in-out 0.85s infinite;
+}
+
+.glass-v3-stage.entrance-ready .glass-v3-shell {
+    animation: v3ShellEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes v3PlaneEnterA {
-    0% { opacity: 0; transform: rotate(-20deg) scale(0.92); }
-    100% { opacity: 1; transform: rotate(-5.5deg) scale(1.01); }
+    0% { opacity: 0; transform: rotate(-28deg) scale(0.9); }
+    100% { opacity: 1; transform: rotate(-6deg) scale(1.01); }
 }
 
 @keyframes v3PlaneEnterB {
-    0% { opacity: 0; transform: rotate(18deg) scale(0.92); }
-    100% { opacity: 1; transform: rotate(4.5deg) scale(1.01); }
+    0% { opacity: 0; transform: rotate(24deg) scale(0.9); }
+    100% { opacity: 1; transform: rotate(5deg) scale(1.01); }
 }
 
-.glass-v3-rotator {
-    display: grid;
-    grid-template-columns: 1fr;
-    transform-style: preserve-3d;
-    transition: transform 0.88s cubic-bezier(0.25, 1.08, 0.38, 1);
-    transform: rotateY(0deg);
+@keyframes v3ShellEnter {
+    0% { opacity: 0; transform: perspective(1200px) rotateZ(12deg) rotateY(-16deg) scale(0.93); }
+    100% { opacity: 1; transform: perspective(1200px) rotateZ(0deg) rotateY(0deg) scale(1); }
+}
+
+/* Forward transition (Sign In -> Create Account): matching Glassy v3 video 00:01 */
+.glass-v3-stage.is-spinning .glass-v3-shell {
+    animation: v3ShellSpinFwd 0.78s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+}
+
+.glass-v3-stage.is-spinning .glass-v3-plane-1 {
+    border-color: rgba(125, 211, 252, 0.78);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 42px rgba(56, 189, 248, 0.42);
+    animation: v3PlaneSpinFwdA 0.78s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+}
+
+.glass-v3-stage.is-spinning .glass-v3-plane-2 {
+    border-color: rgba(147, 197, 253, 0.68);
+    animation: v3PlaneSpinFwdB 0.78s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+}
+
+/* Reverse transition (Create Account -> Sign In): matching Glassy v3 video 00:04 */
+.glass-v3-stage.is-spinning-reverse .glass-v3-shell {
+    animation: v3ShellSpinRev 0.78s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+}
+
+.glass-v3-stage.is-spinning-reverse .glass-v3-plane-1 {
+    border-color: rgba(125, 211, 252, 0.78);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 42px rgba(56, 189, 248, 0.42);
+    animation: v3PlaneSpinRevA 0.78s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+}
+
+.glass-v3-stage.is-spinning-reverse .glass-v3-plane-2 {
+    border-color: rgba(147, 197, 253, 0.68);
+    animation: v3PlaneSpinRevB 0.78s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+}
+
+@keyframes v3ShellSpinFwd {
+    0% { transform: perspective(1200px) rotateZ(0deg) rotateX(0deg) rotateY(0deg) scale(1); }
+    35% { transform: perspective(1200px) rotateZ(42deg) rotateX(10deg) rotateY(-14deg) scale(0.92); }
+    72% { transform: perspective(1200px) rotateZ(148deg) rotateX(6deg) rotateY(10deg) scale(0.95); }
+    100% { transform: perspective(1200px) rotateZ(180deg) rotateX(0deg) rotateY(0deg) scale(1); }
+}
+
+@keyframes v3ShellSpinRev {
+    0% { transform: perspective(1200px) rotateZ(0deg) rotateX(0deg) rotateY(0deg) scale(1); }
+    35% { transform: perspective(1200px) rotateZ(-42deg) rotateX(10deg) rotateY(14deg) scale(0.92); }
+    72% { transform: perspective(1200px) rotateZ(-148deg) rotateX(6deg) rotateY(-10deg) scale(0.95); }
+    100% { transform: perspective(1200px) rotateZ(-180deg) rotateX(0deg) rotateY(0deg) scale(1); }
+}
+
+@keyframes v3PlaneSpinFwdA {
+    0% { transform: rotate(-6deg) scale(1.01); }
+    38% { transform: rotate(-48deg) scale(1.05); }
+    100% { transform: rotate(-186deg) scale(1.01); }
+}
+
+@keyframes v3PlaneSpinFwdB {
+    0% { transform: rotate(5deg) scale(1.01); }
+    38% { transform: rotate(46deg) scale(1.04); }
+    100% { transform: rotate(185deg) scale(1.01); }
+}
+
+@keyframes v3PlaneSpinRevA {
+    0% { transform: rotate(-6deg) scale(1.01); }
+    38% { transform: rotate(42deg) scale(1.05); }
+    100% { transform: rotate(174deg) scale(1.01); }
+}
+
+@keyframes v3PlaneSpinRevB {
+    0% { transform: rotate(5deg) scale(1.01); }
+    38% { transform: rotate(-44deg) scale(1.04); }
+    100% { transform: rotate(-175deg) scale(1.01); }
+}
+
+.glass-v3-shell {
+    position: relative;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 100%, rgba(56, 189, 248, 0.14) 0%, transparent 55%),
+        linear-gradient(155deg, rgba(16, 36, 68, 0.50) 0%, rgba(8, 19, 39, 0.66) 50%, rgba(16, 36, 68, 0.50) 100%);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+        0 26px 65px -12px rgba(0, 0, 0, 0.80),
+        0 0 40px -8px rgba(14, 165, 233, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
     will-change: transform;
 }
 
-.glass-v3-rotator.is-flipped {
-    transform: rotateY(180deg);
-}
-
-.glass-v3-stage.entrance-ready .glass-v3-rotator {
-    animation: v3RotatorEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.glass-v3-stage.entrance-ready .glass-v3-rotator.is-flipped {
-    animation: v3RotatorEnterFlipped 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes v3RotatorEnter {
-    0% { opacity: 0; transform: rotateY(-28deg) rotateX(6deg) scale(0.93); }
-    100% { opacity: 1; transform: rotateY(0deg) rotateX(0deg) scale(1); }
-}
-
-@keyframes v3RotatorEnterFlipped {
-    0% { opacity: 0; transform: rotateY(152deg) rotateX(6deg) scale(0.93); }
-    100% { opacity: 1; transform: rotateY(180deg) rotateX(0deg) scale(1); }
-}
-
-.glass-v3-face {
-    grid-area: 1 / 1;
-    position: relative;
-    background: linear-gradient(145deg, rgba(17, 38, 72, 0.48) 0%, rgba(8, 19, 39, 0.62) 100%);
-    backdrop-filter: blur(22px) saturate(155%);
-    -webkit-backdrop-filter: blur(22px) saturate(155%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow:
-        0 26px 60px -14px rgba(0, 0, 0, 0.78),
-        0 0 38px -8px rgba(14, 165, 233, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    align-self: center;
-}
-
-.glass-v3-face::before {
+.glass-v3-shell::before {
     content: "";
     position: absolute;
     inset: -1px;
     border-radius: inherit;
     padding: 1.5px;
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.72) 0%, rgba(255, 255, 255, 0.08) 32%, rgba(255, 255, 255, 0.04) 68%, rgba(56, 189, 248, 0.65) 100%);
+    background: linear-gradient(135deg, rgba(125, 211, 252, 0.82) 0%, rgba(56, 189, 248, 0.22) 26%, rgba(255, 255, 255, 0.06) 50%, rgba(56, 189, 248, 0.22) 74%, rgba(125, 211, 252, 0.82) 100%);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
+    transition: filter 0.3s ease;
 }
 
-.glass-v3-face-front {
-    transform: rotateY(0deg) translateZ(1px);
+.glass-v3-stage.is-spinning .glass-v3-shell::before,
+.glass-v3-stage.is-spinning-reverse .glass-v3-shell::before {
+    filter: brightness(1.35) drop-shadow(0 0 10px rgba(56, 189, 248, 0.65));
 }
 
-.glass-v3-face-back {
-    transform: rotateY(180deg) translateZ(1px);
+.glass-v3-content {
+    transition: opacity 0.20s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), filter 0.20s ease;
 }
 
-.glass-v3-face h1,
-.glass-v3-face h2 {
+.glass-v3-content.is-fading-out {
+    opacity: 0;
+    transform: scale(0.95);
+    filter: blur(4px);
+    pointer-events: none;
+}
+
+.glass-v3-content.is-fading-in {
+    animation: v3ContentReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes v3ContentReveal {
+    0% { opacity: 0; transform: translateY(10px) scale(0.97); filter: blur(3px); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+.glass-v3-shell h1,
+.glass-v3-shell h2 {
     color: #FFFFFF !important;
 }
 
-.glass-v3-face label,
-.glass-v3-face .text-slate-600 {
+.glass-v3-shell label,
+.glass-v3-shell .text-slate-600 {
     color: #E2E8F0 !important;
 }
 
-.glass-v3-face .text-slate-500 {
+.glass-v3-shell .text-slate-500 {
     color: #94A3B8 !important;
 }
 
-.glass-v3-face input[type="email"],
-.glass-v3-face input[type="password"],
-.glass-v3-face input[type="text"] {
-    background-color: rgba(255, 255, 255, 0.07) !important;
-    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+.glass-v3-shell input[type="email"],
+.glass-v3-shell input[type="password"],
+.glass-v3-shell input[type="text"] {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
     color: #FFFFFF !important;
     border-radius: 0.75rem;
     caret-color: #38BDF8;
 }
 
-.glass-v3-face input::placeholder {
+.glass-v3-shell input::placeholder {
     color: rgba(148, 163, 184, 0.70) !important;
 }
 
-.glass-v3-face input:focus {
+.glass-v3-shell input:focus {
     border-color: rgba(56, 189, 248, 0.80) !important;
     box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22) !important;
-    background-color: rgba(255, 255, 255, 0.11) !important;
+    background-color: rgba(255, 255, 255, 0.10) !important;
 }
 
-.glass-v3-face input:-webkit-autofill,
-.glass-v3-face input:-webkit-autofill:hover,
-.glass-v3-face input:-webkit-autofill:focus,
-.glass-v3-face input:-webkit-autofill:active {
+.glass-v3-shell input:-webkit-autofill,
+.glass-v3-shell input:-webkit-autofill:hover,
+.glass-v3-shell input:-webkit-autofill:focus,
+.glass-v3-shell input:-webkit-autofill:active {
     -webkit-box-shadow: 0 0 0 1000px #0c1a36 inset !important;
     -webkit-text-fill-color: #FFFFFF !important;
     border: 1px solid rgba(56, 189, 248, 0.42) !important;
     transition: background-color 9999s ease-in-out 0s;
 }
 
-.glass-v3-face input[type="checkbox"] {
+.glass-v3-shell input[type="checkbox"] {
     background-color: rgba(255, 255, 255, 0.08) !important;
     border-color: rgba(255, 255, 255, 0.30) !important;
 }
 
-.glass-v3-face a.text-royal {
+.glass-v3-shell a.text-royal {
     color: #38BDF8 !important;
 }
