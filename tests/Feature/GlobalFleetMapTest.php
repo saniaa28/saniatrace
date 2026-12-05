@@ -232,4 +232,39 @@ class GlobalFleetMapTest extends TestCase
         $customerUnauthorizedSearch->assertOk()
             ->assertJsonPath('count', 0); // Customer 1 does NOT own CT-2026-0002
     }
+
+    public function test_platform_enforces_sea_only_ocean_vessel_tracking(): void
+    {
+        $admin = User::where('email', 'admin@saniatrace.test')->firstOrFail();
+
+        // 1. Location types exclude AIRPORT and CITY
+        $this->assertSame(['PORT', 'WAREHOUSE'], Location::TYPES);
+
+        // 2. All seeded shipments default exclusively to OCEAN mode
+        foreach (Shipment::with(['carrier', 'originLocation', 'destinationLocation'])->get() as $shipment) {
+            $this->assertSame('OCEAN', $shipment->transport_mode);
+            $this->assertSame('Ocean Freight (Laut)', $shipment->transport_mode_details['label']);
+        }
+
+        // 3. Global map JSON emits Kapal vessel labels and OCEAN mode
+        $mapData = $this->actingAs($admin)->getJson('/global-map/data');
+        $mapData->assertOk();
+        foreach ($mapData->json('fleet') as $vessel) {
+            $this->assertSame('OCEAN', $vessel['transport_mode']);
+            $this->assertStringStartsWith('Kapal', $vessel['marker_label']);
+        }
+
+        // 4. Dashboard and Shipments pages do not expose Air or Land filters
+        $dashboard = $this->actingAs($admin)->get('/dashboard');
+        $dashboard->assertOk()
+            ->assertSee('Laut / Ocean Freight')
+            ->assertDontSee('Udara / Air Freight')
+            ->assertDontSee('Darat / Land & Rail');
+
+        $shipments = $this->actingAs($admin)->get('/shipments');
+        $shipments->assertOk()
+            ->assertSee('Ocean Freight')
+            ->assertDontSee('Udara / Air Freight')
+            ->assertDontSee('Darat / Land & Rail');
+    }
 }

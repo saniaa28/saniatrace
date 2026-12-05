@@ -75,30 +75,29 @@ class ShipmentController extends Controller
             $query->whereDate('expected_departure', '<=', $dateTo);
         }
 
-        // Base user-scoped shipments for tabs and mode breakdown
+        // Base user-scoped shipments for tabs and corridor breakdown
         $baseCountQuery = Shipment::query();
         if ($user->isCustomer()) {
             $baseCountQuery->where('customer_id', $user->id);
         }
         $userScopeShipments = (clone $baseCountQuery)->with(['carrier', 'originLocation', 'destinationLocation'])->get();
         $allCount = $userScopeShipments->count();
-        $oceanCount = $userScopeShipments->filter(fn ($s) => $s->transport_mode === 'OCEAN')->count();
-        $airCount = $userScopeShipments->filter(fn ($s) => $s->transport_mode === 'AIR')->count();
-        $landCount = $userScopeShipments->filter(fn ($s) => $s->transport_mode === 'LAND')->count();
+        $oceanCount = $allCount;
+        $internationalCount = $userScopeShipments->filter(fn ($s) => $s->originLocation?->country !== $s->destinationLocation?->country)->count();
+        $domesticCount = $allCount - $internationalCount;
 
-        // 7. Transport Mode Filter (ocean, air, land)
-        if ($mode = strtolower(trim((string) $request->input('mode')))) {
-            $targetMode = match ($mode) {
-                'air' => 'AIR',
-                'land' => 'LAND',
-                'ocean' => 'OCEAN',
-                default => null,
-            };
-
-            if ($targetMode) {
-                $matchingIds = $userScopeShipments->filter(fn ($s) => $s->transport_mode === $targetMode)->pluck('id');
-                $query->whereIn('id', $matchingIds);
-            }
+        // 7. Sea Corridor Filter (international, domestic)
+        $corridor = strtolower(trim((string) $request->input('corridor')));
+        if ($corridor === 'international') {
+            $matchingIds = $userScopeShipments
+                ->filter(fn ($s) => $s->originLocation?->country !== $s->destinationLocation?->country)
+                ->pluck('id');
+            $query->whereIn('id', $matchingIds);
+        } elseif ($corridor === 'domestic') {
+            $matchingIds = $userScopeShipments
+                ->filter(fn ($s) => $s->originLocation?->country === $s->destinationLocation?->country)
+                ->pluck('id');
+            $query->whereIn('id', $matchingIds);
         }
 
         // 8. Server-Side Sorting
@@ -123,8 +122,8 @@ class ShipmentController extends Controller
             'statuses',
             'allCount',
             'oceanCount',
-            'airCount',
-            'landCount'
+            'internationalCount',
+            'domesticCount'
         ));
     }
 

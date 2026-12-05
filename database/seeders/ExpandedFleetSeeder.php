@@ -16,7 +16,7 @@ use Illuminate\Database\Seeder;
 class ExpandedFleetSeeder extends Seeder
 {
     /**
-     * Seed expanded multimodal shipments across global corridors for a richer live fleet display.
+     * Seed expanded maritime ocean freight vessel shipments across global and Nusantara sea corridors.
      * Runs in non-testing environments.
      */
     public function run(): void
@@ -35,32 +35,8 @@ class ExpandedFleetSeeder extends Seeder
             return;
         }
 
-        // 1. Ensure additional locations exist
+        // 1. Ensure additional maritime ports & bonded port warehouses exist
         $extraLocations = [
-            [
-                'name' => 'Frankfurt CargoCity South',
-                'code' => 'FRA-CARGO',
-                'type' => 'AIRPORT',
-                'country' => 'Germany',
-                'latitude' => 50.0379000,
-                'longitude' => 8.5622000,
-            ],
-            [
-                'name' => 'Cikarang Dry Port Inland Terminal',
-                'code' => 'IDCKG',
-                'type' => 'WAREHOUSE',
-                'country' => 'Indonesia',
-                'latitude' => -6.2878000,
-                'longitude' => 107.1512000,
-            ],
-            [
-                'name' => 'Port of Duisburg Inland Rail Hub',
-                'code' => 'DEDUI',
-                'type' => 'WAREHOUSE',
-                'country' => 'Germany',
-                'latitude' => 51.4447000,
-                'longitude' => 6.7628000,
-            ],
             [
                 'name' => 'Port of Felixstowe',
                 'code' => 'GBFXT',
@@ -77,7 +53,15 @@ class ExpandedFleetSeeder extends Seeder
                 'latitude' => 25.0113000,
                 'longitude' => 55.0617000,
             ],
-            // Indonesian Domestic Strategic Corridors (Nusantara Maritime & Air Logistics)
+            [
+                'name' => 'Port of Genoa',
+                'code' => 'ITGOA',
+                'type' => 'PORT',
+                'country' => 'Italy',
+                'latitude' => 44.4056000,
+                'longitude' => 8.9263000,
+            ],
+            // Indonesian Domestic Strategic Maritime Ports (Nusantara Sea Logistics)
             [
                 'name' => 'Pelabuhan Belawan, Medan',
                 'code' => 'IDBLW',
@@ -111,28 +95,29 @@ class ExpandedFleetSeeder extends Seeder
                 'longitude' => 116.8122000,
             ],
             [
-                'name' => 'Juanda Cargo Terminal, Surabaya',
-                'code' => 'SUB-CARGO',
-                'type' => 'AIRPORT',
+                'name' => 'Pelabuhan Bitung, Manado',
+                'code' => 'IDBIT',
+                'type' => 'PORT',
                 'country' => 'Indonesia',
-                'latitude' => -7.3798000,
-                'longitude' => 112.7875000,
+                'latitude' => 1.4386000,
+                'longitude' => 125.1950000,
             ],
+            // Maritime Bonded Port Warehouses
             [
-                'name' => 'Terminal Petikemas Gedebage, Bandung',
-                'code' => 'IDBDG',
+                'name' => 'Gudang Berikat Pelabuhan Tanjung Priok',
+                'code' => 'IDJKT-WH',
                 'type' => 'WAREHOUSE',
                 'country' => 'Indonesia',
-                'latitude' => -6.9425000,
-                'longitude' => 107.6890000,
+                'latitude' => -6.1085000,
+                'longitude' => 106.8850000,
             ],
             [
-                'name' => 'Logistics Distribution Hub, Semarang',
-                'code' => 'IDSMG-HUB',
+                'name' => 'Rotterdam Maasvlakte Bonded Depot',
+                'code' => 'NLRTM-WH',
                 'type' => 'WAREHOUSE',
-                'country' => 'Indonesia',
-                'latitude' => -6.9740000,
-                'longitude' => 110.4200000,
+                'country' => 'Netherlands',
+                'latitude' => 51.9550000,
+                'longitude' => 4.0550000,
             ],
         ];
 
@@ -140,7 +125,7 @@ class ExpandedFleetSeeder extends Seeder
             Location::updateOrCreate(['code' => $loc['code']], $loc);
         }
 
-        // 2. Ensure additional carriers exist
+        // 2. Ensure additional maritime shipping line carriers exist
         $extraCarriers = [
             [
                 'name' => 'Hapag-Lloyd',
@@ -149,15 +134,15 @@ class ExpandedFleetSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'name' => 'Garuda Indonesia Cargo',
-                'code' => 'GIAC',
-                'contact_email' => 'cargo@garuda.cargotrace.test',
+                'name' => 'Ocean Network Express (ONE)',
+                'code' => 'ONEY',
+                'contact_email' => 'ops@one-line.cargotrace.test',
                 'is_active' => true,
             ],
             [
-                'name' => 'DB Schenker Logistics & Rail',
-                'code' => 'DBSK',
-                'contact_email' => 'freight@dbschenker.cargotrace.test',
+                'name' => 'COSCO Shipping Lines',
+                'code' => 'COSU',
+                'contact_email' => 'dispatch@cosco.cargotrace.test',
                 'is_active' => true,
             ],
             [
@@ -179,21 +164,9 @@ class ExpandedFleetSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'name' => 'Lion Cargo & Express',
-                'code' => 'LION',
-                'contact_email' => 'cargo@lionair.cargotrace.test',
-                'is_active' => true,
-            ],
-            [
-                'name' => 'PT Kereta Api Logistik (KALOG)',
-                'code' => 'KALOG',
-                'contact_email' => 'cs@kalogistics.cargotrace.test',
-                'is_active' => true,
-            ],
-            [
-                'name' => 'Pos Logistik Indonesia (PosLog)',
-                'code' => 'POSI',
-                'contact_email' => 'freight@poslogistics.cargotrace.test',
+                'name' => 'Meratus Line',
+                'code' => 'MRTS',
+                'contact_email' => 'ops@meratus.cargotrace.test',
                 'is_active' => true,
             ],
         ];
@@ -207,20 +180,20 @@ class ExpandedFleetSeeder extends Seeder
         $now = now();
 
         $shipmentsData = [
-            // CT-2026-0007: Air Freight - Jakarta to Frankfurt (In Transit over Arabian Sea)
+            // CT-2026-0007: Ocean Freight - Jakarta to Hamburg (In Transit over Arabian Sea)
             [
                 'shipment' => [
                     'shipment_number' => 'CT-2026-0007',
                     'customer_id' => $customer1->id,
-                    'carrier_id' => $carriers['GIAC']->id,
-                    'origin_location_id' => $locations['CGK-CARGO']->id,
-                    'destination_location_id' => $locations['FRA-CARGO']->id,
-                    'cargo_type' => 'Semiconductor Microchips & Avionics',
-                    'weight_kg' => 1250.00,
-                    'volume_cbm' => 5.80,
-                    'expected_departure' => $now->copy()->subHours(12),
-                    'expected_arrival' => $now->copy()->addHours(14),
-                    'estimated_arrival' => $now->copy()->addHours(14),
+                    'carrier_id' => $carriers['ONEY']->id,
+                    'origin_location_id' => $locations['IDJKT']->id,
+                    'destination_location_id' => $locations['DEHAM']->id,
+                    'cargo_type' => 'Semiconductor Microchips & Industrial Electronics',
+                    'weight_kg' => 11250.00,
+                    'volume_cbm' => 32.80,
+                    'expected_departure' => $now->copy()->subDays(9),
+                    'expected_arrival' => $now->copy()->addDays(13),
+                    'estimated_arrival' => $now->copy()->addDays(13),
                     'current_status' => 'IN_TRANSIT',
                     'is_delayed' => false,
                     'delay_hours' => 0.00,
@@ -228,20 +201,20 @@ class ExpandedFleetSeeder extends Seeder
                     'delay_reason' => null,
                 ],
                 'items' => [
-                    ['description' => 'Precision Silicon Wafer Packs', 'quantity' => 40, 'unit' => 'cases', 'weight_kg' => 750.00],
-                    ['description' => 'Aircraft Telemetry Sensors', 'quantity' => 15, 'unit' => 'crates', 'weight_kg' => 500.00],
+                    ['description' => 'Precision Silicon Wafer Containers', 'quantity' => 40, 'unit' => 'cases', 'weight_kg' => 6750.00],
+                    ['description' => 'Marine Telemetry & Navigation Units', 'quantity' => 15, 'unit' => 'crates', 'weight_kg' => 4500.00],
                 ],
                 'events' => [
-                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 24, 'location' => $locations['CGK-CARGO'], 'description' => 'Priority air freight booking initiated.'],
-                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 18, 'location' => $locations['CGK-CARGO'], 'description' => 'Cargo screened and palletized for widebody freighter.'],
-                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 6, 'location' => $locations['CGK-CARGO'], 'location_name' => 'Air Corridor Arabian Sea (FL360)', 'latitude' => 18.2500, 'longitude' => 64.5000, 'description' => 'Cruising on scheduled flight plan toward Frankfurt airspace.'],
+                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 230, 'location' => $locations['IDJKT'], 'description' => 'Ocean container export booking initiated.'],
+                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 216, 'location' => $locations['IDJKT'], 'description' => 'Reefer container stowed aboard MV ONE Stork at Tanjung Priok.'],
+                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 12, 'location' => $locations['DEHAM'], 'location_name' => 'Arabian Sea Shipping Lane', 'latitude' => 15.2500, 'longitude' => 62.5000, 'description' => 'Container vessel cruising westbound across Arabian Sea toward Red Sea & Port of Hamburg.'],
                 ],
                 'exceptions' => [],
                 'notifications' => [
                     [
                         'user_id' => $customer1->id,
-                        'title' => 'Shipment CT-2026-0007 Airborne',
-                        'message' => 'Air freight shipment CT-2026-0007 is on schedule crossing Arabian Sea corridor toward Frankfurt.',
+                        'title' => 'Shipment CT-2026-0007 En Route at Sea',
+                        'message' => 'Container vessel carrying CT-2026-0007 is on schedule crossing Arabian Sea corridor toward Port of Hamburg.',
                         'read_at' => null,
                     ],
                 ],
@@ -250,20 +223,20 @@ class ExpandedFleetSeeder extends Seeder
                 ],
             ],
 
-            // CT-2026-0008: Land Freight - Tanjung Priok to Cikarang Dry Port (In Transit on Expressway)
+            // CT-2026-0008: Ocean Freight - Tanjung Priok to Tanjung Emas Semarang (Java Sea Feeder Vessel)
             [
                 'shipment' => [
                     'shipment_number' => 'CT-2026-0008',
                     'customer_id' => $customer2->id,
-                    'carrier_id' => $carriers['DBSK']->id,
+                    'carrier_id' => $carriers['MRTS']->id,
                     'origin_location_id' => $locations['IDJKT']->id,
-                    'destination_location_id' => $locations['IDCKG']->id,
+                    'destination_location_id' => $locations['IDSRG']->id,
                     'cargo_type' => 'Automotive Stamping Dies & Tooling',
                     'weight_kg' => 14200.00,
                     'volume_cbm' => 28.00,
-                    'expected_departure' => $now->copy()->subHours(6),
-                    'expected_arrival' => $now->copy()->addHours(6),
-                    'estimated_arrival' => $now->copy()->addHours(6),
+                    'expected_departure' => $now->copy()->subHours(18),
+                    'expected_arrival' => $now->copy()->addHours(10),
+                    'estimated_arrival' => $now->copy()->addHours(10),
                     'current_status' => 'IN_TRANSIT',
                     'is_delayed' => false,
                     'delay_hours' => 0.00,
@@ -275,9 +248,9 @@ class ExpandedFleetSeeder extends Seeder
                     ['description' => 'Hydraulic Press Coupling Units', 'quantity' => 12, 'unit' => 'crates', 'weight_kg' => 4600.00],
                 ],
                 'events' => [
-                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 16, 'location' => $locations['IDJKT'], 'description' => 'Inland haulage order booked.'],
-                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 7, 'location' => $locations['IDJKT'], 'description' => 'Loaded onto heavy prime mover at Tanjung Priok terminal.'],
-                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 2, 'location' => $locations['IDCKG'], 'location_name' => 'Bekasi-Cikarang Inland Expressway (KM 34)', 'latitude' => -6.2650, 'longitude' => 107.0120, 'description' => 'Highway convoy approaching Cikarang Dry Port customs gate.'],
+                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 30, 'location' => $locations['IDJKT'], 'description' => 'Coastal feeder vessel slot booked.'],
+                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 18, 'location' => $locations['IDJKT'], 'description' => 'Loaded aboard MV Meratus Jayapura at Tanjung Priok terminal.'],
+                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 3, 'location' => $locations['IDSRG'], 'location_name' => 'Perairan Laut Jawa (Pantura Semarang)', 'latitude' => -6.4500, 'longitude' => 109.2500, 'description' => 'Container ship cruising eastbound across Java Sea approaching Port of Tanjung Emas.'],
                 ],
                 'exceptions' => [],
                 'notifications' => [],
@@ -322,18 +295,18 @@ class ExpandedFleetSeeder extends Seeder
                 ],
             ],
 
-            // CT-2026-0010: Land / Rail Freight - Rotterdam to Duisburg (DELIVERED)
+            // CT-2026-0010: Ocean Freight - Singapore to Rotterdam (DELIVERED)
             [
                 'shipment' => [
                     'shipment_number' => 'CT-2026-0010',
                     'customer_id' => $customer2->id,
-                    'carrier_id' => $carriers['DBSK']->id,
-                    'origin_location_id' => $locations['NLRTM']->id,
-                    'destination_location_id' => $locations['DEDUI']->id,
+                    'carrier_id' => $carriers['COSU']->id,
+                    'origin_location_id' => $locations['SGSIN']->id,
+                    'destination_location_id' => $locations['NLRTM']->id,
                     'cargo_type' => 'Heavy Precision CNC Machining Centers',
                     'weight_kg' => 26500.00,
                     'volume_cbm' => 48.00,
-                    'expected_departure' => $now->copy()->subDays(3),
+                    'expected_departure' => $now->copy()->subDays(22),
                     'expected_arrival' => $now->copy()->subHours(8),
                     'estimated_arrival' => $now->copy()->subHours(8),
                     'current_status' => 'DELIVERED',
@@ -343,21 +316,21 @@ class ExpandedFleetSeeder extends Seeder
                     'delay_reason' => null,
                 ],
                 'items' => [
-                    ['description' => '5-Axis CNC Milling Center', 'quantity' => 2, 'unit' => 'heavy platforms', 'weight_kg' => 18500.00],
+                    ['description' => '5-Axis CNC Milling Center', 'quantity' => 2, 'unit' => 'heavy containers', 'weight_kg' => 18500.00],
                     ['description' => 'Automatic Coolant Recirculation Skids', 'quantity' => 8, 'unit' => 'crates', 'weight_kg' => 8000.00],
                 ],
                 'events' => [
-                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 80, 'location' => $locations['NLRTM'], 'description' => 'Intermodal rail freight dispatch booked.'],
-                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 64, 'location' => $locations['NLRTM'], 'description' => 'Loaded onto intermodal container rail wagon.'],
-                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 28, 'location' => $locations['DEDUI'], 'description' => 'Cross-border freight train transit.'],
-                    ['event_type' => 'POD_DELIVERED', 'status' => 'DELIVERED', 'hours_ago' => 8, 'location' => $locations['DEDUI'], 'location_name' => 'Duisburg Intermodal Terminal DIT', 'latitude' => 51.4447, 'longitude' => 6.7628, 'description' => 'Consignee electronic Proof of Delivery signed.'],
+                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 540, 'location' => $locations['SGSIN'], 'description' => 'Deep-sea container vessel dispatch booked.'],
+                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 520, 'location' => $locations['SGSIN'], 'description' => 'Loaded onto 40ft Flat Rack container aboard COSCO Shipping Universe.'],
+                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 210, 'location' => $locations['NLRTM'], 'location_name' => 'Suez Canal Maritime Passage', 'latitude' => 30.5852, 'longitude' => 32.2654, 'description' => 'Deep-sea container vessel northbound through Suez Canal.'],
+                    ['event_type' => 'POD_DELIVERED', 'status' => 'DELIVERED', 'hours_ago' => 8, 'location' => $locations['NLRTM'], 'location_name' => 'Port of Rotterdam Maasvlakte II', 'latitude' => 51.9244, 'longitude' => 4.4777, 'description' => 'Container discharged at Rotterdam terminal & Proof of Delivery signed.'],
                 ],
                 'exceptions' => [],
                 'notifications' => [
                     [
                         'user_id' => $customer2->id,
                         'title' => 'Shipment CT-2026-0010 Delivered',
-                        'message' => 'Your rail freight consignment CT-2026-0010 was successfully delivered to Duisburg.',
+                        'message' => 'Your ocean freight vessel shipment CT-2026-0010 was successfully delivered to Port of Rotterdam.',
                         'read_at' => $now->copy()->subHours(6),
                     ],
                 ],
@@ -366,41 +339,41 @@ class ExpandedFleetSeeder extends Seeder
                 ],
             ],
 
-            // CT-2026-0011: Air Freight - Frankfurt to Jakarta (DELAYED +14h due to Weather)
+            // CT-2026-0011: Ocean Freight - Hamburg to Tanjung Priok Jakarta (DELAYED +14h due to Sea Storm)
             [
                 'shipment' => [
                     'shipment_number' => 'CT-2026-0011',
                     'customer_id' => $customer1->id,
-                    'carrier_id' => $carriers['DHLG']->id,
-                    'origin_location_id' => $locations['FRA-CARGO']->id,
-                    'destination_location_id' => $locations['CGK-CARGO']->id,
+                    'carrier_id' => $carriers['HLCU']->id,
+                    'origin_location_id' => $locations['DEHAM']->id,
+                    'destination_location_id' => $locations['IDJKT']->id,
                     'cargo_type' => 'Temperature-Controlled Biopharmaceuticals',
-                    'weight_kg' => 2100.00,
-                    'volume_cbm' => 9.20,
-                    'expected_departure' => $now->copy()->subDays(2),
+                    'weight_kg' => 14100.00,
+                    'volume_cbm' => 34.20,
+                    'expected_departure' => $now->copy()->subDays(18),
                     'expected_arrival' => $now->copy()->addHours(6),
                     'estimated_arrival' => $now->copy()->addHours(20),
                     'current_status' => 'IN_TRANSIT',
                     'is_delayed' => true,
                     'delay_hours' => 14.00,
                     'delay_severity' => 'MEDIUM',
-                    'delay_reason' => 'Severe weather routing divergence across Central European airspace.',
+                    'delay_reason' => 'Severe Indian Ocean storm swells forcing vessel speed reduction.',
                 ],
                 'items' => [
-                    ['description' => 'Cold-Chain Insulin & Vaccines (+2°C to +8°C)', 'quantity' => 16, 'unit' => 'active thermal containers', 'weight_kg' => 1400.00],
-                    ['description' => 'Diagnostic Reagent Kits', 'quantity' => 35, 'unit' => 'insulated boxes', 'weight_kg' => 700.00],
+                    ['description' => 'Cold-Chain Reefer Insulin & Vaccines (+2°C to +8°C)', 'quantity' => 16, 'unit' => 'reefer pallets', 'weight_kg' => 9400.00],
+                    ['description' => 'Diagnostic Reagent Kits', 'quantity' => 35, 'unit' => 'insulated boxes', 'weight_kg' => 4700.00],
                 ],
                 'events' => [
-                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 54, 'location' => $locations['FRA-CARGO'], 'description' => 'Priority cold-chain air cargo consignment initialized.'],
-                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 48, 'location' => $locations['FRA-CARGO'], 'description' => 'Active dry-ice telemetry validated at Frankfurt pharma hub.'],
-                    ['event_type' => 'WEATHER_DELAY', 'status' => 'IN_TRANSIT', 'hours_ago' => 16, 'location' => $locations['CGK-CARGO'], 'location_name' => 'South Asian Oceanic Waypoint (FL340)', 'latitude' => 24.8600, 'longitude' => 67.0100, 'description' => 'Rerouted around squall line; revised flight ETA updated +14h.'],
+                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 450, 'location' => $locations['DEHAM'], 'description' => 'Reefer container sea freight consignment initialized.'],
+                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 432, 'location' => $locations['DEHAM'], 'description' => 'Reefer container power & temperature validated aboard MV Hapag Express.'],
+                    ['event_type' => 'WEATHER_DELAY', 'status' => 'IN_TRANSIT', 'hours_ago' => 16, 'location' => $locations['IDJKT'], 'location_name' => 'Indian Ocean Deep-Sea Lane (West of Sumatra)', 'latitude' => 2.8600, 'longitude' => 92.0100, 'description' => 'Container vessel rerouted around heavy sea swell; revised arrival ETA updated +14h.'],
                 ],
                 'exceptions' => [
                     [
                         'type' => 'WEATHER_DELAY',
                         'severity' => 'MEDIUM',
                         'status' => 'OPEN',
-                        'description' => 'Mid-flight thunderstorm circumnavigation delaying arrival by 14 hours. Cold-chain power telemetry stable.',
+                        'description' => 'High ocean waves in Indian Ocean corridor delaying vessel berthing at Tanjung Priok by 14 hours. Reefer telemetry stable.',
                         'detected_at' => $now->copy()->subHours(16),
                         'resolved_at' => null,
                         'reported_by' => $operator->id,
@@ -410,7 +383,7 @@ class ExpandedFleetSeeder extends Seeder
                     [
                         'user_id' => $customer1->id,
                         'title' => 'Shipment CT-2026-0011 Delayed (+14h)',
-                        'message' => 'Pharma shipment CT-2026-0011 experienced a weather rerouting delay.',
+                        'message' => 'Reefer container vessel CT-2026-0011 experienced a sea weather routing delay.',
                         'read_at' => null,
                     ],
                 ],
@@ -652,20 +625,20 @@ class ExpandedFleetSeeder extends Seeder
                 ],
             ],
 
-            // CT-2026-0018: Air Freight - Jakarta (CGK) to Surabaya (SUB)
+            // CT-2026-0018: Ocean Freight - Semarang (IDSRG) to Surabaya (IDSUB)
             [
                 'shipment' => [
                     'shipment_number' => 'CT-2026-0018',
                     'customer_id' => $customer2->id,
-                    'carrier_id' => $carriers['LION']->id,
-                    'origin_location_id' => $locations['CGK-CARGO']->id,
-                    'destination_location_id' => $locations['SUB-CARGO']->id,
-                    'cargo_type' => 'Express E-Commerce Parcels & Electronics',
-                    'weight_kg' => 1850.00,
-                    'volume_cbm' => 7.40,
-                    'expected_departure' => $now->copy()->subHours(5),
-                    'expected_arrival' => $now->copy()->addHours(2),
-                    'estimated_arrival' => $now->copy()->addHours(2),
+                    'carrier_id' => $carriers['MRTS']->id,
+                    'origin_location_id' => $locations['IDSRG']->id,
+                    'destination_location_id' => $locations['IDSUB']->id,
+                    'cargo_type' => 'Express Consumer Electronics & Garments',
+                    'weight_kg' => 13850.00,
+                    'volume_cbm' => 34.40,
+                    'expected_departure' => $now->copy()->subHours(14),
+                    'expected_arrival' => $now->copy()->addHours(10),
+                    'estimated_arrival' => $now->copy()->addHours(10),
                     'current_status' => 'IN_TRANSIT',
                     'is_delayed' => false,
                     'delay_hours' => 0.00,
@@ -673,13 +646,13 @@ class ExpandedFleetSeeder extends Seeder
                     'delay_reason' => null,
                 ],
                 'items' => [
-                    ['description' => 'High-Priority Consumer Electronics', 'quantity' => 120, 'unit' => 'air cargo parcels', 'weight_kg' => 1150.00],
-                    ['description' => 'Spare Component Kits', 'quantity' => 45, 'unit' => 'cases', 'weight_kg' => 700.00],
+                    ['description' => 'Consumer Electronics Container Parcels', 'quantity' => 120, 'unit' => 'crates', 'weight_kg' => 8150.00],
+                    ['description' => 'Spare Component Kits', 'quantity' => 45, 'unit' => 'cases', 'weight_kg' => 5700.00],
                 ],
                 'events' => [
-                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 8, 'location' => $locations['CGK-CARGO'], 'description' => 'Domestic air express consignment dispatched.'],
-                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 4, 'location' => $locations['CGK-CARGO'], 'description' => 'ULD containers loaded into freighter.'],
-                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 1, 'location' => $locations['SUB-CARGO'], 'location_name' => 'Airway W45 over Central Java', 'latitude' => -6.9500, 'longitude' => 109.8500, 'description' => 'Flight JT-690 cruising at FL280 en route to Juanda International Airport Cargo Terminal.'],
+                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 28, 'location' => $locations['IDSRG'], 'description' => 'Domestic coastal sea vessel consignment dispatched.'],
+                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 14, 'location' => $locations['IDSRG'], 'description' => 'Containers loaded aboard MV Meratus Kalabahi at Tanjung Emas.'],
+                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 2, 'location' => $locations['IDSUB'], 'location_name' => 'Perairan Tuban - Laut Jawa', 'latitude' => -6.7500, 'longitude' => 112.0500, 'description' => 'Container vessel cruising eastbound across Java Sea en route to Tanjung Perak Terminal.'],
                 ],
                 'exceptions' => [],
                 'notifications' => [],
@@ -724,20 +697,20 @@ class ExpandedFleetSeeder extends Seeder
                 ],
             ],
 
-            // CT-2026-0020: Land / Rail Freight - Jakarta (Tanjung Priok) to Bandung (Gedebage Rail Terminal)
+            // CT-2026-0020: Ocean Freight - Surabaya (Tanjung Perak) to Bitung (Pelabuhan Bitung)
             [
                 'shipment' => [
                     'shipment_number' => 'CT-2026-0020',
                     'customer_id' => $customer1->id,
-                    'carrier_id' => $carriers['KALOG']->id,
-                    'origin_location_id' => $locations['IDJKT']->id,
-                    'destination_location_id' => $locations['IDBDG']->id,
+                    'carrier_id' => $carriers['SPIL']->id,
+                    'origin_location_id' => $locations['IDSUB']->id,
+                    'destination_location_id' => $locations['IDBIT']->id,
                     'cargo_type' => 'Heavy Industrial Machining Parts & Textile Fabrics',
                     'weight_kg' => 18500.00,
                     'volume_cbm' => 45.00,
-                    'expected_departure' => $now->copy()->subHours(8),
-                    'expected_arrival' => $now->copy()->addHours(4),
-                    'estimated_arrival' => $now->copy()->addHours(4),
+                    'expected_departure' => $now->copy()->subDays(3),
+                    'expected_arrival' => $now->copy()->addHours(22),
+                    'estimated_arrival' => $now->copy()->addHours(22),
                     'current_status' => 'IN_TRANSIT',
                     'is_delayed' => false,
                     'delay_hours' => 0.00,
@@ -749,16 +722,16 @@ class ExpandedFleetSeeder extends Seeder
                     ['description' => 'High-Density Textile & Garment Fabrics', 'quantity' => 240, 'unit' => 'rolls', 'weight_kg' => 7500.00],
                 ],
                 'events' => [
-                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 12, 'location' => $locations['IDJKT'], 'description' => 'Dedicated intermodal container rail service booked.'],
-                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 8, 'location' => $locations['IDJKT'], 'description' => 'Loaded onto KALOG flatcar rail consist at Priok siding.'],
-                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 2, 'location' => $locations['IDBDG'], 'location_name' => 'Koridor Rel Purwakarta - Padalarang (KALOG)', 'latitude' => -6.5500, 'longitude' => 107.4500, 'description' => 'Freight train KLB Logistik passing mountainous rail segment en route to Terminal Gedebage.'],
+                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 84, 'location' => $locations['IDSUB'], 'description' => 'East Indonesia ocean container line booked.'],
+                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 72, 'location' => $locations['IDSUB'], 'description' => 'Loaded aboard MV SPIL Kartini at Tanjung Perak terminal.'],
+                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 6, 'location' => $locations['IDBIT'], 'location_name' => 'Laut Sulawesi (Perairan Selat Makassar Utara)', 'latitude' => 0.8500, 'longitude' => 120.4500, 'description' => 'Container ship sailing northeast across Sulawesi Sea toward Pelabuhan Bitung.'],
                 ],
                 'exceptions' => [],
                 'notifications' => [
                     [
                         'user_id' => $customer1->id,
-                        'title' => 'Shipment CT-2026-0020 Kereta Logistik Bergerak',
-                        'message' => 'Pengiriman kargo kereta api CT-2026-0020 sedang melintas di jalur Purwakarta menuju Bandung.',
+                        'title' => 'Shipment CT-2026-0020 Kapal Menuju Bitung',
+                        'message' => 'Kapal kargo kontainer CT-2026-0020 sedang berlayar melintasi Laut Sulawesi menuju Pelabuhan Bitung.',
                         'read_at' => null,
                     ],
                 ],
@@ -767,20 +740,20 @@ class ExpandedFleetSeeder extends Seeder
                 ],
             ],
 
-            // CT-2026-0021: Land Freight - Cikarang Dry Port to Semarang Logistics Hub (Trans-Java Trucking)
+            // CT-2026-0021: Ocean Freight - Tanjung Priok Jakarta to Port of Genoa, Italy
             [
                 'shipment' => [
                     'shipment_number' => 'CT-2026-0021',
                     'customer_id' => $customer2->id,
-                    'carrier_id' => $carriers['POSI']->id,
-                    'origin_location_id' => $locations['IDCKG']->id,
-                    'destination_location_id' => $locations['IDSMG-HUB']->id,
+                    'carrier_id' => $carriers['MSCU']->id,
+                    'origin_location_id' => $locations['IDJKT']->id,
+                    'destination_location_id' => $locations['ITGOA']->id,
                     'cargo_type' => 'Fast-Moving Consumer Goods & Industrial Polymer',
                     'weight_kg' => 16800.00,
                     'volume_cbm' => 42.00,
-                    'expected_departure' => $now->copy()->subHours(6),
-                    'expected_arrival' => $now->copy()->addHours(3),
-                    'estimated_arrival' => $now->copy()->addHours(3),
+                    'expected_departure' => $now->copy()->subDays(15),
+                    'expected_arrival' => $now->copy()->addDays(4),
+                    'estimated_arrival' => $now->copy()->addDays(4),
                     'current_status' => 'IN_TRANSIT',
                     'is_delayed' => false,
                     'delay_hours' => 0.00,
@@ -792,16 +765,16 @@ class ExpandedFleetSeeder extends Seeder
                     ['description' => 'Packaged FMCG Food Products', 'quantity' => 450, 'unit' => 'cartons', 'weight_kg' => 7800.00],
                 ],
                 'events' => [
-                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 10, 'location' => $locations['IDCKG'], 'description' => 'Trans-Java expressway linehaul truck dispatch booked.'],
-                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 6, 'location' => $locations['IDCKG'], 'description' => 'Prime mover 40ft container trailer departed Cikarang Dry Port.'],
-                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 1, 'location' => $locations['IDSMG-HUB'], 'location_name' => 'Tol Trans-Jawa Pantura KM 365 (Batang-Kendal)', 'latitude' => -6.9100, 'longitude' => 109.8200, 'description' => 'Pos Logistik container truck convoy cruising eastbound towards Semarang distribution hub.'],
+                    ['event_type' => 'ORDER_CREATED', 'status' => 'CREATED', 'hours_ago' => 380, 'location' => $locations['IDJKT'], 'description' => 'Mediterranean deep-sea ocean freight booking confirmed.'],
+                    ['event_type' => 'CARGO_PICKED_UP', 'status' => 'PICKED_UP', 'hours_ago' => 360, 'location' => $locations['IDJKT'], 'description' => '40ft High-Cube container loaded aboard MV MSC Gülsün at Tanjung Priok.'],
+                    ['event_type' => 'VESSEL_TRANSIT', 'status' => 'IN_TRANSIT', 'hours_ago' => 10, 'location' => $locations['ITGOA'], 'location_name' => 'Ionian Sea Maritime Corridor', 'latitude' => 37.5000, 'longitude' => 18.2000, 'description' => 'Container ship cruising northwest through Mediterranean waters approaching Port of Genoa.'],
                 ],
                 'exceptions' => [],
                 'notifications' => [
                     [
                         'user_id' => $customer2->id,
-                        'title' => 'Shipment CT-2026-0021 Truk Trans-Jawa',
-                        'message' => 'Truk kontainer pengiriman CT-2026-0021 melintasi Tol Trans-Jawa KM 365 menuju Semarang.',
+                        'title' => 'Shipment CT-2026-0021 Kapal di Laut Mediterania',
+                        'message' => 'Kapal kontainer pengiriman CT-2026-0021 sedang melintasi Laut Mediterania menuju Port of Genoa.',
                         'read_at' => null,
                     ],
                 ],
@@ -865,5 +838,15 @@ class ExpandedFleetSeeder extends Seeder
                 ]);
             }
         }
+
+        // Clean up legacy non-maritime carriers & locations if no shipments reference them
+        Carrier::whereIn('code', ['DHLG', 'GIAC', 'DBSK', 'LION', 'KALOG', 'POSI'])
+            ->whereDoesntHave('shipments')
+            ->delete();
+
+        Location::whereIn('code', ['CGK-CARGO', 'FRA-CARGO', 'SUB-CARGO', 'IDCKG', 'DEDUI', 'IDBDG', 'IDSMG-HUB'])
+            ->whereDoesntHave('originShipments')
+            ->whereDoesntHave('destinationShipments')
+            ->delete();
     }
 }

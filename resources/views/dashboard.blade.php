@@ -117,9 +117,9 @@
             </a>
         </div>
 
-        <!-- Multimodal Transport Mode Breakdown Cards -->
+        <!-- Maritime Sea Freight Breakdown Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <!-- Ocean Freight -->
+            <!-- Total Ocean Vessels -->
             <div class="bg-gradient-to-br from-indigo-900 via-midnight to-slate-900 rounded-xl p-4 text-white border border-indigo-800/40 shadow-card flex items-center justify-between">
                 <div>
                     <div class="flex items-center gap-1.5 text-indigo-300 text-[11px] font-bold uppercase tracking-wider">
@@ -127,46 +127,46 @@
                         <span>Laut / Ocean Freight</span>
                     </div>
                     <div class="mt-2 text-2xl font-mono font-extrabold text-white">
-                        {{ $oceanShipmentsCount ?? 0 }} <span class="text-xs font-normal text-indigo-200">Kargo Aktif</span>
+                        {{ $oceanShipmentsCount ?? 0 }} <span class="text-xs font-normal text-indigo-200">Kargo Kapal</span>
                     </div>
                     <p class="text-[11px] text-slate-300 mt-1">Armada Kapal Kontainer FCL / LCL</p>
                 </div>
-                <a href="{{ route('shipments.index', ['mode' => 'ocean']) }}" class="px-3 py-1.5 rounded-lg bg-indigo-600/40 hover:bg-indigo-600 text-white text-xs font-semibold border border-indigo-400/30 transition">
-                    Filter Laut &rarr;
+                <a href="{{ route('shipments.index') }}" class="px-3 py-1.5 rounded-lg bg-indigo-600/40 hover:bg-indigo-600 text-white text-xs font-semibold border border-indigo-400/30 transition">
+                    Semua Kapal &rarr;
                 </a>
             </div>
 
-            <!-- Air Freight -->
+            <!-- International Deep-Sea Corridor -->
             <div class="bg-gradient-to-br from-sky-900 via-slate-900 to-midnight rounded-xl p-4 text-white border border-sky-800/40 shadow-card flex items-center justify-between">
                 <div>
                     <div class="flex items-center gap-1.5 text-sky-300 text-[11px] font-bold uppercase tracking-wider">
                         <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-                        <span>Udara / Air Freight</span>
+                        <span>Pelayaran Internasional</span>
                     </div>
                     <div class="mt-2 text-2xl font-mono font-extrabold text-white">
-                        {{ $airShipmentsCount ?? 0 }} <span class="text-xs font-normal text-sky-200">Kargo Aktif</span>
+                        {{ $internationalOceanCount ?? 0 }} <span class="text-xs font-normal text-sky-200">Kapal Ekspor/Impor</span>
                     </div>
-                    <p class="text-[11px] text-slate-300 mt-1">Priority Air Waybill & Medis</p>
+                    <p class="text-[11px] text-slate-300 mt-1">Koridor Asia Tenggara &harr; Eropa</p>
                 </div>
-                <a href="{{ route('shipments.index', ['mode' => 'air']) }}" class="px-3 py-1.5 rounded-lg bg-sky-600/40 hover:bg-sky-600 text-white text-xs font-semibold border border-sky-400/30 transition">
-                    Filter Udara &rarr;
+                <a href="{{ route('shipments.index', ['corridor' => 'international']) }}" class="px-3 py-1.5 rounded-lg bg-sky-600/40 hover:bg-sky-600 text-white text-xs font-semibold border border-sky-400/30 transition">
+                    Filter Global &rarr;
                 </a>
             </div>
 
-            <!-- Land Freight -->
-            <div class="bg-gradient-to-br from-amber-950 via-slate-900 to-midnight rounded-xl p-4 text-white border border-amber-800/40 shadow-card flex items-center justify-between">
+            <!-- Domestic Nusantara Sea Freight -->
+            <div class="bg-gradient-to-br from-teal-900 via-slate-900 to-midnight rounded-xl p-4 text-white border border-teal-800/40 shadow-card flex items-center justify-between">
                 <div>
-                    <div class="flex items-center gap-1.5 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
-                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                        <span>Darat / Land & Rail</span>
+                    <div class="flex items-center gap-1.5 text-teal-300 text-[11px] font-bold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+                        <span>Pelayaran Nusantara</span>
                     </div>
                     <div class="mt-2 text-2xl font-mono font-extrabold text-white">
-                        {{ $landShipmentsCount ?? 0 }} <span class="text-xs font-normal text-amber-200">Kargo Aktif</span>
+                        {{ $domesticOceanCount ?? 0 }} <span class="text-xs font-normal text-teal-200">Kapal Domestik</span>
                     </div>
-                    <p class="text-[11px] text-slate-300 mt-1">First & Last Mile Haulage</p>
+                    <p class="text-[11px] text-slate-300 mt-1">Jalur Pelabuhan Antar-Pulau ID</p>
                 </div>
-                <a href="{{ route('shipments.index', ['mode' => 'land']) }}" class="px-3 py-1.5 rounded-lg bg-amber-600/40 hover:bg-amber-600 text-white text-xs font-semibold border border-amber-400/30 transition">
-                    Filter Darat &rarr;
+                <a href="{{ route('shipments.index', ['corridor' => 'domestic']) }}" class="px-3 py-1.5 rounded-lg bg-teal-600/40 hover:bg-teal-600 text-white text-xs font-semibold border border-teal-400/30 transition">
+                    Filter Domestik &rarr;
                 </a>
             </div>
         </div>
@@ -210,7 +210,7 @@
                     </div>
                 </div>
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                    <span>Maritime and Air Freight Allocations</span>
+                    <span>Maritime Ocean Freight Allocations</span>
                     <a href="{{ route('reports.index') }}" class="text-royal hover:underline font-semibold">View Detailed SLA Report &rarr;</a>
                 </div>
             </div>

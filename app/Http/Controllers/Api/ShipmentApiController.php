@@ -67,25 +67,12 @@ class ShipmentApiController extends Controller
             $query->where('is_delayed', false);
         }
 
-        // Transport Mode Filter (ocean, air, land)
-        if ($mode = strtolower(trim((string) $request->input('mode')))) {
-            if ($mode === 'air') {
-                $query->where(function ($q) {
-                    $q->whereHas('originLocation', fn ($l) => $l->where('type', 'AIRPORT'))
-                      ->orWhereHas('destinationLocation', fn ($l) => $l->where('type', 'AIRPORT'))
-                      ->orWhereHas('carrier', fn ($c) => $c->where('code', 'DHLG')->orWhere('name', 'like', '%Air%')->orWhere('name', 'like', '%DHL%'));
-                });
-            } elseif ($mode === 'ocean') {
-                $query->where(function ($q) {
-                    $q->whereHas('originLocation', fn ($l) => $l->where('type', 'PORT'))
-                      ->orWhereHas('destinationLocation', fn ($l) => $l->where('type', 'PORT'))
-                      ->orWhereHas('carrier', fn ($c) => $c->whereIn('code', ['MAEU', 'MSCU', 'CMDU', 'HLCU', 'EGLV'])->orWhere('name', 'like', '%Line%')->orWhere('name', 'like', '%Shipping%'));
-                });
-            } elseif ($mode === 'land') {
-                $query->where(function ($q) {
-                    $q->whereHas('originLocation', fn ($l) => $l->whereIn('type', ['WAREHOUSE', 'CITY']))
-                      ->orWhereHas('destinationLocation', fn ($l) => $l->whereIn('type', ['WAREHOUSE', 'CITY']));
-                });
+        // Ocean Transport Scope (All shipments are Sea Freight)
+        if ($corridor = strtolower(trim((string) $request->input('corridor')))) {
+            if ($corridor === 'international') {
+                $query->whereHas('originLocation', fn ($o) => $o->whereRaw('country <> (select country from locations where locations.id = shipments.destination_location_id)'));
+            } elseif ($corridor === 'domestic') {
+                $query->whereHas('originLocation', fn ($o) => $o->whereRaw('country = (select country from locations where locations.id = shipments.destination_location_id)'));
             }
         }
 

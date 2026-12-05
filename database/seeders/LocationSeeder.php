@@ -54,12 +54,12 @@ class LocationSeeder extends Seeder
                 'longitude' => 4.4027000,
             ],
             [
-                'name' => 'Soekarno-Hatta Cargo Terminal',
-                'code' => 'CGK-CARGO',
-                'type' => 'AIRPORT',
+                'name' => 'Pelabuhan Tanjung Emas, Semarang',
+                'code' => 'IDSRG',
+                'type' => 'PORT',
                 'country' => 'Indonesia',
-                'latitude' => -6.1256000,
-                'longitude' => 106.6558000,
+                'latitude' => -6.9497000,
+                'longitude' => 110.4258000,
             ],
         ];
 

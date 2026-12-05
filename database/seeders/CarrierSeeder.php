@@ -32,9 +32,9 @@ class CarrierSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'name' => 'DHL Global Forwarding',
-                'code' => 'DHLG',
-                'contact_email' => 'airfreight@dhl.cargotrace.test',
+                'name' => 'Evergreen Marine',
+                'code' => 'EGLV',
+                'contact_email' => 'operations@evergreen.cargotrace.test',
                 'is_active' => true,
             ],
         ];

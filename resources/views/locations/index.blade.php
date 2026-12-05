@@ -5,7 +5,7 @@
                 <h1 class="font-heading font-extrabold text-xl sm:text-2xl text-midnight">
                     Logistics Hubs & Ports
                 </h1>
-                <p class="text-xs text-slate-500 mt-0.5">Maritime ports, cargo airports, and bonded warehouses with geocoordinates.</p>
+                <p class="text-xs text-slate-500 mt-0.5">Maritime seaports and bonded port warehouses with geocoordinates.</p>
             </div>
             @can('create', App\Models\Location::class)
                 <a href="{{ route('locations.create') }}" class="inline-flex items-center px-4 py-2 bg-royal text-white text-xs font-semibold rounded-lg hover:bg-royal-700 transition shadow-sm uppercase tracking-wider">

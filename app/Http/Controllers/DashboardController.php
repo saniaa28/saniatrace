@@ -54,10 +54,12 @@ class DashboardController extends Controller
             ? round(($shipmentsWithExceptionsCount / $totalShipments) * 100, 1)
             : 0.0;
 
-        // Transport Mode Breakdown
-        $oceanShipmentsCount = $allShipments->filter(fn ($s) => $s->transport_mode === 'OCEAN')->count();
-        $airShipmentsCount = $allShipments->filter(fn ($s) => $s->transport_mode === 'AIR')->count();
-        $landShipmentsCount = $allShipments->filter(fn ($s) => $s->transport_mode === 'LAND')->count();
+        // Maritime Ocean Corridor Breakdown (International vs Domestic Sea Freight)
+        $oceanShipmentsCount = $allShipments->count();
+        $internationalOceanCount = $allShipments->filter(function ($s) {
+            return $s->originLocation?->country !== $s->destinationLocation?->country;
+        })->count();
+        $domesticOceanCount = $oceanShipmentsCount - $internationalOceanCount;
 
         // Chart 1: Shipments by Status
         $statusLabels = ['CREATED', 'BOOKED', 'PICKED_UP', 'IN_TRANSIT', 'DELIVERED', 'CANCELLED'];
@@ -97,8 +99,8 @@ class DashboardController extends Controller
             'carrierLabels' => $carrierLabels,
             'carrierCounts' => $carrierCounts,
             'oceanShipmentsCount' => $oceanShipmentsCount,
-            'airShipmentsCount' => $airShipmentsCount,
-            'landShipmentsCount' => $landShipmentsCount,
+            'internationalOceanCount' => $internationalOceanCount,
+            'domesticOceanCount' => $domesticOceanCount,
             'recentShipments' => $recentShipments,
             'recentExceptions' => $recentExceptions,
         ]);

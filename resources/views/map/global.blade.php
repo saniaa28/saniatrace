@@ -156,7 +156,7 @@
                     <input type="text"
                            id="map-search-input"
                            value="{{ $initialSearch ?? '' }}"
-                           placeholder="Cari pengiriman (cth: CT-2026-0001), armada/kapal/pesawat/truk, rute asal & tujuan, atau lokasi..."
+                           placeholder="Cari pengiriman (cth: CT-2026-0001), kapal/pelayaran, pelabuhan asal & tujuan, atau lokasi..."
                            autocomplete="off"
                            class="w-full pl-10 pr-24 py-2.5 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-royal/30 focus:border-royal transition shadow-xs" />
                     
@@ -235,37 +235,15 @@
                     </button>
                 </div>
 
-                <!-- Moda Filter Tabs & Counter -->
+                <!-- Maritime Sea Badge & Counter -->
                 <div class="flex flex-wrap items-center justify-between md:justify-end gap-2 sm:gap-3">
-                    <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200">
-                        <button type="button"
-                                onclick="setModa('all')"
-                                id="moda-btn-all"
-                                class="px-2.5 py-1 rounded-md text-xs font-bold transition moda-pill bg-white text-slate-800 shadow-xs">
-                            Semua Moda
-                        </button>
-                        <button type="button"
-                                onclick="setModa('OCEAN')"
-                                id="moda-btn-ocean"
-                                class="px-2 py-1 rounded-md text-xs font-semibold transition moda-pill text-slate-600 hover:text-slate-900">
-                            ⚓ Laut
-                        </button>
-                        <button type="button"
-                                onclick="setModa('AIR')"
-                                id="moda-btn-air"
-                                class="px-2 py-1 rounded-md text-xs font-semibold transition moda-pill text-slate-600 hover:text-slate-900">
-                            ✈️ Udara
-                        </button>
-                        <button type="button"
-                                onclick="setModa('LAND')"
-                                id="moda-btn-land"
-                                class="px-2 py-1 rounded-md text-xs font-semibold transition moda-pill text-slate-600 hover:text-slate-900">
-                            🚛 Darat
-                        </button>
+                    <div class="inline-flex items-center gap-1.5 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200 text-xs font-bold text-indigo-700">
+                        <span>⚓</span>
+                        <span>Armada Kapal Laut (Ocean Freight)</span>
                     </div>
 
                     <div class="text-xs text-slate-500 font-medium">
-                        Showing <span id="visible-count" class="font-bold text-midnight font-mono">0</span> plotted
+                        Showing <span id="visible-count" class="font-bold text-midnight font-mono">0</span> vessels plotted
                     </div>
                 </div>
             </div>
@@ -346,15 +324,7 @@
                     <div class="flex items-center gap-3">
                         <span class="inline-flex items-center gap-1 text-slate-700 font-semibold">
                             <span class="text-sm">⚓</span>
-                            <span>Laut</span>
-                        </span>
-                        <span class="inline-flex items-center gap-1 text-slate-700 font-semibold">
-                            <span class="text-sm">✈️</span>
-                            <span>Udara</span>
-                        </span>
-                        <span class="inline-flex items-center gap-1 text-slate-700 font-semibold">
-                            <span class="text-sm">🚛</span>
-                            <span>Darat</span>
+                            <span>Kapal Kontainer (Laut)</span>
                         </span>
                     </div>
 
@@ -384,7 +354,6 @@
         let allFleetData = [];
         let markersMap = new Map();
         let currentFilter = 'all'; // 'all', 'in_transit', 'delayed', 'exception', 'delivered'
-        let currentModa = 'all';   // 'all', 'OCEAN', 'AIR', 'LAND'
         let showAllRoutes = false; // Default: clean focused mode (only show selected/hovered route)
         let selectedShipmentId = null;
         let activeSearchFilter = '';
@@ -410,20 +379,13 @@
             }
         });
 
-        function getTransportIconSvg(mode) {
-            if (mode === 'AIR') {
-                return `<svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>`;
-            } else if (mode === 'LAND') {
-                return `<svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M18 1c-2.76 0-5 2.24-5 5v1H4c-1.1 0-2 .9-2 2v9c0 1.1.9 2 2 2h1.18c.41 1.16 1.52 2 2.82 2s2.41-.84 2.82-2h4.36c.41 1.16 1.52 2 2.82 2s2.41-.84 2.82-2H22c1.1 0 2-.9 2-2v-7l-3-4h-3V6c0-2.76-2.24-5-5-5zm0 2c1.66 0 3 1.34 3 3v1h-6V6c0-1.66 1.34-3 3-3zM4 9h7v7H4V9zm9 7V9h3v3h4l1.5 2V16H13zm-5 4c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm10 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>`;
-            } else {
-                return `<svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a3 3 0 00-3 3c0 .35.07.69.19 1H4a1 1 0 00-1 1v1a1 1 0 001 1h1.08c.5 4.3 3.65 7.73 7.92 8.7V20H9a1 1 0 100 2h6a1 1 0 100-2h-3v-3.3c4.27-.97 7.42-4.4 7.92-8.7H21a1 1 0 001-1V7a1 1 0 00-1-1h-5.19c.12-.31.19-.65.19-1a3 3 0 00-3-3zm0 2a1 1 0 110 2 1 1 0 010-2z"/></svg>`;
-            }
+        function getTransportIconSvg() {
+            return `<svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a3 3 0 00-3 3c0 .35.07.69.19 1H4a1 1 0 00-1 1v1a1 1 0 001 1h1.08c.5 4.3 3.65 7.73 7.92 8.7V20H9a1 1 0 100 2h6a1 1 0 100-2h-3v-3.3c4.27-.97 7.42-4.4 7.92-8.7H21a1 1 0 001-1V7a1 1 0 00-1-1h-5.19c.12-.31.19-.65.19-1a3 3 0 00-3-3zm0 2a1 1 0 110 2 1 1 0 010-2z"/></svg>`;
         }
 
         function createFleetPin(shipment, color, isPulsing = false, isSelected = false) {
             const label = shipment.marker_label || shipment.shipment_number;
-            const mode = shipment.transport_mode || 'OCEAN';
-            const iconSvg = getTransportIconSvg(mode);
+            const iconSvg = getTransportIconSvg();
             const isZoomed = globalMap && globalMap.getZoom() >= 7;
 
             const pulseHtml = isPulsing
@@ -597,27 +559,6 @@
             renderFilteredMarkers();
         }
 
-        function setModa(moda) {
-            currentModa = moda;
-
-            document.querySelectorAll('.moda-pill').forEach(btn => {
-                btn.className = 'px-2 sm:px-2.5 py-1 rounded-md text-xs font-semibold transition moda-pill text-slate-600 hover:text-slate-900';
-            });
-
-            const targetKey = moda === 'all' ? 'all' : moda.toLowerCase();
-            const activeModaBtn = document.getElementById(`moda-btn-${targetKey}`);
-            if (activeModaBtn) {
-                activeModaBtn.className = 'px-2.5 py-1 rounded-md text-xs font-bold transition moda-pill bg-white text-slate-800 shadow-xs';
-            }
-
-            // Auto-focus region if user picks Darat (Land is all in Java/Europe)
-            if (moda === 'LAND' && globalMap) {
-                focusRegion('nusantara');
-            }
-
-            renderFilteredMarkers();
-        }
-
         async function refreshFleetData() {
             const refreshBtn = document.getElementById('refresh-fleet-btn');
             const refreshIcon = document.getElementById('refresh-icon');
@@ -692,15 +633,8 @@
             const currentPt = [pos.latitude, pos.longitude];
             const isDelivered = shipment.current_status === 'DELIVERED';
 
-            let solidRouteColor = '#38BDF8'; // Udara: Sky blue
-            let dashedRouteColor = '#BAE6FD';
-            if (shipment.transport_mode === 'OCEAN') {
-                solidRouteColor = '#10B981'; // Laut: Emerald
-                dashedRouteColor = '#6EE7B7';
-            } else if (shipment.transport_mode === 'LAND') {
-                solidRouteColor = '#F59E0B'; // Darat: Amber/Gold
-                dashedRouteColor = '#FDE68A';
-            }
+            let solidRouteColor = '#10B981'; // Laut: Emerald
+            let dashedRouteColor = '#6EE7B7';
 
             if (shipment.category === 'delayed') {
                 solidRouteColor = '#F97316';
@@ -801,11 +735,6 @@
                 visibleFleet = visibleFleet.filter(s => s.has_active_exception === true);
             } else if (currentFilter === 'delivered') {
                 visibleFleet = visibleFleet.filter(s => s.current_status === 'DELIVERED');
-            }
-
-            // 2. Moda Filter (Laut, Udara, Darat)
-            if (currentModa !== 'all') {
-                visibleFleet = visibleFleet.filter(s => s.transport_mode === currentModa);
             }
 
             const visibleCountEl = document.getElementById('visible-count');
@@ -926,8 +855,8 @@
                                 </div>
                                 <div class="text-[10px] text-slate-600 leading-snug">
                                     ${isDelivered 
-                                        ? 'Barang telah sukses tiba di pelabuhan/gudang tujuan.' 
-                                        : '— Garis solid = rute yang sudah dilalui.<br>- - - Garis putus-putus = rute menuju tujuan.'}
+                                        ? 'Kargo telah sukses tiba di pelabuhan tujuan.' 
+                                        : '— Garis solid = rute pelayaran yang sudah dilalui.<br>- - - Garis putus-putus = rute menuju pelabuhan tujuan.'}
                                 </div>
                                 <div class="flex items-center justify-between font-mono text-[9px] text-slate-400 pt-1 border-t border-blue-200/60">
                                     <span>Koordinat GPS:</span>
@@ -1073,7 +1002,7 @@
                     badgeBg = '#FFFBEB'; badgeColor = '#D97706'; badgeBorder = '#FDE68A';
                 }
 
-                const modeIcon = s.transport_mode === 'AIR' ? '✈️' : (s.transport_mode === 'LAND' ? '🚛' : '⚓');
+                const modeIcon = '⚓';
 
                 html += `
                     <div role="button"
@@ -1140,10 +1069,7 @@
             const dropdown = document.getElementById('map-search-dropdown');
             if (dropdown) dropdown.classList.add('hidden');
 
-            // Reset current filters if needed so the marker is always visible
-            if (currentModa !== 'all' && shipment.transport_mode !== currentModa) {
-                setModa('all');
-            }
+            // Ensure marker is visible if a status filter was active
             if (currentFilter !== 'all') {
                 setFilter('all');
             }
@@ -1160,7 +1086,7 @@
 
             const pos = shipment.current_position;
             if (pos && pos.latitude !== null && pos.longitude !== null && globalMap) {
-                const targetZoom = shipment.transport_mode === 'LAND' ? 9 : (shipment.transport_mode === 'AIR' ? 6 : 7);
+                const targetZoom = 7;
                 globalMap.flyTo([pos.latitude, pos.longitude], targetZoom, { duration: 1.2 });
 
                 setTimeout(() => {

@@ -26,48 +26,38 @@
 
     <div class="space-y-6">
 
-        <!-- Transport Mode Quick Filter Tabs -->
+        <!-- Sea Corridor Quick Filter Tabs -->
         <div class="flex flex-wrap items-center gap-2">
             @php
-                $activeMode = strtolower((string) request('mode', ''));
+                $activeCorridor = strtolower((string) request('corridor', ''));
             @endphp
-            <a href="{{ request()->fullUrlWithQuery(['mode' => null]) }}"
-               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === '' ? 'bg-midnight text-white border-midnight shadow-xs font-bold' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:text-midnight' }}"
-               style="{{ $activeMode === '' ? 'background-color: #0B1F44 !important; color: #ffffff !important; border-color: #0B1F44 !important;' : 'background-color: #ffffff; color: #334155; border-color: #cbd5e1;' }}">
-                <span>Semua Moda (All)</span>
+            <a href="{{ request()->fullUrlWithQuery(['corridor' => null]) }}"
+               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeCorridor === '' ? 'bg-midnight text-white border-midnight shadow-xs font-bold' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:text-midnight' }}"
+               style="{{ $activeCorridor === '' ? 'background-color: #0B1F44 !important; color: #ffffff !important; border-color: #0B1F44 !important;' : 'background-color: #ffffff; color: #334155; border-color: #cbd5e1;' }}">
+                <span>⚓ Semua Kapal Laut (Ocean Freight)</span>
                 <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold"
-                      style="{{ $activeMode === '' ? 'background-color: rgba(255,255,255,0.2) !important; color: #ffffff !important;' : 'background-color: #f1f5f9; color: #334155;' }}">
+                      style="{{ $activeCorridor === '' ? 'background-color: rgba(255,255,255,0.2) !important; color: #ffffff !important;' : 'background-color: #f1f5f9; color: #334155;' }}">
                     {{ $allCount ?? $shipments->total() }}
                 </span>
             </a>
 
-            <a href="{{ request()->fullUrlWithQuery(['mode' => 'ocean']) }}"
-               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === 'ocean' ? 'bg-midnight text-white border-midnight shadow-xs font-bold' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:text-midnight' }}"
-               style="{{ $activeMode === 'ocean' ? 'background-color: #0B1F44 !important; color: #ffffff !important; border-color: #0B1F44 !important;' : 'background-color: #ffffff; color: #334155; border-color: #cbd5e1;' }}">
-                <span>Laut / Ocean Freight</span>
+            <a href="{{ request()->fullUrlWithQuery(['corridor' => 'international']) }}"
+               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeCorridor === 'international' ? 'bg-midnight text-white border-midnight shadow-xs font-bold' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:text-midnight' }}"
+               style="{{ $activeCorridor === 'international' ? 'background-color: #0B1F44 !important; color: #ffffff !important; border-color: #0B1F44 !important;' : 'background-color: #ffffff; color: #334155; border-color: #cbd5e1;' }}">
+                <span>🌊 Pelayaran Internasional</span>
                 <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold"
-                      style="{{ $activeMode === 'ocean' ? 'background-color: rgba(255,255,255,0.2) !important; color: #ffffff !important;' : 'background-color: #f1f5f9; color: #334155;' }}">
-                    {{ $oceanCount ?? 0 }}
+                      style="{{ $activeCorridor === 'international' ? 'background-color: rgba(255,255,255,0.2) !important; color: #ffffff !important;' : 'background-color: #f1f5f9; color: #334155;' }}">
+                    {{ $internationalCount ?? 0 }}
                 </span>
             </a>
 
-            <a href="{{ request()->fullUrlWithQuery(['mode' => 'air']) }}"
-               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === 'air' ? 'bg-midnight text-white border-midnight shadow-xs font-bold' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:text-midnight' }}"
-               style="{{ $activeMode === 'air' ? 'background-color: #0B1F44 !important; color: #ffffff !important; border-color: #0B1F44 !important;' : 'background-color: #ffffff; color: #334155; border-color: #cbd5e1;' }}">
-                <span>Udara / Air Freight</span>
+            <a href="{{ request()->fullUrlWithQuery(['corridor' => 'domestic']) }}"
+               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeCorridor === 'domestic' ? 'bg-midnight text-white border-midnight shadow-xs font-bold' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:text-midnight' }}"
+               style="{{ $activeCorridor === 'domestic' ? 'background-color: #0B1F44 !important; color: #ffffff !important; border-color: #0B1F44 !important;' : 'background-color: #ffffff; color: #334155; border-color: #cbd5e1;' }}">
+                <span>🚢 Pelayaran Nusantara (Domestik)</span>
                 <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold"
-                      style="{{ $activeMode === 'air' ? 'background-color: rgba(255,255,255,0.2) !important; color: #ffffff !important;' : 'background-color: #f1f5f9; color: #334155;' }}">
-                    {{ $airCount ?? 0 }}
-                </span>
-            </a>
-
-            <a href="{{ request()->fullUrlWithQuery(['mode' => 'land']) }}"
-               class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition border {{ $activeMode === 'land' ? 'bg-midnight text-white border-midnight shadow-xs font-bold' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:text-midnight' }}"
-               style="{{ $activeMode === 'land' ? 'background-color: #0B1F44 !important; color: #ffffff !important; border-color: #0B1F44 !important;' : 'background-color: #ffffff; color: #334155; border-color: #cbd5e1;' }}">
-                <span>Darat / Land & Rail</span>
-                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold"
-                      style="{{ $activeMode === 'land' ? 'background-color: rgba(255,255,255,0.2) !important; color: #ffffff !important;' : 'background-color: #f1f5f9; color: #334155;' }}">
-                    {{ $landCount ?? 0 }}
+                      style="{{ $activeCorridor === 'domestic' ? 'background-color: rgba(255,255,255,0.2) !important; color: #ffffff !important;' : 'background-color: #f1f5f9; color: #334155;' }}">
+                    {{ $domesticCount ?? 0 }}
                 </span>
             </a>
         </div>
@@ -187,7 +177,7 @@
                     </span>
 
                     <div class="flex items-center gap-2">
-                        @if (request()->hasAny(['search', 'status', 'carrier_id', 'delay_status', 'origin_location_id', 'destination_location_id', 'date_from', 'date_to', 'sort']))
+                        @if (request()->hasAny(['search', 'status', 'carrier_id', 'delay_status', 'origin_location_id', 'destination_location_id', 'date_from', 'date_to', 'sort', 'corridor']))
                             <a href="{{ route('shipments.index') }}"
                                class="px-3 py-1.5 text-slate-500 hover:text-slate-800 border border-slate-300 rounded-lg font-semibold hover:bg-slate-50 transition">
                                 Clear Filters

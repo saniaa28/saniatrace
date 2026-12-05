@@ -183,7 +183,7 @@
                 menuIndex: 1,
                 menuTitle: 'Shipments (Daftar Pengiriman Barang)',
                 duration: 16,
-                subtitle: "Menu 2: Pengiriman Barang. Mengelola seluruh muatan di jalur Laut, Udara, dan Darat. Terdapat tombol Tambah Pengiriman Baru serta hak khusus Admin untuk mengoreksi data barang yang sudah tiba.",
+                subtitle: "Menu 2: Pengiriman Barang. Mengelola seluruh muatan kapal laut (Ocean Freight). Terdapat tombol Tambah Pengiriman Baru serta hak khusus Admin untuk mengoreksi data barang yang sudah tiba.",
                 narration: "Menu kedua adalah Daftar Pengiriman Barang. Administrator dapat menambah, mengubah, dan menghapus data pengiriman. Hak istimewa Admin adalah dapat membuka dan mengoreksi data barang yang sudah sampai di tujuan jika diperlukan perbaikan data resmi.",
                 render: renderShipmentsScene
             },
@@ -192,8 +192,8 @@
                 menuIndex: 2,
                 menuTitle: 'Global Map (Peta Pelacakan Dunia)',
                 duration: 18,
-                subtitle: "Menu 3: Peta Dunia. Memetakan 21 armada kapal, pesawat, dan truk di peta satelit bumi resolusi tinggi, garis rute perjalanan, serta pencarian instan untuk terbang langsung ke posisi kargo.",
-                narration: "Menu ketiga adalah Peta Pelacakan Dunia. Peta satelit ini menampilkan posisi kapal, pesawat, dan truk kontainer. Fitur pencarian memudahkan kita mengetik nomor resi atau nama kota untuk langsung terbang menuju titik koordinat armada tersebut.",
+                subtitle: "Menu 3: Peta Dunia. Memetakan 21 armada kapal kontainer laut di peta satelit bumi resolusi tinggi, garis rute pelayaran, serta pencarian instan untuk terbang langsung ke posisi kapal.",
+                narration: "Menu ketiga adalah Peta Pelacakan Dunia. Peta satelit ini menampilkan posisi seluruh armada kapal kontainer laut. Fitur pencarian memudahkan kita mengetik nomor resi atau nama pelabuhan untuk langsung terbang menuju titik koordinat kapal tersebut.",
                 render: renderGlobalMapScene
             },
             {
@@ -201,7 +201,7 @@
                 menuIndex: 3,
                 menuTitle: 'Reports (Laporan Kinerja & Ketepatan Waktu)',
                 duration: 14,
-                subtitle: "Menu 4: Laporan. Evaluasi ketepatan waktu setiap maskapai pengangkut (Garuda, Samudera, Maersk, KALOG), penyaringan tanggal, tombol cetak laporan resmi, dan tombol unduh data Excel.",
+                subtitle: "Menu 4: Laporan. Evaluasi ketepatan waktu setiap perusahaan pelayaran (Samudera, Maersk, MSC, Hapag-Lloyd), penyaringan tanggal, tombol cetak laporan resmi, dan tombol unduh data Excel.",
                 narration: "Menu keempat adalah Laporan. Di sini pimpinan dapat mengevaluasi perusahaan pengangkut mana yang paling tepat waktu dan mana yang sering terlambat, lengkap dengan tombol cetak dokumen dan unduh file Excel.",
                 render: renderReportsScene
             },
@@ -219,26 +219,26 @@
                 menuIndex: 5,
                 menuTitle: 'Carriers (Perusahaan Pengangkut / Maskapai)',
                 duration: 13,
-                subtitle: "Menu 6: Perusahaan Pengangkut. Mengelola data rekanan resmi maskapai kapal laut, kargo udara, dan kereta logistik (Garuda Indonesia, Samudera, Maersk, KALOG) beserta status operasionalnya.",
-                narration: "Menu keenam adalah Data Perusahaan Pengangkut. Administrator mengelola mitra resmi pengangkutan seperti Garuda Indonesia, Samudera Shipping, dan Kereta Logistik KALOG.",
+                subtitle: "Menu 6: Perusahaan Pengangkut. Mengelola data rekanan resmi perusahaan pelayaran kapal laut (Maersk, Samudera, MSC, Evergreen, Hapag-Lloyd) beserta status operasionalnya.",
+                narration: "Menu keenam adalah Data Perusahaan Pengangkut. Administrator mengelola mitra resmi pelayaran kapal laut seperti Maersk Line, Samudera Shipping, dan Hapag-Lloyd.",
                 render: renderCarriersScene
             },
             {
                 id: 'locations',
                 menuIndex: 6,
-                menuTitle: 'Locations / Hubs (Pelabuhan, Bandara, Terminal)',
+                menuTitle: 'Locations / Hubs (Pelabuhan Laut Dunia)',
                 duration: 14,
-                subtitle: "Menu 7: Pelabuhan & Terminal. Menyimpan data pelabuhan laut Tanjung Priok dan Rotterdam, bandara Soekarno-Hatta dan Frankfurt, lengkap dengan titik koordinat garis lintang dan bujur.",
-                narration: "Menu ketujuh adalah Data Pelabuhan dan Bandara. Menyimpan kode resmi dunia dan koordinat GPS pelabuhan laut serta bandara udara yang menjadi titik awal dan akhir rute kargo di peta.",
+                subtitle: "Menu 7: Pelabuhan & Terminal. Menyimpan data pelabuhan laut Tanjung Priok, Singapura, Tanjung Emas, Rotterdam, dan Hamburg lengkap dengan titik koordinat garis lintang dan bujur.",
+                narration: "Menu ketujuh adalah Data Pelabuhan Laut. Menyimpan kode resmi dunia dan koordinat GPS pelabuhan laut yang menjadi titik awal dan akhir rute pelayaran kapal di peta.",
                 render: renderLocationsScene
             },
             {
                 id: 'warehouses',
                 menuIndex: 7,
-                menuTitle: 'Warehouses (Gudang & Kawasan Berikat)',
+                menuTitle: 'Warehouses (Gudang Berikat Pelabuhan)',
                 duration: 12,
-                subtitle: "Menu 8: Gudang Logistik. Mengelola titik transit pergudangan dan kawasan berikat penimbunan barang sementara seperti Cikarang Dry Port.",
-                narration: "Menu kedelapan adalah Gudang Logistik. Mengelola fasilitas gudang transit dan kawasan berikat darat sebelum kargo dimuat ke dalam kapal laut atau pesawat kargo.",
+                subtitle: "Menu 8: Gudang Logistik. Mengelola titik transit pergudangan dan kawasan berikat penimbunan kontainer sementara di area pelabuhan seperti Gudang Berikat Tanjung Priok.",
+                narration: "Menu kedelapan adalah Gudang Logistik. Mengelola fasilitas gudang transit dan kawasan berikat pelabuhan sebelum kontainer dimuat ke dalam kapal laut.",
                 render: renderWarehousesScene
             },
             {
@@ -655,11 +655,11 @@
             ctx.font = 'bold 12px Inter, sans-serif';
             ctx.fillText('⚠️  PERINGATAN SLA OTOMATIS: CT-2026-0001 (Kapal Samudera) mengalami deviasi +14.5 jam melewati batas toleransi 12 jam!', 310, 221);
 
-            // Multimodal Tabs
+            // Sea Freight Summary Cards
             const modes = [
-                { label: '⚓ Laut / Ocean Freight: 13 Kargo Aktif', bg: '#1E1B4B' },
-                { label: '✈️ Udara / Air Freight: 4 Kargo Aktif', bg: '#082F49' },
-                { label: '🚛 Darat / Land & Rail: 4 Kargo Aktif', bg: '#451A03' }
+                { label: '⚓ Total Kapal Laut: 21 Kargo Aktif', bg: '#1E1B4B' },
+                { label: '🌊 Pelayaran Global: 13 Kapal', bg: '#082F49' },
+                { label: '🚢 Pelayaran Nusantara: 8 Kapal', bg: '#134E4A' }
             ];
             modes.forEach((m, i) => {
                 const x = 290 + (i * 320);
@@ -701,8 +701,8 @@
             const carriers = [
                 { name: 'Samudera', val: 7, col: '#38BDF8' },
                 { name: 'Maersk', val: 6, col: '#10B981' },
-                { name: 'Garuda Air', val: 4, col: '#F59E0B' },
-                { name: 'KALOG Rail', val: 4, col: '#818CF8' }
+                { name: 'Hapag-Lloyd', val: 4, col: '#F59E0B' },
+                { name: 'MSC', val: 4, col: '#818CF8' }
             ];
             carriers.forEach((cr, i) => {
                 const y = 375 + (i * 38);
@@ -728,11 +728,11 @@
             ctx.fillText('+ Create Consignment', 1080, 107);
 
             // Filter Tabs
-            const tabs = ['Semua Moda (21)', '⚓ Laut (13)', '✈️ Udara (4)', '🚛 Darat (4)'];
+            const tabs = ['Semua Kapal (21)', '🌊 Global (13)', '🚢 Nusantara (8)'];
             tabs.forEach((tab, i) => {
-                const x = 290 + (i * 140);
+                const x = 290 + (i * 155);
                 ctx.fillStyle = i === 0 ? '#FFFFFF' : '#13284c';
-                roundRect(ctx, x, 85, 130, 34, 8, true, false);
+                roundRect(ctx, x, 85, 145, 34, 8, true, false);
                 ctx.fillStyle = i === 0 ? '#0B1F44' : '#94A3B8';
                 ctx.font = 'bold 11px Inter, sans-serif';
                 ctx.fillText(tab, x + 14, 107);
@@ -751,10 +751,10 @@
 
             // Table Rows
             const rows = [
-                { num: 'CT-2026-0001', mode: '⚓ Kapal Samudera', route: 'IDTPP (JKT) → NLRTM (Rotterdam)', status: 'CUSTOMS HOLD', stCol: '#EF4444', act: 'Edit | Delete' },
-                { num: 'CT-2026-0007', mode: '✈️ Pesawat Garuda', route: 'CGK (JKT) → FRA (Frankfurt)', status: 'IN_TRANSIT (FL360)', stCol: '#38BDF8', act: 'Edit | Delete' },
-                { num: 'CT-2026-0020', mode: '🚛 Kereta KALOG', route: 'IDTPP (Tj Priok) → IDBDG (Bandung)', status: 'IN_TRANSIT', stCol: '#38BDF8', act: 'Edit | Delete' },
-                { num: 'CT-2026-0003', mode: '⚓ Kapal Maersk', route: 'IDTPP (JKT) → DEHAM (Hamburg)', status: 'DELIVERED', stCol: '#10B981', act: 'ADMIN OVERRIDE' }
+                { num: 'CT-2026-0001', mode: '⚓ Kapal Samudera', route: 'IDJKT (JKT) → NLRTM (Rotterdam)', status: 'CUSTOMS HOLD', stCol: '#EF4444', act: 'Edit | Delete' },
+                { num: 'CT-2026-0007', mode: '⚓ Kapal ONE Line', route: 'IDJKT (JKT) → DEHAM (Hamburg)', status: 'IN_TRANSIT (SEA)', stCol: '#38BDF8', act: 'Edit | Delete' },
+                { num: 'CT-2026-0020', mode: '⚓ Kapal SPIL', route: 'IDSUB (SBY) → IDBIT (Bitung)', status: 'IN_TRANSIT', stCol: '#38BDF8', act: 'Edit | Delete' },
+                { num: 'CT-2026-0003', mode: '⚓ Kapal Maersk', route: 'IDJKT (JKT) → BEANR (Antwerp)', status: 'DELIVERED', stCol: '#10B981', act: 'ADMIN OVERRIDE' }
             ];
 
             rows.forEach((r, i) => {
@@ -804,7 +804,7 @@
             roundRect(ctx, 290, 80, 945, 42, 10, true, false);
             ctx.fillStyle = '#38BDF8';
             ctx.font = 'bold 14px Inter, sans-serif';
-            ctx.fillText('🔍  Cari armada: CT-2026-0007 (Pesawat Garuda Cargo)', 310, 106);
+            ctx.fillText('🔍  Cari kapal: CT-2026-0007 (Kapal ONE Line)', 310, 106);
 
             ctx.fillStyle = '#2563EB';
             roundRect(ctx, 1140, 86, 80, 30, 6, true, false);
@@ -825,7 +825,7 @@
             // Africa
             ctx.beginPath(); ctx.ellipse(520, 360, 90, 100, 0, 0, Math.PI*2); ctx.fill();
 
-            // Flight Trajectory Line (Jakarta -> Arabian Sea -> Frankfurt)
+            // Sea Voyage Trajectory Line (Jakarta -> Arabian Sea -> Hamburg)
             ctx.strokeStyle = '#10B981'; // Completed transit (Solid)
             ctx.lineWidth = 4;
             ctx.beginPath();
@@ -838,26 +838,26 @@
             ctx.setLineDash([8, 8]);
             ctx.beginPath();
             ctx.moveTo(680, 290);
-            ctx.lineTo(460, 220); // Frankfurt
+            ctx.lineTo(460, 220); // Hamburg
             ctx.stroke();
             ctx.setLineDash([]); // Reset dash
 
-            // Animated Vessel Pin (Garuda Airplane at Arabian Sea)
-            const planeY = 290 + Math.sin(t * 3) * 4;
+            // Animated Vessel Pin (Container Ship at Arabian Sea)
+            const shipY = 290 + Math.sin(t * 3) * 4;
             ctx.fillStyle = '#2563EB';
-            ctx.beginPath(); ctx.arc(680, planeY, 18, 0, Math.PI*2); ctx.fill();
+            ctx.beginPath(); ctx.arc(680, shipY, 18, 0, Math.PI*2); ctx.fill();
             ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3; ctx.stroke();
 
             ctx.fillStyle = '#FFFFFF';
             ctx.font = '14px Inter, sans-serif';
-            ctx.fillText('✈️', 672, planeY + 5);
+            ctx.fillText('⚓', 672, shipY + 5);
 
             // Marker Pill
             ctx.fillStyle = '#0B1F44';
-            roundRect(ctx, 620, planeY + 24, 120, 22, 6, true, true);
+            roundRect(ctx, 620, shipY + 24, 120, 22, 6, true, true);
             ctx.fillStyle = '#FFFFFF';
             ctx.font = 'bold 10px Inter, sans-serif';
-            ctx.fillText('Pesawat Garuda', 635, planeY + 38);
+            ctx.fillText('Kapal Hamburg', 638, shipY + 38);
 
             // Interactive Auto-Locate Popup
             ctx.fillStyle = '#FFFFFF';
@@ -868,16 +868,16 @@
 
             ctx.fillStyle = '#2563EB';
             ctx.font = 'bold 10px monospace';
-            ctx.fillText('IN_TRANSIT (FL360)', 865, 185);
+            ctx.fillText('IN_TRANSIT (SEA)', 875, 185);
 
             ctx.fillStyle = '#475569';
             ctx.font = '11px Inter, sans-serif';
-            ctx.fillText('Carrier: Garuda Indonesia Cargo (GIAC)', 735, 208);
-            ctx.fillText('Rute: CGK-CARGO → FRA-CARGO', 735, 226);
+            ctx.fillText('Carrier: Ocean Network Express (ONEY)', 735, 208);
+            ctx.fillText('Rute: IDJKT → DEHAM', 735, 226);
 
             ctx.fillStyle = '#0284C7';
             ctx.font = 'bold 11px Inter, sans-serif';
-            ctx.fillText('📍 Air Corridor Arabian Sea', 735, 250);
+            ctx.fillText('📍 Arabian Sea Shipping Lane', 735, 250);
 
             ctx.fillStyle = '#2563EB';
             roundRect(ctx, 735, 264, 230, 26, 6, true, false);
@@ -921,10 +921,10 @@
             ctx.fillText('SLA COMPLIANCE RATE', 960, 190);
 
             const rpt = [
-                { name: 'Samudera Shipping Line (SAMU)', vol: 7, met: 5, del: 2, rate: '71.4%', col: '#F59E0B' },
-                { name: 'Maersk Line Indonesia (MAEU)', vol: 6, met: 6, del: 0, rate: '100.0%', col: '#10B981' },
-                { name: 'Garuda Indonesia Cargo (GIAC)', vol: 4, met: 4, del: 0, rate: '100.0%', col: '#10B981' },
-                { name: 'Kereta Api Logistik (KALOG)', vol: 4, met: 3, del: 1, rate: '75.0%', col: '#F59E0B' }
+                { name: 'Samudera Shipping Line (SMDR)', vol: 7, met: 5, del: 2, rate: '71.4%', col: '#F59E0B' },
+                { name: 'Maersk Line (MAEU)', vol: 6, met: 6, del: 0, rate: '100.0%', col: '#10B981' },
+                { name: 'Hapag-Lloyd (HLCU)', vol: 4, met: 4, del: 0, rate: '100.0%', col: '#10B981' },
+                { name: 'MSC Mediterranean Shipping (MSCU)', vol: 4, met: 3, del: 1, rate: '75.0%', col: '#F59E0B' }
             ];
 
             rpt.forEach((r, i) => {
@@ -999,10 +999,10 @@
             ctx.fillText('+ New Carrier', 1105, 115);
 
             const carriersList = [
-                { name: 'Samudera Shipping Line', code: 'SAMU', email: 'ops@samudera.test', status: 'ACTIVE', count: 7 },
-                { name: 'Garuda Indonesia Cargo', code: 'GIAC', email: 'cargo@garuda.test', status: 'ACTIVE', count: 4 },
-                { name: 'Maersk Line Indonesia', code: 'MAEU', email: 'support@maersk.test', status: 'ACTIVE', count: 6 },
-                { name: 'Kereta Api Logistik (KALOG)', code: 'KALOG', email: 'dispatcher@kalog.test', status: 'ACTIVE', count: 4 }
+                { name: 'Samudera Indonesia Lines', code: 'SMDR', email: 'ops@samudera.test', status: 'ACTIVE', count: 7 },
+                { name: 'Hapag-Lloyd', code: 'HLCU', email: 'hamburg@hapag.test', status: 'ACTIVE', count: 4 },
+                { name: 'Maersk Line', code: 'MAEU', email: 'support@maersk.test', status: 'ACTIVE', count: 6 },
+                { name: 'MSC Mediterranean Shipping', code: 'MSCU', email: 'dispatch@msc.test', status: 'ACTIVE', count: 4 }
             ];
 
             carriersList.forEach((c, i) => {
@@ -1038,13 +1038,13 @@
 
             ctx.fillStyle = '#FFFFFF';
             ctx.font = 'bold 14px Inter, sans-serif';
-            ctx.fillText('Logistics Hubs & Ports (Titik Pelabuhan & Bandara)', 315, 115);
+            ctx.fillText('Logistics Hubs & Ports (Daftar Pelabuhan Laut)', 315, 115);
 
             const locs = [
-                { name: 'Tanjung Priok Container Port', code: 'IDTPP', type: 'PORT', coord: '-6.1018°, 106.8833°', country: 'Indonesia' },
-                { name: 'Port of Rotterdam', code: 'NLRTM', type: 'PORT', coord: '51.9540°, 4.1300°', country: 'Netherlands' },
-                { name: 'Soekarno-Hatta Cargo Terminal', code: 'CGK-CARGO', type: 'AIRPORT', coord: '-6.1256°, 106.6559°', country: 'Indonesia' },
-                { name: 'Gedebage Railway Dry Port', code: 'IDBDG', type: 'RAIL_HUB', coord: '-6.9482°, 107.6892°', country: 'Indonesia' }
+                { name: 'Port of Tanjung Priok, Jakarta', code: 'IDJKT', type: 'PORT', coord: '-6.1025°, 106.8806°', country: 'Indonesia' },
+                { name: 'Port of Rotterdam', code: 'NLRTM', type: 'PORT', coord: '51.9244°, 4.4777°', country: 'Netherlands' },
+                { name: 'Pelabuhan Tanjung Emas, Semarang', code: 'IDSRG', type: 'PORT', coord: '-6.9497°, 110.4258°', country: 'Indonesia' },
+                { name: 'Pelabuhan Tanjung Perak, Surabaya', code: 'IDSUB', type: 'PORT', coord: '-7.2014°, 112.7378°', country: 'Indonesia' }
             ];
 
             locs.forEach((l, i) => {
@@ -1080,12 +1080,12 @@
 
             ctx.fillStyle = '#FFFFFF';
             ctx.font = 'bold 14px Inter, sans-serif';
-            ctx.fillText('Warehouses (Gudang Logistik & Kawasan Berikat)', 315, 115);
+            ctx.fillText('Warehouses (Gudang Berikat Pelabuhan)', 315, 115);
 
             const wh = [
-                { name: 'Cikarang Inland Dry Port Warehouse', code: 'IDCKG', cap: '25,000 TEU', temp: 'Dry / Ambient', status: 'OPERATIONAL' },
-                { name: 'Marunda Cold Storage Logistics Center', code: 'IDMRD-CS', cap: '10,000 Ton', temp: '-20°C Reefer', status: 'OPERATIONAL' },
-                { name: 'Duisburg Intermodal Logistics Hub', code: 'DEDUI', cap: '40,000 TEU', temp: 'Bonded Warehouse', status: 'OPERATIONAL' }
+                { name: 'Gudang Berikat Pelabuhan Tanjung Priok', code: 'IDJKT-WH', cap: '25,000 TEU', temp: 'Dry / Ambient', status: 'OPERATIONAL' },
+                { name: 'Marunda Port Cold Storage', code: 'IDMRD-CS', cap: '10,000 Ton', temp: '-20°C Reefer', status: 'OPERATIONAL' },
+                { name: 'Rotterdam Maasvlakte Bonded Depot', code: 'NLRTM-WH', cap: '40,000 TEU', temp: 'Bonded Warehouse', status: 'OPERATIONAL' }
             ];
 
             wh.forEach((w, i) => {
@@ -1164,7 +1164,7 @@
 
             const logs = [
                 { time: '2026-11-27 14:10:04', actor: 'admin@saniatrace.test', action: 'ADMIN_OVERRIDE', target: 'Shipment #1', detail: 'Revisi SLA Target: 24h → 12h', ip: '127.0.0.1' },
-                { time: '2026-11-27 13:45:22', actor: 'operator@saniatrace.test', action: 'DISPATCH_EVENT', target: 'TrackingEvent #4', detail: 'Posisi FL360 Arabian Sea', ip: '192.168.1.10' },
+                { time: '2026-11-27 13:45:22', actor: 'operator@saniatrace.test', action: 'DISPATCH_EVENT', target: 'TrackingEvent #4', detail: 'Posisi Arabian Sea Shipping Lane', ip: '192.168.1.10' },
                 { time: '2026-11-27 11:20:15', actor: 'operator@saniatrace.test', action: 'EXCEPTION_HOLD', target: 'ShipmentException #1', detail: 'Status: OPEN (Customs Inspection)', ip: '192.168.1.10' }
             ];
 

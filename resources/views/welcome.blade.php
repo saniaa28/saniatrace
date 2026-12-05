@@ -182,7 +182,7 @@
                                         A
                                     </div>
                                     <div>
-                                        <div class="text-xs uppercase font-semibold text-slate-400">Origin Port / Hub</div>
+                                        <div class="text-xs uppercase font-semibold text-slate-400">Origin Seaport</div>
                                         <div class="font-bold text-slate-900 text-sm">{{ $trackedShipment->originLocation->name }}</div>
                                         <div class="text-xs text-slate-500">{{ $trackedShipment->originLocation->country }} ({{ $trackedShipment->originLocation->code }})</div>
                                     </div>
@@ -193,7 +193,7 @@
                                         B
                                     </div>
                                     <div>
-                                        <div class="text-xs uppercase font-semibold text-slate-400">Destination Port / Hub</div>
+                                        <div class="text-xs uppercase font-semibold text-slate-400">Destination Seaport</div>
                                         <div class="font-bold text-slate-900 text-sm">{{ $trackedShipment->destinationLocation->name }}</div>
                                         <div class="text-xs text-slate-500">{{ $trackedShipment->destinationLocation->country }} ({{ $trackedShipment->destinationLocation->code }})</div>
                                     </div>
@@ -257,7 +257,7 @@
                     Engineered for International Logistics
                 </h2>
                 <p class="mt-4 text-slate-600 text-sm sm:text-base">
-                    SaniaTrace delivers end-to-end multi-modal visibility, deterministic milestone automation, and operational SLA adherence across oceans and borders.
+                    SaniaTrace delivers end-to-end maritime vessel visibility, deterministic milestone automation, and operational SLA adherence across oceans and ports.
                 </p>
             </div>
 
@@ -284,7 +284,7 @@
                     </div>
                     <h3 class="font-heading font-bold text-lg text-midnight">Milestone Timeline</h3>
                     <p class="mt-2 text-xs text-slate-600 leading-relaxed">
-                        Chronological tracking event logging at strategic maritime and aviation hubs with accurate geographical coordinates and dispatch actor verification.
+                        Chronological tracking event logging at strategic maritime seaports and shipping lanes with accurate geographical coordinates and dispatch actor verification.
                     </p>
                 </div>
 
@@ -344,7 +344,7 @@
                     <div class="w-8 h-8 rounded-full bg-indigo-50 text-royal font-bold text-xs flex items-center justify-center mx-auto mb-3">2</div>
                     <span class="text-xs font-bold font-mono uppercase px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">BOOKED</span>
                     <h4 class="font-heading font-bold text-sm text-midnight mt-3">Carrier Allocated</h4>
-                    <p class="text-[11px] text-slate-500 mt-1">Vessel or flight space confirmed with global carrier.</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Container vessel space confirmed with shipping line.</p>
                 </div>
 
                 <!-- Step 3 -->
@@ -352,7 +352,7 @@
                     <div class="w-8 h-8 rounded-full bg-cyan-50 text-cyan-700 font-bold text-xs flex items-center justify-center mx-auto mb-3">3</div>
                     <span class="text-xs font-bold font-mono uppercase px-2 py-0.5 rounded bg-cyan-100 text-cyan-800">PICKED_UP</span>
                     <h4 class="font-heading font-bold text-sm text-midnight mt-3">Origin Gated-In</h4>
-                    <p class="text-[11px] text-slate-500 mt-1">Container loaded at origin port or airport facility.</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Container gated in and loaded at origin seaport terminal.</p>
                 </div>
 
                 <!-- Step 4 -->
@@ -360,7 +360,7 @@
                     <div class="w-8 h-8 rounded-full bg-amber-50 text-warning-amber font-bold text-xs flex items-center justify-center mx-auto mb-3">4</div>
                     <span class="text-xs font-bold font-mono uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">IN_TRANSIT</span>
                     <h4 class="font-heading font-bold text-sm text-midnight mt-3">En Route</h4>
-                    <p class="text-[11px] text-slate-500 mt-1">Deep-sea voyage or international flight in progress.</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Deep-sea container vessel voyage in progress.</p>
                 </div>
 
                 <!-- Step 5 -->
@@ -381,7 +381,7 @@
                 <div class="md:col-span-2 space-y-3">
                     <x-application-logo variant="full" theme="light" class="h-9 w-auto" />
                     <p class="text-xs text-slate-400 max-w-sm leading-relaxed">
-                        <strong>Track. Monitor. Deliver.</strong> Enterprise-grade global shipment visibility platform delivering end-to-end transparency across maritime and air logistics corridors.
+                        <strong>Track. Monitor. Deliver.</strong> Enterprise-grade global maritime shipment visibility platform delivering end-to-end transparency across ocean shipping corridors.
                     </p>
                 </div>
 

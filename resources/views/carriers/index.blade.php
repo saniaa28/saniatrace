@@ -5,7 +5,7 @@
                 <h1 class="font-heading font-extrabold text-xl sm:text-2xl text-midnight">
                     Freight Carriers
                 </h1>
-                <p class="text-xs text-slate-500 mt-0.5">Maritime and air freight partners operating along active corridors.</p>
+                <p class="text-xs text-slate-500 mt-0.5">Maritime container shipping lines operating along active sea corridors.</p>
             </div>
             @can('create', App\Models\Carrier::class)
                 <a href="{{ route('carriers.create') }}" class="inline-flex items-center px-4 py-2 bg-royal text-white text-xs font-semibold rounded-lg hover:bg-royal-700 transition shadow-sm uppercase tracking-wider">

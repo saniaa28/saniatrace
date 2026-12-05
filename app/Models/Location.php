@@ -10,7 +10,7 @@ class Location extends Model
 {
     use HasFactory;
 
-    public const TYPES = ['PORT', 'AIRPORT', 'WAREHOUSE', 'CITY'];
+    public const TYPES = ['PORT', 'WAREHOUSE'];
 
     protected $fillable = [
         'name',
