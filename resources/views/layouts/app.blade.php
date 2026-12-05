@@ -192,7 +192,7 @@
         <!-- Main Workspace Wrapper (Floating Top Glass Bar + Frosted Glass Sheet) -->
         <div class="flex-1 flex flex-col lg:pl-[280px] p-3 sm:p-4 lg:py-3 lg:pr-3 gap-3 min-w-0">
 
-            <!-- Floating Dark-Glass Top Utility Bar -->
+            <!-- Floating Dark-Glass Top Utility Bar (Matched to V20 Topbar) -->
             <div class="sticky top-3 z-30 glass-topbar rounded-2xl h-14 px-4 sm:px-5 flex items-center justify-between gap-3 text-white">
                 <div class="flex items-center gap-3 flex-1 min-w-0">
                     <button type="button" onclick="toggleSidebar(true)" class="lg:hidden p-1.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition">
@@ -202,48 +202,62 @@
                     </button>
 
                     <!-- Global Quick Vessel / Shipment Search -->
-                    <form action="{{ route('shipments.index') }}" method="GET" class="hidden sm:flex items-center w-full max-w-sm">
+                    <form action="{{ route('shipments.index') }}" method="GET" class="hidden sm:flex items-center w-full max-w-md">
                         <div class="relative w-full">
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-300">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                                 </svg>
                             </div>
                             <input type="text"
                                    name="search"
-                                   placeholder="Search vessel shipment # or cargo..."
-                                   class="w-full pl-9 pr-3 py-1.5 bg-white/10 hover:bg-white/15 focus:bg-white/15 border border-white/15 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-400/60 focus:border-blue-400/60 transition" />
+                                   placeholder="Search vessels, shipments, ports..."
+                                   class="w-full pl-9 pr-14 py-1.5 bg-white/[0.08] hover:bg-white/[0.12] focus:bg-white/[0.14] border border-white/15 rounded-full text-xs text-white placeholder-slate-300/70 focus:outline-none focus:ring-1 focus:ring-blue-400/60 focus:border-blue-400/60 transition" />
+                            <span class="absolute inset-y-0 right-2.5 flex items-center pointer-events-none">
+                                <span class="px-1.5 py-0.5 rounded bg-white/10 text-[9px] font-mono text-slate-300 border border-white/10">12h SLA</span>
+                            </span>
                         </div>
                     </form>
                 </div>
 
-                <!-- Right Glass Action Pills & User Badge -->
-                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                    <div class="hidden md:flex items-center gap-2 text-[11px] text-slate-200 bg-white/10 border border-white/15 px-3 py-1.5 rounded-xl">
+                <!-- Right Circular Glass Icon Buttons, White '+' Quick Action & User Pill -->
+                <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                    <div class="hidden xl:flex items-center gap-2 text-[11px] text-slate-200 bg-white/10 border border-white/15 px-3 py-1 rounded-full">
                         <span class="w-2 h-2 rounded-full bg-sage-green animate-pulse"></span>
                         <span class="font-medium font-mono">{{ config('cargotrace.primary_route') }}</span>
                     </div>
 
-                    <a href="{{ route('global-map.index') }}" class="hidden sm:inline-flex items-center justify-center p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 hover:text-white transition" title="Global Fleet Map">
+                    <a href="{{ route('global-map.index') }}" class="w-8 h-8 rounded-full inline-flex items-center justify-center bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 hover:text-white transition" title="Global Fleet Map">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                     </a>
 
-                    <a href="{{ route('notifications.index') }}" class="relative p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 hover:text-white transition" title="Notifications">
+                    <a href="{{ route('notifications.index') }}" class="relative w-8 h-8 rounded-full inline-flex items-center justify-center bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 hover:text-white transition" title="Notifications">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
                         </svg>
                         @if ($unreadCount > 0)
-                            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-coral-red ring-2 ring-slate-900"></span>
+                            <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-coral-red ring-2 ring-[#282E50]"></span>
                         @endif
                     </a>
 
-                    <a href="{{ route('profile.edit') }}" class="hidden sm:inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition">
-                        <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 text-white text-[10px] font-bold flex items-center justify-center uppercase shadow-xs">
+                    @can('create', App\Models\Shipment::class)
+                        <a href="{{ route('shipments.create') }}" class="w-8 h-8 rounded-full inline-flex items-center justify-center bg-white text-[#1B2558] hover:bg-blue-50 shadow-md transition font-bold" title="New Vessel Consignment">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+                            </svg>
+                        </a>
+                    @endcan
+
+                    <a href="{{ route('profile.edit') }}" class="hidden sm:inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition">
+                        <span class="w-6 h-6 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 text-[10px] font-extrabold flex items-center justify-center uppercase shadow-xs">
                             {{ strtoupper(substr(Auth::user()->name, 0, 2)) }}
                         </span>
-                        <span class="text-xs font-medium text-white max-w-[120px] truncate">{{ Auth::user()->name }}</span>
+                        <div class="leading-tight text-left">
+                            <div class="text-[11px] font-semibold text-white max-w-[115px] truncate">{{ Auth::user()->name }}</div>
+                            <div class="text-[9px] text-slate-300/80 uppercase font-mono">{{ Auth::user()->role }}</div>
+                        </div>
                     </a>
                 </div>
             </div>
@@ -251,26 +265,26 @@
             <!-- Main Frosted-Glass Workspace Sheet -->
             <div class="glass-main-sheet rounded-3xl flex-1 flex flex-col overflow-hidden">
                 <!-- Context Header inside Frosted Glass Sheet -->
-                <header class="px-5 sm:px-7 py-5 border-b border-white/60 bg-white/25">
+                <header class="px-5 sm:px-7 pt-6 pb-4">
                     @isset($header)
                         {{ $header }}
                     @else
-                        <h1 class="font-heading font-bold text-lg text-midnight">SaniaTrace Operations</h1>
+                        <h1 class="font-heading font-bold text-lg text-white">SaniaTrace Operations</h1>
                     @endisset
                 </header>
 
                 <!-- Main Page Content Body -->
-                <main class="flex-1 p-5 sm:p-7">
+                <main class="flex-1 p-5 sm:p-7 pt-4">
                     <x-flash-messages />
                     {{ $slot }}
                 </main>
 
                 <!-- Frosted App Footer -->
-                <footer class="px-6 py-4 bg-white/25 border-t border-white/50 text-xs text-slate-600 flex flex-col sm:flex-row items-center justify-between gap-2">
+                <footer class="px-6 py-4 text-xs flex flex-col sm:flex-row items-center justify-between gap-2">
                     <div>
-                        <strong class="text-midnight">SaniaTrace</strong> &bull; Global Maritime Shipment Visibility &amp; Tracking Platform
+                        <strong>SaniaTrace</strong> &bull; Global Maritime Shipment Visibility &amp; Tracking Platform
                     </div>
-                    <div class="flex items-center gap-3 text-slate-500">
+                    <div class="flex items-center gap-3 text-slate-300/80">
                         <span>Threshold: {{ config('cargotrace.delay_threshold_hours') }}h</span>
                         <span>&bull;</span>
                         <span>{{ date('Y') }} SaniaTrace</span>

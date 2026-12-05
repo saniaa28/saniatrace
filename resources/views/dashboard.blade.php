@@ -23,80 +23,101 @@
 
     <div class="space-y-6">
 
-        <!-- Top Metric KPI Cards -->
+        <!-- Top Metric KPI Cards (V20 Frosted Periwinkle Glass + Mini Sparkline Waves) -->
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
             <!-- Total Shipments -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Volume</span>
-                <div class="mt-1 flex items-baseline justify-between">
-                    <span class="text-2xl font-extrabold font-mono text-midnight tabular-nums">{{ $totalShipments }}</span>
-                    <span class="text-[10px] text-slate-400 font-medium">Consignments</span>
+            <div class="bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+                <div class="flex items-center justify-between gap-1">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Total Volume</span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-indigo-500/15 text-indigo-800">Fleet</span>
                 </div>
+                <div class="mt-1.5 flex items-baseline justify-between">
+                    <span class="text-2xl font-extrabold font-mono text-midnight tabular-nums">{{ $totalShipments }}</span>
+                    <span class="text-[10px] text-slate-600 font-medium">Vessels</span>
+                </div>
+                <svg class="w-full h-5 mt-2 -mb-1 text-indigo-600/35" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
+                    <path d="M0 18 Q 18 8, 36 14 T 72 10 T 108 6 L 120 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
             </div>
 
             <!-- In Transit -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200">
-                <div class="flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-royal"></span>
+            <div class="bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+                <div class="flex items-center justify-between gap-1">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-royal">In Transit</span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-blue-500/15 text-blue-800">At Sea</span>
                 </div>
-                <div class="mt-1 flex items-baseline justify-between">
+                <div class="mt-1.5 flex items-baseline justify-between">
                     <span class="text-2xl font-extrabold font-mono text-royal tabular-nums">{{ $inTransitCount }}</span>
-                    <span class="text-[10px] text-slate-400 font-medium">Active</span>
+                    <span class="text-[10px] text-slate-600 font-medium">Sailing</span>
                 </div>
+                <svg class="w-full h-5 mt-2 -mb-1 text-blue-600/40" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
+                    <path d="M0 16 Q 22 20, 42 12 T 84 14 T 120 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
             </div>
 
             <!-- Delivered -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200">
-                <div class="flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-sage-green"></span>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-sage-green">Delivered</span>
+            <div class="bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+                <div class="flex items-center justify-between gap-1">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Delivered</span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/15 text-emerald-800">POD</span>
                 </div>
-                <div class="mt-1 flex items-baseline justify-between">
-                    <span class="text-2xl font-extrabold font-mono text-sage-green tabular-nums">{{ $deliveredCount }}</span>
-                    <span class="text-[10px] text-slate-400 font-medium">Completed</span>
+                <div class="mt-1.5 flex items-baseline justify-between">
+                    <span class="text-2xl font-extrabold font-mono text-emerald-700 tabular-nums">{{ $deliveredCount }}</span>
+                    <span class="text-[10px] text-slate-600 font-medium">Arrived</span>
                 </div>
+                <svg class="w-full h-5 mt-2 -mb-1 text-emerald-600/45" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
+                    <path d="M0 20 Q 25 16, 48 11 T 90 9 T 120 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
             </div>
 
             <!-- Delayed Alerts -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200">
-                <div class="flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-warning-amber"></span>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-warning-amber">Delayed</span>
+            <div class="bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+                <div class="flex items-center justify-between gap-1">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Delayed</span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/20 text-amber-800 font-mono">{{ $delayRate }}%</span>
                 </div>
-                <div class="mt-1 flex items-baseline justify-between">
-                    <span class="text-2xl font-extrabold font-mono text-warning-amber tabular-nums">{{ $delayedCount }}</span>
-                    <span class="text-[10px] text-warning-amber font-mono font-medium">{{ $delayRate }}%</span>
+                <div class="mt-1.5 flex items-baseline justify-between">
+                    <span class="text-2xl font-extrabold font-mono text-amber-700 tabular-nums">{{ $delayedCount }}</span>
+                    <span class="text-[10px] text-amber-800 font-medium">&gt;12h SLA</span>
                 </div>
+                <svg class="w-full h-5 mt-2 -mb-1 text-amber-600/45" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
+                    <path d="M0 10 Q 24 18, 48 9 T 92 15 T 120 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
             </div>
 
             <!-- Open Exceptions -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200">
-                <div class="flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-coral-red"></span>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-coral-red">Incidents</span>
+            <div class="bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+                <div class="flex items-center justify-between gap-1">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-red-700">Incidents</span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-red-500/15 text-red-800">Holds</span>
                 </div>
-                <div class="mt-1 flex items-baseline justify-between">
-                    <span class="text-2xl font-extrabold font-mono text-coral-red tabular-nums">{{ $openExceptionsCount }}</span>
-                    <span class="text-[10px] text-coral-red font-medium">Open Holds</span>
+                <div class="mt-1.5 flex items-baseline justify-between">
+                    <span class="text-2xl font-extrabold font-mono text-red-700 tabular-nums">{{ $openExceptionsCount }}</span>
+                    <span class="text-[10px] text-red-700 font-medium">Open</span>
                 </div>
+                <svg class="w-full h-5 mt-2 -mb-1 text-red-600/40" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
+                    <path d="M0 14 Q 20 6, 46 16 T 88 10 T 120 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
             </div>
 
             <!-- Group Scenario Primary KPI -->
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200">
-                <div class="flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-royal"></span>
+            <div class="bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+                <div class="flex items-center justify-between gap-1">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-royal">On-Time SLA</span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/15 text-emerald-800">Target 95%</span>
                 </div>
-                <div class="mt-1 flex items-baseline justify-between">
+                <div class="mt-1.5 flex items-baseline justify-between">
                     <span class="text-2xl font-extrabold font-mono text-midnight tabular-nums">{{ $onTimeRate }}%</span>
-                    <span class="text-[10px] text-slate-400 font-medium">Target 95%</span>
+                    <span class="text-[10px] text-slate-600 font-medium">Rate</span>
                 </div>
+                <svg class="w-full h-5 mt-2 -mb-1 text-blue-600/45" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
+                    <path d="M0 17 Q 25 11, 52 13 T 92 7 T 120 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
             </div>
         </div>
 
-        <!-- Scenario Information Banner -->
-        <div class="bg-gradient-to-r from-midnight/95 to-slate-900/90 backdrop-blur-xl rounded-2xl p-4 text-white border border-white/20 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+        <!-- Scenario Information Banner (V20 Deep Sapphire Dark Glass) -->
+        <div class="glass-dark-card rounded-2xl p-4 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
             <div class="flex items-center gap-3">
                 <span class="p-2 rounded-xl bg-white/10 border border-white/15 text-royal-300">
                     <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -275,41 +296,41 @@
                 </div>
             </div>
 
-            <!-- Active Exceptions Table (5 cols) -->
-            <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 shadow-card overflow-hidden">
-                <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
-                    <h2 class="font-heading font-bold text-sm text-midnight flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-coral-red"></span>
+            <!-- Active Exceptions Table (5 cols - V20 Deep Sapphire Dark Glass Panel) -->
+            <div class="lg:col-span-5 glass-dark-card rounded-2xl overflow-hidden text-white">
+                <div class="px-5 py-3.5 border-b border-white/15 flex items-center justify-between">
+                    <h2 class="font-heading font-bold text-sm text-white flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-coral-red animate-pulse"></span>
                         <span>Active Exceptions</span>
                     </h2>
-                    <span class="text-xs font-mono font-bold text-coral-red bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
+                    <span class="text-xs font-mono font-bold text-red-200 bg-red-500/20 border border-red-400/30 px-2.5 py-0.5 rounded-full">
                         {{ $openExceptionsCount }} Active
                     </span>
                 </div>
-                <div class="divide-y divide-slate-100 text-xs">
+                <div class="divide-y divide-white/10 text-xs">
                     @forelse ($recentExceptions as $exception)
-                        <div class="p-3.5 hover:bg-slate-50 transition space-y-1">
+                        <div class="p-3.5 hover:bg-white/5 transition space-y-1">
                             <div class="flex items-center justify-between">
-                                <span class="font-bold text-slate-900 font-mono">{{ $exception->type }}</span>
-                                <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold {{ $exception->severity === 'HIGH' ? 'bg-red-100 text-coral-red' : 'bg-amber-100 text-warning-amber' }}">
+                                <span class="font-bold text-white font-mono">{{ $exception->type }}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold {{ $exception->severity === 'HIGH' ? 'bg-red-500/25 text-red-200 border border-red-400/30' : 'bg-amber-500/25 text-amber-200 border border-amber-400/30' }}">
                                     {{ $exception->severity }}
                                 </span>
                             </div>
-                            <p class="text-[11px] text-slate-600 line-clamp-2">{{ $exception->description }}</p>
+                            <p class="text-[11px] text-slate-300 line-clamp-2">{{ $exception->description }}</p>
                             <div class="flex items-center justify-between text-[10px] text-slate-400 pt-1">
                                 <span>Detected: {{ $exception->detected_at->diffForHumans() }}</span>
-                                <a href="{{ route('shipments.show', $exception->shipment_id) }}" class="text-royal hover:underline font-semibold">
+                                <a href="{{ route('shipments.show', $exception->shipment_id) }}" class="text-sky-300 hover:text-white hover:underline font-semibold">
                                     View Consignment &rarr;
                                 </a>
                             </div>
                         </div>
                     @empty
-                        <div class="p-6 text-center text-slate-400 space-y-1">
-                            <svg class="w-8 h-8 mx-auto text-sage-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div class="p-6 text-center text-slate-300 space-y-1">
+                            <svg class="w-8 h-8 mx-auto text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
-                            <p class="font-semibold text-slate-700 text-xs">Zero active incident holds</p>
-                            <p class="text-[11px]">All consignments are moving under nominal operational parameters.</p>
+                            <p class="font-semibold text-white text-xs">Zero active incident holds</p>
+                            <p class="text-[11px] text-slate-300/80">All consignments are moving under nominal operational parameters.</p>
                         </div>
                     @endforelse
                 </div>
@@ -339,7 +360,7 @@
                                 '#EF4444', // CANCELLED
                             ],
                             borderWidth: 2,
-                            borderColor: '#FFFFFF',
+                            borderColor: 'rgba(226, 232, 248, 0.75)',
                         }]
                     },
                     options: {
@@ -378,15 +399,17 @@
                                 beginAtZero: true,
                                 ticks: {
                                     stepSize: 1,
-                                    font: { size: 10 }
+                                    font: { size: 10 },
+                                    color: '#334155'
                                 },
                                 grid: {
-                                    color: '#F1F5F9'
+                                    color: 'rgba(15, 23, 42, 0.08)'
                                 }
                             },
                             x: {
                                 ticks: {
-                                    font: { size: 10, weight: 'bold' }
+                                    font: { size: 10, weight: 'bold' },
+                                    color: '#1E293B'
                                 },
                                 grid: {
                                     display: false
