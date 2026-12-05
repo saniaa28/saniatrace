@@ -18,39 +18,58 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen sania-auth-canvas flex flex-col justify-center items-center py-10 px-4 sm:px-6 lg:px-8 font-sans text-slate-100 antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden relative">
-    <!-- Ambient Futuristic Architectural Grid & Animated Royal Blue / Emerald Light Lines -->
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
-        <div class="sania-ambient-grid absolute inset-0"></div>
-        <div class="sania-beam sania-beam-blue-1"></div>
-        <div class="sania-beam sania-beam-blue-2"></div>
-        <div class="sania-beam sania-beam-emerald"></div>
+    <!-- Background Pita Cahaya 3D Melengkung Bergerak (Royal Blue, Deep Cyan-Blue & Emerald) -->
+    <div id="sania-ribbon-layer" aria-hidden="true" class="st-ribbon-layer">
+        <svg class="st-ribbon-svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="stRibbonBlueA" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0"/>
+                    <stop offset="35%" stop-color="#2563EB" stop-opacity="0.55"/>
+                    <stop offset="65%" stop-color="#3B82F6" stop-opacity="0.65"/>
+                    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="stRibbonBlueB" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#2563EB" stop-opacity="0"/>
+                    <stop offset="45%" stop-color="#1D4ED8" stop-opacity="0.58"/>
+                    <stop offset="75%" stop-color="#3B82F6" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="stRibbonEmerald" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
+                    <stop offset="50%" stop-color="#10B981" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+
+            <path class="st-ribbon-path-a" d="M-120,660 C260,520 520,760 880,480 C1140,280 1320,340 1560,140" stroke="url(#stRibbonBlueA)" stroke-width="64" stroke-linecap="round"/>
+            <path class="st-ribbon-path-b" d="M-160,240 C220,380 480,120 860,360 C1160,550 1360,460 1600,680" stroke="url(#stRibbonBlueB)" stroke-width="78" stroke-linecap="round"/>
+            <path class="st-ribbon-path-c" d="M-80,820 C360,640 620,420 980,560 C1240,660 1380,420 1540,290" stroke="url(#stRibbonEmerald)" stroke-width="48" stroke-linecap="round"/>
+        </svg>
     </div>
 
-    <div class="w-full max-w-[465px] flex flex-col items-center relative z-10">
-        <!-- Logo Header Centered (Safely Above Stage) -->
-        <div class="text-center mb-8 sm:mb-9 relative z-30 sania-stagger" style="--stagger-delay: 20ms;">
+    <div class="w-full max-w-[460px] flex flex-col items-center relative z-10">
+        <!-- Logo Header Centered -->
+        <div class="text-center mb-7 relative z-30">
             <a href="{{ route('home') }}" class="inline-block transition hover:opacity-95">
                 <x-application-logo variant="full" theme="light" class="h-10 w-auto mx-auto" />
             </a>
         </div>
 
-        <!-- 3D Futuristic Chamfered Glass Auth Stage -->
-        <div id="sania-auth-stage" class="w-full sania-auth-stage relative z-10">
-            <!-- Dynamic Ambient Spotlight Behind Card (Moves Softly on Input Focus) -->
-            <div id="sania-focus-orb" aria-hidden="true" class="sania-focus-orb pointer-events-none absolute -inset-6 rounded-full -z-10 opacity-80"></div>
-
-            @if ($frameless)
-                {{ $slot }}
-            @else
-                <div class="sania-glass-chamfer-face p-8 sm:p-10">
-                    {{ $slot }}
+        @if ($frameless)
+            {{ $slot }}
+        @else
+            <div class="auth-stage">
+                <div class="big-card-border">
+                    <div class="big-card-inner">
+                        {{ $slot }}
+                    </div>
                 </div>
-            @endif
-        </div>
+            </div>
+        @endif
 
         <!-- Return to Home Navigation -->
-        <div class="text-center text-xs text-[#94A3B8] mt-8 sm:mt-9 relative z-30 sania-stagger" style="--stagger-delay: 380ms;">
-            <a href="{{ route('home') }}" class="text-[#CBD5E1] hover:text-white hover:underline font-medium inline-flex items-center gap-1.5 transition">
+        <div class="text-center text-xs text-slate-400 mt-7 relative z-30">
+            <a href="{{ route('home') }}" class="text-slate-300 hover:text-white hover:underline font-medium inline-flex items-center gap-1.5 transition">
                 &larr; Return to Live Tracking
             </a>
         </div>

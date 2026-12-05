@@ -237,449 +237,259 @@
 }
 
 /* ==========================================================================
-   SaniaTrace Futuristic Glassy Auth Theme (Navy / Royal Blue / Emerald)
+   SaniaTrace Exact Glassy v3 Login System (2 Chamfered Cards + 2 Merging Blocks)
    ========================================================================== */
 
 .sania-auth-canvas {
-    background-color: #0F172A;
+    background-color: #091022;
     background-image:
-        radial-gradient(760px circle at 50% 42%, rgba(37, 99, 235, 0.22), transparent 60%),
-        radial-gradient(520px circle at 18% 20%, rgba(16, 185, 129, 0.10), transparent 55%),
-        radial-gradient(560px circle at 84% 82%, rgba(59, 130, 246, 0.16), transparent 58%),
-        linear-gradient(155deg, #0F172A 0%, #162042 52%, #1E2949 100%);
+        radial-gradient(820px circle at 50% 45%, rgba(37, 99, 235, 0.20), transparent 62%),
+        radial-gradient(540px circle at 20% 80%, rgba(16, 185, 129, 0.08), transparent 55%),
+        linear-gradient(155deg, #091022 0%, #101A36 52%, #162042 100%);
     background-attachment: fixed;
 }
 
-/* Subtle architectural grid & ambient animated light lines */
-.sania-ambient-grid {
-    background-image:
-        linear-gradient(rgba(59, 130, 246, 0.055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59, 130, 246, 0.055) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.85) 20%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.85) 20%, transparent 78%);
+/* 1. Curved 3D Ambient Light Ribbons Layer */
+.st-ribbon-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
 }
 
-.sania-beam {
+.st-ribbon-layer.is-ribbon-focused {
+    transform: translate3d(0, -10px, 0) scale(1.03);
+    filter: brightness(1.22) saturate(1.18);
+}
+
+.st-ribbon-layer.is-ribbon-typing {
+    filter: brightness(1.32) saturate(1.25);
+}
+
+.st-ribbon-svg {
     position: absolute;
-    height: 1.5px;
-    width: 48vw;
-    min-width: 340px;
-    border-radius: 9999px;
+    inset: -12%;
+    width: 124%;
+    height: 124%;
+    filter: blur(22px);
+    opacity: 0.78;
+}
+
+.st-ribbon-path-a {
+    animation: stRibbonWaveA 16s ease-in-out infinite alternate;
+    transform-origin: center;
+}
+
+.st-ribbon-path-b {
+    animation: stRibbonWaveB 19s ease-in-out infinite alternate;
+    transform-origin: center;
+}
+
+.st-ribbon-path-c {
+    animation: stRibbonWaveC 22s ease-in-out infinite alternate;
+    transform-origin: center;
+}
+
+@keyframes stRibbonWaveA {
+    0% { transform: translate3d(-24px, 14px, 0) rotate(-1.5deg) scale(1); }
+    100% { transform: translate3d(28px, -18px, 0) rotate(2deg) scale(1.04); }
+}
+
+@keyframes stRibbonWaveB {
+    0% { transform: translate3d(22px, -16px, 0) rotate(1.5deg) scale(1.02); }
+    100% { transform: translate3d(-26px, 20px, 0) rotate(-2deg) scale(0.98); }
+}
+
+@keyframes stRibbonWaveC {
+    0% { transform: translate3d(-16px, -12px, 0) scale(0.99); }
+    100% { transform: translate3d(20px, 16px, 0) scale(1.03); }
+}
+
+/* Wrapper Utama */
+.auth-stage {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* === LAYER 1: CARD BESAR (Sudut Kanan-Atas & Kiri-Bawah Terpotong) === */
+.big-card-border {
+    position: relative;
+    width: 100%;
+    padding: 1.5px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.7), rgba(37, 99, 235, 0.2) 50%, rgba(59, 130, 246, 0.7));
+    clip-path: polygon(0 0, calc(100% - 42px) 0, 100% 42px, 100% 100%, 42px 100%, 0 calc(100% - 42px));
+    transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.42s ease;
+    z-index: 10;
+}
+
+.big-card-inner {
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    clip-path: polygon(0 0, calc(100% - 41px) 0, 100% 41px, 100% 100%, 41px 100%, 0 calc(100% - 41px));
+    padding: 36px 32px;
+}
+
+.big-card-border.is-hidden {
     opacity: 0;
+    transform: scale(0.93);
+    filter: blur(6px);
     pointer-events: none;
-    will-change: transform, opacity;
 }
 
-.sania-beam-blue-1 {
-    top: 22%;
-    left: -30%;
-    background: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.18) 25%, rgba(59, 130, 246, 0.78) 65%, rgba(147, 197, 253, 0.95) 85%, transparent 100%);
-    box-shadow: 0 0 18px rgba(59, 130, 246, 0.55);
-    transform: rotate(-16deg);
-    animation: saniaBeamSweepA 11s ease-in-out infinite;
-}
-
-.sania-beam-blue-2 {
-    bottom: 24%;
-    right: -32%;
-    background: linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.85) 35%, rgba(59, 130, 246, 0.45) 75%, transparent 100%);
-    box-shadow: 0 0 18px rgba(37, 99, 235, 0.50);
-    transform: rotate(-16deg);
-    animation: saniaBeamSweepB 13.5s ease-in-out 2s infinite;
-}
-
-.sania-beam-emerald {
-    top: 62%;
-    left: -28%;
-    width: 38vw;
-    background: linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.14) 30%, rgba(16, 185, 129, 0.58) 72%, transparent 100%);
-    box-shadow: 0 0 16px rgba(16, 185, 129, 0.38);
-    transform: rotate(14deg);
-    animation: saniaBeamSweepC 15s ease-in-out 4s infinite;
-}
-
-@keyframes saniaBeamSweepA {
-    0% { transform: translate3d(-15vw, -4vh, 0) rotate(-16deg); opacity: 0; }
-    20% { opacity: 0.75; }
-    80% { opacity: 0.65; }
-    100% { transform: translate3d(135vw, 14vh, 0) rotate(-16deg); opacity: 0; }
-}
-
-@keyframes saniaBeamSweepB {
-    0% { transform: translate3d(15vw, 4vh, 0) rotate(-16deg); opacity: 0; }
-    22% { opacity: 0.72; }
-    78% { opacity: 0.60; }
-    100% { transform: translate3d(-135vw, -16vh, 0) rotate(-16deg); opacity: 0; }
-}
-
-@keyframes saniaBeamSweepC {
-    0% { transform: translate3d(-10vw, 6vh, 0) rotate(14deg); opacity: 0; }
-    25% { opacity: 0.55; }
-    75% { opacity: 0.48; }
-    100% { transform: translate3d(135vw, -14vh, 0) rotate(14deg); opacity: 0; }
-}
-
-/* Stage, Ambient Focus Orb & Mouse 3D Parallax Wrapper */
-.sania-auth-stage {
-    perspective: 1200px;
-}
-
-.sania-focus-orb {
-    background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.34) 0%, rgba(16, 185, 129, 0.12) 44%, transparent 72%);
-    filter: blur(42px);
-    transform: translate3d(var(--orb-x, 0px), var(--orb-y, 0px), 0) scale(var(--orb-scale, 1));
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-}
-
-.sania-tilt-wrapper {
-    position: relative;
-    transform-style: preserve-3d;
-    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-    transition: transform 0.22s ease-out;
-}
-
-.sania-tilt-wrapper.is-resetting {
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ==========================================================================
-   2-Layer Chamfered Card System:
-   Layer 1 = .sania-main-card (Big Form Card)
-   Layer 2 = .sania-shield-wrap / .sania-shield-card (Compact Transition Shield)
-   ========================================================================== */
-
-.sania-glass-chamfer-face {
-    position: relative;
-    background: linear-gradient(155deg, rgba(30, 41, 73, 0.72) 0%, rgba(22, 32, 66, 0.65) 55%, rgba(15, 23, 42, 0.76) 100%);
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    clip-path: polygon(
-        0 0,
-        calc(100% - 26px) 0,
-        100% 26px,
-        100% 100%,
-        26px 100%,
-        0 calc(100% - 26px)
-    );
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-/* Crisp 1.5px Royal Blue Chamfered Border Overlay Following Every Diagonal Edge */
-.sania-glass-chamfer-face::after {
-    content: "";
+/* === LAYER 2: CARD KECIL / GLASS SHIELD (Sudut Berlawanan: Kiri-Atas & Kanan-Bawah Terpotong) === */
+.shield-overlay {
     position: absolute;
     inset: 0;
-    pointer-events: none;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.78) 0%, rgba(59, 130, 246, 0.28) 40%, rgba(16, 185, 129, 0.28) 65%, rgba(59, 130, 246, 0.78) 100%);
-    clip-path: polygon(
-        evenodd,
-        0 0,
-        calc(100% - 26px) 0,
-        100% 26px,
-        100% 100%,
-        26px 100%,
-        0 calc(100% - 26px),
-        0 0,
-        1.5px 1.5px,
-        1.5px calc(100% - 26.6px),
-        26.6px calc(100% - 1.5px),
-        calc(100% - 1.5px) calc(100% - 1.5px),
-        calc(100% - 1.5px) 26.6px,
-        calc(100% - 26.6px) 1.5px,
-        1.5px 1.5px
-    );
-}
-
-/* Layer 1: Main Form Card */
-.sania-main-card {
-    opacity: 1;
-    transform: scale(1);
-    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.50s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform, opacity;
-}
-
-.sania-form-content {
-    opacity: 1;
-    transform: scale(1);
-    transition: opacity 0.30s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform, opacity;
-}
-
-/* Layer 2 Wrapper & Compact Glass Shield Card */
-.sania-shield-wrap {
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    z-index: 30;
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
-    opacity: 0;
-    transform: scale(1.16);
-    filter: drop-shadow(0 0 26px rgba(59, 130, 246, 0.45));
-    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.50s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform, opacity;
+    z-index: 30;
 }
 
-.sania-shield-card {
-    width: 270px;
-    height: 256px;
-    background: linear-gradient(145deg, rgba(30, 48, 92, 0.80) 0%, rgba(15, 23, 42, 0.88) 100%);
-    backdrop-filter: blur(24px) saturate(165%);
-    -webkit-backdrop-filter: blur(24px) saturate(165%);
-    clip-path: polygon(
-        0 0,
-        calc(100% - 24px) 0,
-        100% 24px,
-        100% 100%,
-        24px 100%,
-        0 calc(100% - 24px)
-    );
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-}
-
-.sania-shield-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.95) 0%, rgba(59, 130, 246, 0.45) 38%, rgba(16, 185, 129, 0.45) 65%, rgba(96, 165, 250, 0.95) 100%);
-    clip-path: polygon(
-        evenodd,
-        0 0,
-        calc(100% - 24px) 0,
-        100% 24px,
-        100% 100%,
-        24px 100%,
-        0 calc(100% - 24px),
-        0 0,
-        1.75px 1.75px,
-        1.75px calc(100% - 24.7px),
-        24.7px calc(100% - 1.75px),
-        calc(100% - 1.75px) calc(100% - 1.75px),
-        calc(100% - 1.75px) 24.7px,
-        calc(100% - 24.7px) 1.75px,
-        1.75px 1.75px
-    );
-}
-
-/* Intro Closed State (Initial Page Load Frame Before Opening) */
-.sania-stage-layers.phase-intro-closed .sania-main-card {
-    opacity: 0.25;
-    transform: scale(0.95);
-    transition: none;
-}
-
-.sania-stage-layers.phase-intro-closed .sania-form-content {
-    opacity: 0;
-    transform: scale(0.95);
-    transition: none;
-}
-
-.sania-stage-layers.phase-intro-closed .sania-shield-wrap {
-    opacity: 1;
-    transform: scale(1.05);
-    transition: none;
-}
-
-/* Prep State Before Closing Transition */
-.sania-stage-layers.phase-shield-prep .sania-shield-wrap {
-    opacity: 0;
-    transform: scale(0.8);
-    transition: none !important;
-}
-
-/* Step 1 (Menutup / Morphing): Card Besar meredup + Form fade out, Card Kecil membesar masuk (scale 0.8 -> 1.05) */
-.sania-stage-layers.phase-closing .sania-form-content {
-    opacity: 0;
-    transform: scale(0.95);
-    transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.sania-stage-layers.phase-closing .sania-main-card {
-    opacity: 0.32;
-    transform: scale(0.95);
-    transition: opacity 0.34s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.sania-stage-layers.phase-closing .sania-shield-wrap {
-    opacity: 1;
-    transform: scale(1.05);
-    transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Step 2 (Membuka / Reveal): 2 Card bertumpuk saling membuka (Card Kecil 1.05 -> 1.16 memudar, Card Besar 0.95 -> 1 muncul) */
-.sania-stage-layers.phase-opening .sania-shield-wrap {
-    opacity: 0;
-    transform: scale(1.16);
-    transition: opacity 0.50s cubic-bezier(0.22, 1, 0.36, 1), transform 0.50s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.sania-stage-layers.phase-opening .sania-main-card {
-    opacity: 1;
-    transform: scale(1);
-    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.50s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.sania-stage-layers.phase-opening .sania-form-content {
-    opacity: 1;
-    transform: scale(1);
-    transition: opacity 0.42s ease 0.08s, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
-}
-
-/* Staggered Entrance Animation for Form Elements */
-.sania-stagger {
-    opacity: 0;
-    transform: translateY(14px);
-    animation: saniaStaggerIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    animation-delay: var(--stagger-delay, 0ms);
-}
-
-@keyframes saniaStaggerIn {
-    0% { opacity: 0; transform: translateY(14px); }
-    100% { opacity: 1; transform: translateY(0); }
-}
-
-/* Interactive Sweeping Glowing Input Wrapper on Focus & Typing */
-.sania-input-shell {
+.small-shield-border {
     position: relative;
-    border-radius: 0.75rem;
-    padding: 1px;
-    background: rgba(59, 130, 246, 0.24);
-    transition: box-shadow 0.28s ease, background 0.28s ease;
+    width: 310px;
+    height: 310px;
+    padding: 1.5px;
+    background: linear-gradient(135deg, rgba(96, 165, 250, 0.9), rgba(37, 99, 235, 0.25) 50%, rgba(96, 165, 250, 0.9));
+    clip-path: polygon(46px 0, 100% 0, 100% calc(100% - 46px), calc(100% - 46px) 100%, 0 100%, 0 46px);
+    opacity: 0;
+    transform: scale(0.88);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: drop-shadow(0 0 28px rgba(37, 99, 235, 0.45));
+}
+
+.small-shield-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: rgba(22, 32, 66, 0.58);
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+    clip-path: polygon(45px 0, 100% 0, 100% calc(100% - 45px), calc(100% - 45px) 100%, 0 100%, 0 45px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
 }
 
-.sania-input-shell::before {
-    content: "";
+/* 2 Balok Biru Menyala di Dalam Card Kecil (Meluncur Diagonal Menyatu & Membelah) */
+.shield-block {
     position: absolute;
-    inset: -120%;
-    background: conic-gradient(
-        from 0deg,
-        transparent 0deg,
-        transparent 240deg,
-        rgba(59, 130, 246, 0.95) 300deg,
-        rgba(16, 185, 129, 0.75) 335deg,
-        transparent 360deg
-    );
-    opacity: 0;
-    transition: opacity 0.28s ease;
-    pointer-events: none;
+    width: 62px;
+    height: 62px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #60A5FA 0%, #2563EB 60%, #1D4ED8 100%);
+    box-shadow: 0 0 26px rgba(59, 130, 246, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
 }
 
-.sania-input-shell:focus-within {
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22), 0 0 20px rgba(37, 99, 235, 0.28);
-}
+/* Posisi Terpisah (Di Sudut Kiri-Atas & Kanan-Bawah Card Kecil) */
+.shield-block.block-tl { transform: translate(-74px, -74px) scale(0.92); }
+.shield-block.block-br { transform: translate(74px, 74px) scale(0.92); }
 
-.sania-input-shell:focus-within::before {
+/* State 1: Muncul & Menyatu ke Tengah */
+.small-shield-border.state-active {
     opacity: 1;
-    animation: saniaBorderSweep 2.4s linear infinite;
+    transform: scale(1);
 }
 
-.sania-input-shell.is-typing::before {
-    animation-duration: 1.2s;
+.small-shield-border.state-merged .block-tl,
+.small-shield-border.state-merged .block-br {
+    transform: translate(0, 0) scale(1.06);
 }
 
-@keyframes saniaBorderSweep {
-    to { transform: rotate(360deg); }
+/* State 2: Membelah Keluar & Membuka di Atas Card Besar */
+.small-shield-border.state-opening {
+    opacity: 0;
+    transform: scale(1.1);
 }
 
-.sania-input-inner {
+.small-shield-border.state-opening .block-tl { transform: translate(-86px, -86px) scale(0.85); opacity: 0; }
+.small-shield-border.state-opening .block-br { transform: translate(86px, 86px) scale(0.85); opacity: 0; }
+
+/* Animasi Input Fokus (Saat Mengisi Email & Password) */
+.st-input-wrap {
     position: relative;
-    z-index: 1;
-    border-radius: calc(0.75rem - 1px);
-    background-color: rgba(15, 23, 42, 0.76);
+    transition: transform 0.25s ease;
 }
 
-.sania-input-icon {
-    transition: color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+.st-input-wrap:focus-within {
+    transform: translateY(-1px);
 }
 
-.sania-input-shell:focus-within .sania-input-icon {
+.st-input-wrap input[type="email"],
+.st-input-wrap input[type="password"],
+.st-input-wrap input[type="text"],
+.big-card-inner input[type="email"],
+.big-card-inner input[type="password"],
+.big-card-inner input[type="text"] {
+    background-color: rgba(15, 23, 42, 0.72) !important;
+    border: 1px solid rgba(59, 130, 246, 0.32) !important;
+    color: #FFFFFF !important;
+    border-radius: 0.75rem;
+    caret-color: #3B82F6;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.big-card-inner input::placeholder {
+    color: rgba(148, 163, 184, 0.72) !important;
+}
+
+.st-input-wrap:focus-within input,
+.big-card-inner input:focus {
+    border-color: #3B82F6 !important;
+    background-color: rgba(16, 26, 54, 0.90) !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22), 0 0 20px rgba(37, 99, 235, 0.35) !important;
+}
+
+.st-input-wrap:focus-within .st-input-icon {
     color: #3B82F6;
-    transform: scale(1.15);
-    filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.65));
+    transform: scale(1.14);
 }
 
-.sania-field-label {
-    color: #CBD5E1;
+.st-input-icon {
     transition: color 0.22s ease, transform 0.22s ease;
 }
 
-.sania-field-group:focus-within .sania-field-label {
-    color: #FFFFFF;
-}
-
-.sania-glass-chamfer-face input[type="email"],
-.sania-glass-chamfer-face input[type="password"],
-.sania-glass-chamfer-face input[type="text"] {
-    background-color: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    color: #FFFFFF !important;
-    caret-color: #3B82F6;
-}
-
-.sania-glass-chamfer-face input::placeholder {
-    color: rgba(148, 163, 184, 0.72) !important;
-    transition: transform 0.22s ease, color 0.22s ease;
-}
-
-.sania-glass-chamfer-face input:focus::placeholder {
-    color: rgba(203, 213, 225, 0.85) !important;
-    transform: translateX(3px);
-}
-
-.sania-glass-chamfer-face input:-webkit-autofill,
-.sania-glass-chamfer-face input:-webkit-autofill:hover,
-.sania-glass-chamfer-face input:-webkit-autofill:focus,
-.sania-glass-chamfer-face input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px #111b36 inset !important;
+.big-card-inner input:-webkit-autofill,
+.big-card-inner input:-webkit-autofill:hover,
+.big-card-inner input:-webkit-autofill:focus,
+.big-card-inner input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
     -webkit-text-fill-color: #FFFFFF !important;
-    border: 0 !important;
+    border: 1px solid rgba(59, 130, 246, 0.45) !important;
     transition: background-color 9999s ease-in-out 0s;
 }
 
-.sania-glass-chamfer-face input[type="checkbox"] {
-    background-color: rgba(15, 23, 42, 0.72) !important;
+.big-card-inner input[type="checkbox"] {
+    background-color: rgba(15, 23, 42, 0.78) !important;
     border-color: rgba(59, 130, 246, 0.45) !important;
 }
 
-.sania-glass-chamfer-face h1,
-.sania-glass-chamfer-face h2 {
+.big-card-inner h1,
+.big-card-inner h2 {
     color: #FFFFFF !important;
 }
 
-.sania-glass-chamfer-face label,
-.sania-glass-chamfer-face .text-slate-600 {
+.big-card-inner label,
+.big-card-inner .text-slate-600 {
     color: #CBD5E1 !important;
 }
 
-.sania-glass-chamfer-face .text-slate-500 {
+.big-card-inner .text-slate-500 {
     color: #94A3B8 !important;
 }
 
-.sania-glass-chamfer-face a.text-royal {
+.big-card-inner a.text-royal {
     color: #3B82F6 !important;
-}
-
-.sania-glass-chamfer-face :not(.sania-input-inner) > input[type="email"],
-.sania-glass-chamfer-face :not(.sania-input-inner) > input[type="password"],
-.sania-glass-chamfer-face :not(.sania-input-inner) > input[type="text"] {
-    background-color: rgba(15, 23, 42, 0.72) !important;
-    border: 1px solid rgba(59, 130, 246, 0.35) !important;
-    border-radius: 0.75rem !important;
-    padding: 0.625rem 0.875rem !important;
-}
-
-/* Emerald shimmer pulse on the Chamfered Mid-Flip SaniaTrace Seal */
-.sania-seal-pulse {
-    animation: saniaSealGlow 1.8s ease-in-out infinite;
-}
-
-@keyframes saniaSealGlow {
-    0%, 100% { filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.45)); transform: scale(1); }
-    50% { filter: drop-shadow(0 0 24px rgba(16, 185, 129, 0.55)); transform: scale(1.03); }
 }
