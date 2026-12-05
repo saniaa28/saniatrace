@@ -120,6 +120,10 @@
     color: #FFFFFF !important;
 }
 
+.glass-main-sheet nav[aria-label="Pagination Navigation"] p {
+    color: rgba(226, 232, 248, 0.92) !important;
+}
+
 /* Misty Frosted Periwinkle Cards Inside Workspace (#C7D1EC / #B7BDD7 / #BFCEEB) */
 .glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) {
     background: linear-gradient(155deg, rgba(212, 222, 245, 0.78) 0%, rgba(190, 200, 228, 0.72) 100%) !important;

@@ -254,11 +254,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="glass-main-sheet rounded-3xl p-8 sm:p-12">
             <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-xs font-bold uppercase tracking-wider text-royal">Enterprise Capabilities</span>
-                <h2 class="mt-2 font-heading font-extrabold text-3xl sm:text-4xl text-midnight tracking-tight">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Enterprise Capabilities</span>
+                <h2 class="mt-2 font-heading font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
                     Engineered for International Logistics
                 </h2>
-                <p class="mt-4 text-slate-600 text-sm sm:text-base">
+                <p class="mt-4 text-slate-200 text-sm sm:text-base">
                     SaniaTrace delivers end-to-end maritime vessel visibility, deterministic milestone automation, and operational SLA adherence across oceans and ports.
                 </p>
             </div>
@@ -325,11 +325,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="glass-main-sheet rounded-3xl p-8 sm:p-12">
             <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-xs font-bold uppercase tracking-wider text-royal">Deterministic Process</span>
-                <h2 class="mt-2 font-heading font-extrabold text-3xl sm:text-4xl text-midnight tracking-tight">
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Deterministic Process</span>
+                <h2 class="mt-2 font-heading font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
                     How Shipment Lifecycle Tracking Works
                 </h2>
-                <p class="mt-4 text-slate-600 text-sm">
+                <p class="mt-4 text-slate-200 text-sm">
                     Every consignment moves through 5 rigorous operational checkpoints governed by server-side policy validation.
                 </p>
             </div>
