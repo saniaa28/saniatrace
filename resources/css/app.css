@@ -191,3 +191,43 @@
         0 14px 34px -12px rgba(7, 10, 38, 0.28),
         inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
+
+/* High-Contrast Typography on Light Frosted Periwinkle Glass Cards (All Pages) */
+.glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-slate-400:not([class*="bg-slate-9"]),
+.glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-gray-400:not([class*="bg-slate-9"]),
+.glass-auth-card .text-slate-400,
+.glass-auth-card .text-gray-400,
+.glass-surface-light .text-slate-400,
+.glass-surface-light .text-gray-400 {
+    color: #334155 !important; /* Slate 700 - high readability on frosted lavender glass */
+}
+
+.glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-slate-500:not([class*="bg-slate-9"]),
+.glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-gray-500:not([class*="bg-slate-9"]),
+.glass-auth-card .text-slate-500,
+.glass-auth-card .text-gray-500,
+.glass-surface-light .text-slate-500,
+.glass-surface-light .text-gray-500 {
+    color: #1E293B !important; /* Slate 800 */
+}
+
+.glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-slate-600:not([class*="bg-slate-9"]),
+.glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-gray-600:not([class*="bg-slate-9"]),
+.glass-auth-card .text-slate-600,
+.glass-auth-card .text-gray-600,
+.glass-surface-light .text-slate-600,
+.glass-surface-light .text-gray-600 {
+    color: #0F172A !important; /* Slate 900 */
+}
+
+.glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-slate-300:not([class*="bg-slate-9"]) {
+    color: #475569 !important; /* Slate 600 for empty-state icons */
+}
+
+.glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-warning-amber {
+    color: #B45309 !important; /* Richer Amber 700 for crisp contrast on periwinkle glass */
+}
+
+.glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-sage-green {
+    color: #047857 !important; /* Richer Emerald 700 for crisp contrast */
+}
