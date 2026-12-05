@@ -192,14 +192,14 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-/* High-Contrast Typography on Light Frosted Periwinkle Glass Cards (All Pages) */
+/* Theme-Matched Navy Typography on Light Frosted Periwinkle Glass Cards (All Pages) */
 .glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-slate-400:not([class*="bg-slate-9"]),
 .glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-gray-400:not([class*="bg-slate-9"]),
 .glass-auth-card .text-slate-400,
 .glass-auth-card .text-gray-400,
 .glass-surface-light .text-slate-400,
 .glass-surface-light .text-gray-400 {
-    color: #334155 !important; /* Slate 700 - high readability on frosted lavender glass */
+    color: #3B4D8A !important; /* Medium Indigo-Navy: legible & distinct from black */
 }
 
 .glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-slate-500:not([class*="bg-slate-9"]),
@@ -208,7 +208,7 @@
 .glass-auth-card .text-gray-500,
 .glass-surface-light .text-slate-500,
 .glass-surface-light .text-gray-500 {
-    color: #1E293B !important; /* Slate 800 */
+    color: #2B3D78 !important; /* Rich Royal-Navy */
 }
 
 .glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-slate-600:not([class*="bg-slate-9"]),
@@ -217,11 +217,11 @@
 .glass-auth-card .text-gray-600,
 .glass-surface-light .text-slate-600,
 .glass-surface-light .text-gray-600 {
-    color: #0F172A !important; /* Slate 900 */
+    color: #1E2F66 !important; /* Deep Indigo-Navy */
 }
 
 .glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-slate-300:not([class*="bg-slate-9"]) {
-    color: #475569 !important; /* Slate 600 for empty-state icons */
+    color: #4A5D9E !important; /* Soft Navy-Blue for empty-state icons */
 }
 
 .glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):not(.glass-dark-card) .text-warning-amber {
