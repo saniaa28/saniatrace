@@ -1,3 +1,5 @@
+@props(['frameless' => false])
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full glass-auth-canvas">
 <head>
@@ -15,30 +17,37 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen glass-auth-canvas flex flex-col justify-center items-center py-10 px-4 sm:px-6 lg:px-8 font-sans text-slate-100 antialiased selection:bg-sky-500 selection:text-white overflow-x-hidden">
-    <div class="w-full max-w-md space-y-6 relative z-10">
-        <!-- Logo Header Centered (Light on Cosmic Glass Canvas) -->
-        <div class="text-center">
+<body class="min-h-screen glass-auth-canvas flex flex-col justify-center items-center py-12 px-4 sm:px-6 lg:px-8 font-sans text-slate-100 antialiased selection:bg-sky-500 selection:text-white overflow-x-hidden">
+    <div class="w-full max-w-[460px] flex flex-col items-center relative z-10">
+        <!-- Logo Header Centered (Safely Above Stage Planes) -->
+        <div class="text-center mb-10 sm:mb-12 relative z-30">
             <a href="{{ route('home') }}" class="inline-block transition hover:opacity-90">
                 <x-application-logo variant="full" theme="light" class="h-10 w-auto mx-auto" />
             </a>
         </div>
 
-        <!-- 3D Glassy Auth Stage with Rotating Floating Glass Planes Behind Card -->
-        <div id="glass-v3-stage" class="glass-v3-stage relative">
-            <!-- Rotating Translucent Glass Plane 1 (Top-Left / Bottom-Right Tilt) -->
-            <div aria-hidden="true" class="glass-v3-plane-1 pointer-events-none absolute -inset-3 sm:-inset-4 rounded-[2rem] -z-10"></div>
-            <!-- Rotating Translucent Glass Plane 2 (Counter Tilt) -->
-            <div aria-hidden="true" class="glass-v3-plane-2 pointer-events-none absolute -inset-2 sm:-inset-3 rounded-[2rem] -z-10"></div>
+        <!-- 3D Glassy Auth Stage with Kinetic Glowing Planes Behind Card -->
+        <div id="glass-v3-stage" class="w-full glass-v3-stage entrance-ready relative z-10">
+            <!-- Soft Radial Cyan Glow Behind Card -->
+            <div aria-hidden="true" class="glass-v3-aura pointer-events-none absolute -inset-6 rounded-full -z-20 opacity-75"></div>
 
-            <!-- Main Dark Glassy V3 Card -->
-            <div id="glass-v3-card" class="glass-v3-card entrance-ready p-8 sm:p-10 rounded-3xl">
+            <!-- Rotating Translucent Glass Plane 1 -->
+            <div aria-hidden="true" class="glass-v3-plane-1 pointer-events-none absolute -inset-1.5 sm:-inset-2.5 rounded-[1.85rem] -z-10"></div>
+
+            <!-- Rotating Translucent Glass Plane 2 -->
+            <div aria-hidden="true" class="glass-v3-plane-2 pointer-events-none absolute -inset-1 sm:-inset-1.5 rounded-[1.85rem] -z-10"></div>
+
+            @if ($frameless)
                 {{ $slot }}
-            </div>
+            @else
+                <div class="glass-v3-face glass-v3-face-front p-8 sm:p-10 rounded-3xl">
+                    {{ $slot }}
+                </div>
+            @endif
         </div>
 
-        <!-- Return to Home Navigation -->
-        <div class="text-center text-xs text-slate-400 pt-2">
+        <!-- Return to Home Navigation (Safely Below Stage Planes) -->
+        <div class="text-center text-xs text-slate-400 mt-10 sm:mt-12 relative z-30">
             <a href="{{ route('home') }}" class="text-sky-300 hover:text-white hover:underline font-medium inline-flex items-center gap-1.5 transition">
                 &larr; Return to Live Tracking
             </a>
