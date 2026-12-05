@@ -26,7 +26,7 @@
         <!-- Top Metric KPI Cards -->
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
             <!-- Total Shipments -->
-            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-card">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Total Volume</span>
                 <div class="mt-1 flex items-baseline justify-between">
                     <span class="text-2xl font-extrabold font-mono text-midnight tabular-nums">{{ $totalShipments }}</span>
@@ -35,7 +35,7 @@
             </div>
 
             <!-- In Transit -->
-            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-card">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200">
                 <div class="flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-royal"></span>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-royal">In Transit</span>
@@ -47,7 +47,7 @@
             </div>
 
             <!-- Delivered -->
-            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-card">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200">
                 <div class="flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-sage-green"></span>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-sage-green">Delivered</span>
@@ -59,7 +59,7 @@
             </div>
 
             <!-- Delayed Alerts -->
-            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-card">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200">
                 <div class="flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-warning-amber"></span>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-warning-amber">Delayed</span>
@@ -71,7 +71,7 @@
             </div>
 
             <!-- Open Exceptions -->
-            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-card">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200">
                 <div class="flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-coral-red"></span>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-coral-red">Incidents</span>
@@ -83,7 +83,7 @@
             </div>
 
             <!-- Group Scenario Primary KPI -->
-            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-card">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200">
                 <div class="flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-royal"></span>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-royal">On-Time SLA</span>
@@ -96,9 +96,9 @@
         </div>
 
         <!-- Scenario Information Banner -->
-        <div class="bg-gradient-to-r from-midnight to-slate-900 rounded-xl p-4 text-white shadow-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+        <div class="bg-gradient-to-r from-midnight/95 to-slate-900/90 backdrop-blur-xl rounded-2xl p-4 text-white border border-white/20 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
             <div class="flex items-center gap-3">
-                <span class="p-2 rounded-lg bg-white/10 text-royal-300">
+                <span class="p-2 rounded-xl bg-white/10 border border-white/15 text-royal-300">
                     <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
@@ -112,7 +112,7 @@
                     </span>
                 </div>
             </div>
-            <a href="{{ route('global-map.index') }}" class="px-3 py-1.5 rounded-lg bg-royal hover:bg-blue-600 text-white font-semibold text-xs transition shadow-xs shrink-0">
+            <a href="{{ route('global-map.index') }}" class="px-3.5 py-1.5 rounded-xl bg-royal/90 hover:bg-blue-500 border border-white/20 text-white font-semibold text-xs transition shadow-sm shrink-0">
                 Live Fleet Map &rarr;
             </a>
         </div>
@@ -120,7 +120,7 @@
         <!-- Maritime Sea Freight Breakdown Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <!-- Total Ocean Vessels -->
-            <div class="bg-gradient-to-br from-indigo-900 via-midnight to-slate-900 rounded-xl p-4 text-white border border-indigo-800/40 shadow-card flex items-center justify-between">
+            <div class="bg-gradient-to-br from-indigo-900/90 via-midnight/90 to-slate-900/90 backdrop-blur-xl rounded-2xl p-4 text-white border border-white/20 shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
                 <div>
                     <div class="flex items-center gap-1.5 text-indigo-300 text-[11px] font-bold uppercase tracking-wider">
                         <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
@@ -131,13 +131,13 @@
                     </div>
                     <p class="text-[11px] text-slate-300 mt-1">Armada Kapal Kontainer FCL / LCL</p>
                 </div>
-                <a href="{{ route('shipments.index') }}" class="px-3 py-1.5 rounded-lg bg-indigo-600/40 hover:bg-indigo-600 text-white text-xs font-semibold border border-indigo-400/30 transition">
+                <a href="{{ route('shipments.index') }}" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-indigo-500/80 text-white text-xs font-semibold border border-white/20 transition">
                     Semua Kapal &rarr;
                 </a>
             </div>
 
             <!-- International Deep-Sea Corridor -->
-            <div class="bg-gradient-to-br from-sky-900 via-slate-900 to-midnight rounded-xl p-4 text-white border border-sky-800/40 shadow-card flex items-center justify-between">
+            <div class="bg-gradient-to-br from-sky-900/90 via-slate-900/90 to-midnight/90 backdrop-blur-xl rounded-2xl p-4 text-white border border-white/20 shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
                 <div>
                     <div class="flex items-center gap-1.5 text-sky-300 text-[11px] font-bold uppercase tracking-wider">
                         <span class="w-2 h-2 rounded-full bg-sky-400"></span>
@@ -148,13 +148,13 @@
                     </div>
                     <p class="text-[11px] text-slate-300 mt-1">Koridor Asia Tenggara &harr; Eropa</p>
                 </div>
-                <a href="{{ route('shipments.index', ['corridor' => 'international']) }}" class="px-3 py-1.5 rounded-lg bg-sky-600/40 hover:bg-sky-600 text-white text-xs font-semibold border border-sky-400/30 transition">
+                <a href="{{ route('shipments.index', ['corridor' => 'international']) }}" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-sky-500/80 text-white text-xs font-semibold border border-white/20 transition">
                     Filter Global &rarr;
                 </a>
             </div>
 
             <!-- Domestic Nusantara Sea Freight -->
-            <div class="bg-gradient-to-br from-teal-900 via-slate-900 to-midnight rounded-xl p-4 text-white border border-teal-800/40 shadow-card flex items-center justify-between">
+            <div class="bg-gradient-to-br from-teal-900/90 via-slate-900/90 to-midnight/90 backdrop-blur-xl rounded-2xl p-4 text-white border border-white/20 shadow-lg hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-between">
                 <div>
                     <div class="flex items-center gap-1.5 text-teal-300 text-[11px] font-bold uppercase tracking-wider">
                         <span class="w-2 h-2 rounded-full bg-teal-400"></span>
@@ -165,7 +165,7 @@
                     </div>
                     <p class="text-[11px] text-slate-300 mt-1">Jalur Pelabuhan Antar-Pulau ID</p>
                 </div>
-                <a href="{{ route('shipments.index', ['corridor' => 'domestic']) }}" class="px-3 py-1.5 rounded-lg bg-teal-600/40 hover:bg-teal-600 text-white text-xs font-semibold border border-teal-400/30 transition">
+                <a href="{{ route('shipments.index', ['corridor' => 'domestic']) }}" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-teal-500/80 text-white text-xs font-semibold border border-white/20 transition">
                     Filter Domestik &rarr;
                 </a>
             </div>

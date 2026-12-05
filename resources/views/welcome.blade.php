@@ -13,10 +13,10 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-cloud-white text-dark-text antialiased selection:bg-royal selection:text-white">
+<body class="min-h-screen glass-canvas text-dark-text antialiased selection:bg-royal selection:text-white">
 
     <!-- Top Announcement Bar -->
-    <div class="bg-midnight text-slate-300 text-xs py-2 px-4 border-b border-midnight-800">
+    <div class="bg-slate-950/60 backdrop-blur-md text-slate-300 text-xs py-2 px-4 border-b border-white/10">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1">
             <div class="flex items-center gap-2">
                 <span class="inline-block w-2 h-2 rounded-full bg-sage-green animate-pulse"></span>
@@ -29,49 +29,49 @@
         </div>
     </div>
 
-    <!-- Navigation Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <!-- Navigation Header (Frosted Dark Glass) -->
+    <header class="sticky top-0 z-40 bg-slate-950/65 backdrop-blur-xl border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
             <a href="{{ route('home') }}" class="flex items-center">
-                <x-application-logo variant="full" theme="dark" class="h-9 w-auto" />
+                <x-application-logo variant="full" theme="light" class="h-9 w-auto" />
             </a>
 
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-                <a href="#live-track" class="hover:text-royal transition">Live Track</a>
-                <a href="#capabilities" class="hover:text-royal transition">Capabilities</a>
-                <a href="#how-it-works" class="hover:text-royal transition">Tracking Process</a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#live-track" class="hover:text-white transition">Live Track</a>
+                <a href="#capabilities" class="hover:text-white transition">Capabilities</a>
+                <a href="#how-it-works" class="hover:text-white transition">Tracking Process</a>
             </nav>
 
             <div class="flex items-center gap-2 sm:gap-3">
                 @if (Route::has('login'))
                     @auth
-                        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                            <span class="text-slate-500 text-[11px]">User:</span>
-                            <span class="font-bold text-midnight font-mono">{{ Auth::user()->name }}</span>
-                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase font-mono {{ Auth::user()->role === 'ADMIN' ? 'bg-royal text-white' : (Auth::user()->role === 'OPERATOR' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-700') }}">
+                        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-white/10 border border-white/15 rounded-xl text-xs">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span class="text-slate-300 text-[11px]">User:</span>
+                            <span class="font-bold text-white font-mono">{{ Auth::user()->name }}</span>
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase font-mono {{ Auth::user()->role === 'ADMIN' ? 'bg-royal text-white' : (Auth::user()->role === 'OPERATOR' ? 'bg-amber-400/20 text-amber-200 border border-amber-400/30' : 'bg-white/15 text-slate-200') }}">
                                 {{ Auth::user()->role }}
                             </span>
                         </div>
 
-                        <a href="{{ url('/dashboard') }}" class="inline-flex items-center gap-1 px-4 py-2 bg-midnight text-white text-xs font-semibold rounded-lg hover:bg-slate-800 transition shadow-sm">
+                        <a href="{{ url('/dashboard') }}" class="inline-flex items-center gap-1 px-4 py-2 bg-royal hover:bg-blue-500 text-white text-xs font-semibold rounded-xl transition shadow-sm border border-white/20">
                             <span>Dashboard</span>
                             <span>&rarr;</span>
                         </a>
 
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
-                            <button type="submit" class="inline-flex items-center px-3 py-2 border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-200 hover:bg-red-50 text-xs font-semibold rounded-lg transition" title="Log Out / Ganti Akun">
+                            <button type="submit" class="inline-flex items-center px-3 py-2 border border-white/15 bg-white/10 text-slate-200 hover:text-red-300 hover:border-red-400/40 hover:bg-red-500/20 text-xs font-semibold rounded-xl transition" title="Log Out / Ganti Akun">
                                 Log Out
                             </button>
                         </form>
                     @else
-                        <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-royal text-white text-xs font-semibold rounded-lg hover:bg-royal-700 transition shadow-sm">
+                        <a href="{{ route('login') }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-royal text-white text-xs font-semibold rounded-xl hover:bg-blue-500 transition shadow-sm border border-white/20">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
                             <span>Sign In / Login</span>
                         </a>
                         @if (Route::has('register'))
-                            <a href="{{ route('register') }}" class="hidden sm:inline-flex items-center px-4 py-2 border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg hover:bg-slate-50 transition">
+                            <a href="{{ route('register') }}" class="hidden sm:inline-flex items-center px-4 py-2 border border-white/20 bg-white/10 text-slate-200 text-xs font-semibold rounded-xl hover:bg-white/20 hover:text-white transition">
                                 Register
                             </a>
                         @endif
@@ -82,26 +82,26 @@
     </header>
 
     <!-- Hero & Live Tracking Section -->
-    <section id="live-track" class="relative overflow-hidden bg-gradient-to-b from-white via-cloud-white to-cloud-white py-16 lg:py-24 border-b border-slate-200">
+    <section id="live-track" class="relative overflow-hidden py-16 lg:py-24">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-royal-50 border border-royal-100 text-royal text-xs font-semibold mb-6">
-                <span class="w-1.5 h-1.5 rounded-full bg-royal"></span>
-                Global Freight Visibility Engine
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-sky-300 text-xs font-semibold mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+                Global Maritime Vessel Visibility Engine
             </div>
 
-            <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl text-midnight tracking-tight leading-tight">
+            <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-tight drop-shadow-sm">
                 Track Your Cargo, Anywhere, Anytime.
             </h1>
 
-            <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                <strong class="text-midnight font-semibold">Your Cargo Journey, Connected.</strong>
+            <p class="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                <strong class="text-white font-semibold">Your Cargo Journey, Connected.</strong>
                 Enterprise-grade shipment visibility, real-time milestone tracking, deterministic ETA intelligence, and proactive exception management.
             </p>
 
-            <!-- Search Tracking Bar -->
+            <!-- Search Tracking Bar (Frosted Glass) -->
             <div class="mt-10 max-w-2xl mx-auto">
-                <form action="{{ url('/#track-result') }}" method="GET" class="bg-white p-2 rounded-xl shadow-lg border border-slate-200 flex flex-col sm:flex-row gap-2">
+                <form action="{{ url('/#track-result') }}" method="GET" class="glass-auth-card p-2 rounded-2xl flex flex-col sm:flex-row gap-2">
                     <div class="relative flex-1">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -116,25 +116,25 @@
                                required
                                class="w-full pl-11 pr-4 py-3 bg-transparent text-sm font-mono text-midnight placeholder-slate-400 focus:outline-none focus:ring-0 border-0" />
                     </div>
-                    <button type="submit" class="inline-flex items-center justify-center px-6 py-3 bg-royal hover:bg-royal-700 text-white font-semibold text-sm rounded-lg transition shadow-sm">
+                    <button type="submit" class="inline-flex items-center justify-center px-6 py-3 bg-royal hover:bg-blue-600 text-white font-semibold text-sm rounded-xl transition shadow-md">
                         Track Shipment
                     </button>
                 </form>
 
                 <!-- Portal Access Bar -->
-                <div class="mt-5 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500">
-                    <span>Portal Akses & Manajemen:</span>
+                <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-300">
+                    <span>Portal Akses &amp; Manajemen:</span>
                     @auth
-                        <span class="inline-flex items-center gap-1.5 font-medium text-slate-700 bg-white px-2.5 py-1 rounded-md border border-slate-200 shadow-xs">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span class="inline-flex items-center gap-1.5 font-medium text-white bg-white/10 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/15">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                             <span>Sedang login sebagai <strong>{{ Auth::user()->name }}</strong> ({{ Auth::user()->role }})</span>
                         </span>
-                        <a href="{{ url('/dashboard') }}" class="font-bold text-royal hover:underline inline-flex items-center gap-0.5">
+                        <a href="{{ url('/dashboard') }}" class="font-bold text-sky-300 hover:text-white hover:underline inline-flex items-center gap-0.5">
                             Buka Dashboard &rarr;
                         </a>
                     @else
-                        <a href="{{ route('login') }}" class="font-bold text-royal hover:underline inline-flex items-center gap-1 bg-white px-2.5 py-1 rounded-md border border-slate-200 shadow-xs">
-                            <svg class="w-3.5 h-3.5 text-royal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                        <a href="{{ route('login') }}" class="font-bold text-white hover:bg-white/20 inline-flex items-center gap-1 bg-white/10 backdrop-blur-md px-3 py-1 rounded-lg border border-white/20 transition">
+                            <svg class="w-3.5 h-3.5 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
                             <span>Masuk ke Halaman Login &rarr;</span>
                         </a>
                     @endauth
@@ -145,7 +145,7 @@
             <div id="track-result" class="mt-12 text-left">
                 @if ($hasSearched)
                     @if ($trackedShipment)
-                        <div class="bg-white rounded-xl shadow-lg border border-slate-200 p-6 sm:p-8">
+                        <div class="glass-auth-card rounded-3xl p-6 sm:p-8">
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 border-b border-slate-100 gap-4">
                                 <div>
                                     <div class="flex flex-wrap items-center gap-3">
@@ -231,15 +231,15 @@
                             </div>
                         </div>
                     @else
-                        <div class="bg-white rounded-xl shadow-md border border-slate-200 p-8 text-center max-w-xl mx-auto">
+                        <div class="glass-auth-card rounded-3xl p-8 text-center max-w-xl mx-auto">
                             <div class="w-12 h-12 rounded-full bg-red-50 text-coral-red flex items-center justify-center mx-auto mb-3">
                                 <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                                 </svg>
                             </div>
                             <h3 class="text-base font-bold text-midnight">Shipment Not Found</h3>
-                            <p class="text-xs text-slate-500 mt-1">
-                                No record found matching shipment number <span class="font-mono font-semibold text-midnight">{{ $trackingNumber }}</span>. Please verify your reference or try one of the demo samples above.
+                            <p class="text-xs text-slate-600 mt-1">
+                                No record found matching shipment number <span class="font-mono font-semibold text-midnight">{{ $trackingNumber }}</span>. Please verify your vessel container reference number.
                             </p>
                         </div>
                     @endif
@@ -249,10 +249,11 @@
         </div>
     </section>
 
-    <!-- Platform Capabilities Section -->
-    <section id="capabilities" class="py-20 bg-white border-b border-slate-200">
+    <!-- Platform Capabilities Section (Frosted Glass Sheet) -->
+    <section id="capabilities" class="py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
+            <div class="glass-main-sheet rounded-3xl p-8 sm:p-12">
+            <div class="text-center max-w-3xl mx-auto mb-12">
                 <span class="text-xs font-bold uppercase tracking-wider text-royal">Enterprise Capabilities</span>
                 <h2 class="mt-2 font-heading font-extrabold text-3xl sm:text-4xl text-midnight tracking-tight">
                     Engineered for International Logistics
@@ -262,9 +263,9 @@
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Card 1 -->
-                <div class="bg-cloud-white p-6 rounded-xl border border-slate-200 shadow-card hover:shadow-card-hover transition">
+                <div class="glass-surface-light p-6 rounded-2xl hover:-translate-y-0.5 transition-all duration-200">
                     <div class="w-10 h-10 rounded-lg bg-royal-100 text-royal flex items-center justify-center mb-4">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
@@ -277,7 +278,7 @@
                 </div>
 
                 <!-- Card 2 -->
-                <div class="bg-cloud-white p-6 rounded-xl border border-slate-200 shadow-card hover:shadow-card-hover transition">
+                <div class="glass-surface-light p-6 rounded-2xl hover:-translate-y-0.5 transition-all duration-200">
                     <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -290,20 +291,20 @@
                 </div>
 
                 <!-- Card 3 -->
-                <div class="bg-cloud-white p-6 rounded-xl border border-slate-200 shadow-card hover:shadow-card-hover transition">
+                <div class="glass-surface-light p-6 rounded-2xl hover:-translate-y-0.5 transition-all duration-200">
                     <div class="w-10 h-10 rounded-lg bg-amber-100 text-warning-amber flex items-center justify-center mb-4">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
                     </div>
-                    <h3 class="font-heading font-bold text-lg text-midnight">ETA & Delay Intelligence</h3>
+                    <h3 class="font-heading font-bold text-lg text-midnight">ETA &amp; Delay Intelligence</h3>
                     <p class="mt-2 text-xs text-slate-600 leading-relaxed">
                         Configurable delay threshold detection (default {{ config('cargotrace.delay_threshold_hours') }}h) automatically flags delayed consignments and notifies consignees.
                     </p>
                 </div>
 
                 <!-- Card 4 -->
-                <div class="bg-cloud-white p-6 rounded-xl border border-slate-200 shadow-card hover:shadow-card-hover transition">
+                <div class="glass-surface-light p-6 rounded-2xl hover:-translate-y-0.5 transition-all duration-200">
                     <div class="w-10 h-10 rounded-lg bg-red-100 text-coral-red flex items-center justify-center mb-4">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
@@ -315,13 +316,15 @@
                     </p>
                 </div>
             </div>
+            </div>
         </div>
     </section>
 
     <!-- How Tracking Works Section -->
-    <section id="how-it-works" class="py-20 bg-cloud-white border-b border-slate-200">
+    <section id="how-it-works" class="pb-20 pt-4">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
+            <div class="glass-main-sheet rounded-3xl p-8 sm:p-12">
+            <div class="text-center max-w-3xl mx-auto mb-12">
                 <span class="text-xs font-bold uppercase tracking-wider text-royal">Deterministic Process</span>
                 <h2 class="mt-2 font-heading font-extrabold text-3xl sm:text-4xl text-midnight tracking-tight">
                     How Shipment Lifecycle Tracking Works
@@ -333,7 +336,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-5 gap-4 relative">
                 <!-- Step 1 -->
-                <div class="bg-white p-5 rounded-xl border border-slate-200 text-center relative">
+                <div class="glass-surface-light p-5 rounded-2xl text-center relative hover:-translate-y-0.5 transition-all duration-200">
                     <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center mx-auto mb-3">1</div>
                     <span class="text-xs font-bold font-mono uppercase px-2 py-0.5 rounded bg-gray-100 text-gray-800">CREATED</span>
                     <h4 class="font-heading font-bold text-sm text-midnight mt-3">Manifest Logged</h4>
@@ -341,7 +344,7 @@
                 </div>
 
                 <!-- Step 2 -->
-                <div class="bg-white p-5 rounded-xl border border-slate-200 text-center relative">
+                <div class="glass-surface-light p-5 rounded-2xl text-center relative hover:-translate-y-0.5 transition-all duration-200">
                     <div class="w-8 h-8 rounded-full bg-indigo-50 text-royal font-bold text-xs flex items-center justify-center mx-auto mb-3">2</div>
                     <span class="text-xs font-bold font-mono uppercase px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">BOOKED</span>
                     <h4 class="font-heading font-bold text-sm text-midnight mt-3">Carrier Allocated</h4>
@@ -349,7 +352,7 @@
                 </div>
 
                 <!-- Step 3 -->
-                <div class="bg-white p-5 rounded-xl border border-slate-200 text-center relative">
+                <div class="glass-surface-light p-5 rounded-2xl text-center relative hover:-translate-y-0.5 transition-all duration-200">
                     <div class="w-8 h-8 rounded-full bg-cyan-50 text-cyan-700 font-bold text-xs flex items-center justify-center mx-auto mb-3">3</div>
                     <span class="text-xs font-bold font-mono uppercase px-2 py-0.5 rounded bg-cyan-100 text-cyan-800">PICKED_UP</span>
                     <h4 class="font-heading font-bold text-sm text-midnight mt-3">Origin Gated-In</h4>
@@ -357,7 +360,7 @@
                 </div>
 
                 <!-- Step 4 -->
-                <div class="bg-white p-5 rounded-xl border border-slate-200 text-center relative">
+                <div class="glass-surface-light p-5 rounded-2xl text-center relative hover:-translate-y-0.5 transition-all duration-200">
                     <div class="w-8 h-8 rounded-full bg-amber-50 text-warning-amber font-bold text-xs flex items-center justify-center mx-auto mb-3">4</div>
                     <span class="text-xs font-bold font-mono uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">IN_TRANSIT</span>
                     <h4 class="font-heading font-bold text-sm text-midnight mt-3">En Route</h4>
@@ -365,18 +368,19 @@
                 </div>
 
                 <!-- Step 5 -->
-                <div class="bg-white p-5 rounded-xl border border-slate-200 text-center relative">
+                <div class="glass-surface-light p-5 rounded-2xl text-center relative hover:-translate-y-0.5 transition-all duration-200">
                     <div class="w-8 h-8 rounded-full bg-emerald-50 text-sage-green font-bold text-xs flex items-center justify-center mx-auto mb-3">5</div>
                     <span class="text-xs font-bold font-mono uppercase px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">DELIVERED</span>
                     <h4 class="font-heading font-bold text-sm text-midnight mt-3">Consignee POD</h4>
-                    <p class="text-[11px] text-slate-500 mt-1">Final terminal discharge & customs release confirmed.</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Final terminal discharge &amp; customs release confirmed.</p>
                 </div>
+            </div>
             </div>
         </div>
     </section>
 
-    <!-- Professional Midnight Navy Footer -->
-    <footer class="bg-midnight text-slate-400 py-12 border-t border-midnight-800">
+    <!-- Frosted Dark Glass Footer -->
+    <footer class="bg-slate-950/70 backdrop-blur-xl text-slate-400 py-12 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 pb-8 border-b border-midnight-800">
                 <div class="md:col-span-2 space-y-3">

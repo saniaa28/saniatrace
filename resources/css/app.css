@@ -6,7 +6,7 @@
     html {
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         color: #1E293B;
-        background-color: #F8FAFC;
+        background-color: #070C1E;
     }
 
     h1, h2, h3, h4, h5, h6 {
@@ -17,4 +17,106 @@
 
 .tabular-nums {
     font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   SaniaTrace Glassmorphism V20 Theme
+   ========================================================================== */
+
+.glass-canvas {
+    background-color: #070C1E;
+    background-image:
+        radial-gradient(900px circle at 15% -5%, rgba(59, 130, 246, 0.30), transparent 58%),
+        radial-gradient(750px circle at 88% 8%, rgba(99, 102, 241, 0.28), transparent 55%),
+        radial-gradient(850px circle at 50% 105%, rgba(30, 64, 175, 0.24), transparent 60%),
+        linear-gradient(145deg, #070C1E 0%, #0C1430 48%, #101E44 100%);
+    background-attachment: fixed;
+}
+
+.glass-sidebar {
+    background: linear-gradient(180deg, rgba(14, 23, 54, 0.78) 0%, rgba(10, 17, 40, 0.86) 100%);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 24px 55px -12px rgba(2, 6, 23, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.glass-topbar {
+    background: rgba(16, 26, 62, 0.68);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        0 14px 36px -10px rgba(2, 6, 23, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.glass-nav-active {
+    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+    color: #FFFFFF !important;
+    box-shadow:
+        0 10px 24px -6px rgba(37, 99, 235, 0.60),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+.glass-main-sheet {
+    background: linear-gradient(145deg, rgba(235, 241, 253, 0.90) 0%, rgba(218, 228, 248, 0.84) 100%);
+    backdrop-filter: blur(28px) saturate(155%);
+    -webkit-backdrop-filter: blur(28px) saturate(155%);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+        0 28px 65px -16px rgba(3, 8, 24, 0.60),
+        inset 0 1px 0 rgba(255, 255, 255, 0.90);
+}
+
+.glass-main-sheet .shadow-card:not([class*="bg-gradient-"]) {
+    background: rgba(255, 255, 255, 0.66) !important;
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-color: rgba(255, 255, 255, 0.86) !important;
+    box-shadow:
+        0 10px 30px -10px rgba(11, 31, 68, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.glass-main-sheet .shadow-card:not([class*="bg-gradient-"]):hover {
+    background: rgba(255, 255, 255, 0.78) !important;
+    box-shadow:
+        0 16px 36px -12px rgba(11, 31, 68, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
+}
+
+.glass-main-sheet table thead tr {
+    background: rgba(241, 245, 249, 0.65) !important;
+}
+
+.glass-main-sheet table tbody {
+    background: transparent !important;
+}
+
+.glass-main-sheet table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.55) !important;
+}
+
+.glass-auth-card {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(26px) saturate(160%);
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    box-shadow:
+        0 25px 60px -12px rgba(2, 6, 23, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-surface-light {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow:
+        0 12px 32px -12px rgba(11, 31, 68, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
