@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full glass-canvas">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full glass-auth-canvas">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,8 +15,8 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen glass-canvas flex flex-col justify-center items-center py-10 px-4 sm:px-6 lg:px-8 font-sans text-dark-text antialiased selection:bg-blue-600 selection:text-white">
-    <div class="w-full max-w-md space-y-6">
+<body class="min-h-screen glass-auth-canvas flex flex-col justify-center items-center py-10 px-4 sm:px-6 lg:px-8 font-sans text-slate-100 antialiased selection:bg-sky-500 selection:text-white overflow-x-hidden">
+    <div class="w-full max-w-md space-y-6 relative z-10">
         <!-- Logo Header Centered (Light on Cosmic Glass Canvas) -->
         <div class="text-center">
             <a href="{{ route('home') }}" class="inline-block transition hover:opacity-90">
@@ -24,13 +24,21 @@
             </a>
         </div>
 
-        <!-- Single Centered Frosted Glass Authentication Card -->
-        <div class="glass-auth-card p-8 sm:p-10 rounded-3xl">
-            {{ $slot }}
+        <!-- 3D Glassy Auth Stage with Rotating Floating Glass Planes Behind Card -->
+        <div id="glass-v3-stage" class="glass-v3-stage relative">
+            <!-- Rotating Translucent Glass Plane 1 (Top-Left / Bottom-Right Tilt) -->
+            <div aria-hidden="true" class="glass-v3-plane-1 pointer-events-none absolute -inset-3 sm:-inset-4 rounded-[2rem] -z-10"></div>
+            <!-- Rotating Translucent Glass Plane 2 (Counter Tilt) -->
+            <div aria-hidden="true" class="glass-v3-plane-2 pointer-events-none absolute -inset-2 sm:-inset-3 rounded-[2rem] -z-10"></div>
+
+            <!-- Main Dark Glassy V3 Card -->
+            <div id="glass-v3-card" class="glass-v3-card entrance-ready p-8 sm:p-10 rounded-3xl">
+                {{ $slot }}
+            </div>
         </div>
 
         <!-- Return to Home Navigation -->
-        <div class="text-center text-xs text-slate-300">
+        <div class="text-center text-xs text-slate-400 pt-2">
             <a href="{{ route('home') }}" class="text-sky-300 hover:text-white hover:underline font-medium inline-flex items-center gap-1.5 transition">
                 &larr; Return to Live Tracking
             </a>
