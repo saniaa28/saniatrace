@@ -34,7 +34,7 @@
             <a href="{{ request()->fullUrlWithQuery(['corridor' => null]) }}"
                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition border backdrop-blur-md"
                style="{{ $activeCorridor === '' ? 'background: linear-gradient(90deg, #3B82F6 0%, #2563EB 100%) !important; color: #ffffff !important; border-color: rgba(255,255,255,0.35) !important; box-shadow: 0 8px 20px -5px rgba(59,130,246,0.55);' : 'background-color: rgba(212, 222, 245, 0.72); color: #0F172A; border-color: rgba(255,255,255,0.6);' }}">
-                <span>⚓ Semua Kapal Laut (Ocean Freight)</span>
+                <span>Semua Kapal Laut (Ocean Freight)</span>
                 <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold"
                       style="{{ $activeCorridor === '' ? 'background-color: rgba(255,255,255,0.22) !important; color: #ffffff !important;' : 'background-color: rgba(255,255,255,0.55); color: #1E293B;' }}">
                     {{ $allCount ?? $shipments->total() }}
@@ -44,7 +44,7 @@
             <a href="{{ request()->fullUrlWithQuery(['corridor' => 'international']) }}"
                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition border backdrop-blur-md"
                style="{{ $activeCorridor === 'international' ? 'background: linear-gradient(90deg, #3B82F6 0%, #2563EB 100%) !important; color: #ffffff !important; border-color: rgba(255,255,255,0.35) !important; box-shadow: 0 8px 20px -5px rgba(59,130,246,0.55);' : 'background-color: rgba(212, 222, 245, 0.72); color: #0F172A; border-color: rgba(255,255,255,0.6);' }}">
-                <span>🌊 Pelayaran Internasional</span>
+                <span>Pelayaran Internasional</span>
                 <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold"
                       style="{{ $activeCorridor === 'international' ? 'background-color: rgba(255,255,255,0.22) !important; color: #ffffff !important;' : 'background-color: rgba(255,255,255,0.55); color: #1E293B;' }}">
                     {{ $internationalCount ?? 0 }}
@@ -54,7 +54,7 @@
             <a href="{{ request()->fullUrlWithQuery(['corridor' => 'domestic']) }}"
                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition border backdrop-blur-md"
                style="{{ $activeCorridor === 'domestic' ? 'background: linear-gradient(90deg, #3B82F6 0%, #2563EB 100%) !important; color: #ffffff !important; border-color: rgba(255,255,255,0.35) !important; box-shadow: 0 8px 20px -5px rgba(59,130,246,0.55);' : 'background-color: rgba(212, 222, 245, 0.72); color: #0F172A; border-color: rgba(255,255,255,0.6);' }}">
-                <span>🚢 Pelayaran Nusantara (Domestik)</span>
+                <span>Pelayaran Nusantara (Domestik)</span>
                 <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold"
                       style="{{ $activeCorridor === 'domestic' ? 'background-color: rgba(255,255,255,0.22) !important; color: #ffffff !important;' : 'background-color: rgba(255,255,255,0.55); color: #1E293B;' }}">
                     {{ $domesticCount ?? 0 }}

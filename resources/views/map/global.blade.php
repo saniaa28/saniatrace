@@ -238,7 +238,7 @@
                 <!-- Maritime Sea Badge & Counter -->
                 <div class="flex flex-wrap items-center justify-between md:justify-end gap-2 sm:gap-3">
                     <div class="inline-flex items-center gap-1.5 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200 text-xs font-bold text-indigo-700">
-                        <span>⚓</span>
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a3 3 0 00-3 3c0 .35.07.69.19 1H4a1 1 0 00-1 1v1a1 1 0 001 1h1.08c.5 4.3 3.65 7.73 7.92 8.7V20H9a1 1 0 100 2h6a1 1 0 100-2h-3v-3.3c4.27-.97 7.42-4.4 7.92-8.7H21a1 1 0 001-1V7a1 1 0 00-1-1h-5.19c.12-.31.19-.65.19-1a3 3 0 00-3-3zm0 2a1 1 0 110 2 1 1 0 010-2z"/></svg>
                         <span>Armada Kapal Laut (Ocean Freight)</span>
                     </div>
 
@@ -291,7 +291,7 @@
                             id="route-display-toggle-btn"
                             class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-300 hover:text-white transition flex items-center gap-1.5"
                             title="Klik untuk beralih antara fokus rute terpilih atau tampilkan semua jalur">
-                        <span id="route-mode-icon">🎯</span>
+                        <span id="route-mode-icon" class="w-2 h-2 rounded-full bg-amber-300 inline-block"></span>
                         <span id="route-mode-text">Rute Terpilih</span>
                     </button>
                 </div>
@@ -322,8 +322,8 @@
 
                 <div class="flex flex-wrap items-center gap-4 text-[11px] font-medium border-t sm:border-t-0 sm:border-l border-slate-200 pt-2 sm:pt-0 sm:pl-4">
                     <div class="flex items-center gap-3">
-                        <span class="inline-flex items-center gap-1 text-slate-700 font-semibold">
-                            <span class="text-sm">⚓</span>
+                        <span class="inline-flex items-center gap-1.5 text-slate-700 font-semibold">
+                            <svg class="w-3.5 h-3.5 text-indigo-700" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a3 3 0 00-3 3c0 .35.07.69.19 1H4a1 1 0 00-1 1v1a1 1 0 001 1h1.08c.5 4.3 3.65 7.73 7.92 8.7V20H9a1 1 0 100 2h6a1 1 0 100-2h-3v-3.3c4.27-.97 7.42-4.4 7.92-8.7H21a1 1 0 001-1V7a1 1 0 00-1-1h-5.19c.12-.31.19-.65.19-1a3 3 0 00-3-3zm0 2a1 1 0 110 2 1 1 0 010-2z"/></svg>
                             <span>Kapal Kontainer (Laut)</span>
                         </span>
                     </div>
@@ -532,11 +532,11 @@
             const btnEl = document.getElementById('route-display-toggle-btn');
 
             if (showAllRoutes) {
-                if (iconEl) iconEl.innerText = '🌐';
+                if (iconEl) iconEl.className = 'w-2 h-2 rounded-full bg-emerald-300 inline-block';
                 if (textEl) textEl.innerText = 'Semua Rute Aktif';
                 if (btnEl) btnEl.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-emerald-300 bg-white/10 transition flex items-center gap-1.5';
             } else {
-                if (iconEl) iconEl.innerText = '🎯';
+                if (iconEl) iconEl.className = 'w-2 h-2 rounded-full bg-amber-300 inline-block';
                 if (textEl) textEl.innerText = 'Rute Terpilih';
                 if (btnEl) btnEl.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold text-amber-300 hover:text-white transition flex items-center gap-1.5';
             }
@@ -1002,7 +1002,7 @@
                     badgeBg = '#FFFBEB'; badgeColor = '#D97706'; badgeBorder = '#FDE68A';
                 }
 
-                const modeIcon = '⚓';
+                const modeIconSvg = getTransportIconSvg();
 
                 html += `
                     <div role="button"
@@ -1011,7 +1011,7 @@
                          class="w-full text-left p-3 hover:bg-blue-50/60 cursor-pointer transition flex items-center justify-between gap-3 group">
                         <div class="flex items-start gap-2.5 min-w-0">
                             <div class="mt-0.5 w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border shadow-xs" style="background-color: ${s.color}; border-color: rgba(255,255,255,0.4);">
-                                <span class="text-white text-xs">${modeIcon}</span>
+                                ${modeIconSvg}
                             </div>
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1.5 flex-wrap">
@@ -1027,7 +1027,7 @@
                                     <span class="font-semibold text-slate-700">${s.destination.code} (${escapeHtml(s.destination.name)})</span>
                                 </div>
                                 <div class="text-[10px] text-slate-500 mt-0.5 flex items-center gap-1">
-                                    <span class="text-royal font-semibold">📍 ${escapeHtml(s.current_position.location_name)}</span>
+                                    <span class="text-royal font-semibold">${escapeHtml(s.current_position.location_name)}</span>
                                     <span class="text-slate-400 font-mono text-[9px]">(${s.current_position.latitude.toFixed(2)}°, ${s.current_position.longitude.toFixed(2)}°)</span>
                                 </div>
                             </div>
@@ -1079,7 +1079,7 @@
             const indicatorText = document.getElementById('active-search-text');
             if (indicator && indicatorText) {
                 indicator.classList.remove('hidden');
-                indicatorText.innerHTML = `📍 Lokasi Armada: <strong class="font-mono text-royal-900 font-bold">${shipment.shipment_number}</strong> (${shipment.marker_label}) &bull; Koridor: <strong>${shipment.origin.code} &rarr; ${shipment.destination.code}</strong> &bull; Posisi: <strong>${shipment.current_position.location_name}</strong>`;
+                indicatorText.innerHTML = `Lokasi Armada: <strong class="font-mono text-royal-900 font-bold">${shipment.shipment_number}</strong> (${shipment.marker_label}) &bull; Koridor: <strong>${shipment.origin.code} &rarr; ${shipment.destination.code}</strong> &bull; Posisi: <strong>${shipment.current_position.location_name}</strong>`;
             }
 
             renderFilteredMarkers();
@@ -1129,14 +1129,14 @@
                 const indicatorText = document.getElementById('active-search-text');
                 if (indicator && indicatorText) {
                     indicator.classList.remove('hidden');
-                    indicatorText.innerHTML = `🔍 Menampilkan <strong class="text-royal-900 font-bold">${matches.length} armada</strong> yang cocok dengan kata kunci "<strong>${escapeHtml(q)}</strong>"`;
+                    indicatorText.innerHTML = `Menampilkan <strong class="text-royal-900 font-bold">${matches.length} armada</strong> yang cocok dengan kata kunci "<strong>${escapeHtml(q)}</strong>"`;
                 }
             } else {
                 const indicator = document.getElementById('active-search-indicator');
                 const indicatorText = document.getElementById('active-search-text');
                 if (indicator && indicatorText) {
                     indicator.classList.remove('hidden');
-                    indicatorText.innerHTML = `⚠️ Tidak ada armada yang cocok dengan kata kunci "<strong>${escapeHtml(q)}</strong>"`;
+                    indicatorText.innerHTML = `Tidak ada armada yang cocok dengan kata kunci "<strong>${escapeHtml(q)}</strong>"`;
                 }
             }
         }
