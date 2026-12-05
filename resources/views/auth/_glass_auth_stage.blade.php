@@ -2,15 +2,16 @@
     $mode = ($initialMode ?? 'login') === 'register' ? 'register' : 'login';
 @endphp
 
-<div class="auth-stage" data-initial-mode="{{ $mode }}">
-    {{-- LAYER 1: CARD BESAR (Sudut Kanan-Atas & Kiri-Bawah Terpotong) --}}
-    <div id="st-big-card" class="big-card-border is-hidden">
-        <div class="big-card-inner">
-            {{-- LOGIN PANEL --}}
-            <div id="st-panel-login" @if ($mode !== 'login') hidden @endif>
+<div class="st-auth-stage" data-initial-mode="{{ $mode }}">
+    <!-- LAYER 1: CARD BESAR (Form Login & Register — Chamfer Kanan-Atas & Kiri-Bawah, Sudut Membulat) -->
+    <div id="bigCard" class="st-big-card is-hidden">
+        <div id="bigCardGlass" class="st-glass-body">
+            <!-- PANEL LOGIN -->
+            <div id="loginPanel" class="st-form-panel @if ($mode !== 'login') hidden @endif">
                 <div class="mb-6 text-center">
                     <h2 class="font-heading font-extrabold text-[26px] leading-tight text-white tracking-tight">
-                        Sign In to SaniaTrace
+                        <span class="sr-only">Sign In to SaniaTrace</span>
+                        <span aria-hidden="true">Sign In to <span class="text-[#3B82F6]">SaniaTrace</span></span>
                     </h2>
                     <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
                         Access your shipments, operations board, or administration portal.
@@ -19,7 +20,7 @@
 
                 <x-auth-session-status class="mb-4" :status="session('status')" />
 
-                <form id="st-login-form" method="POST" action="{{ route('login') }}" class="space-y-4">
+                <form id="loginForm" method="POST" action="{{ route('login') }}" class="space-y-4">
                     @csrf
 
                     <div>
@@ -76,7 +77,7 @@
                             <button
                                 type="button"
                                 data-toggle-password="password"
-                                class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-[#3B82F6] transition"
+                                class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-[#60A5FA] transition"
                                 aria-label="Toggle password visibility"
                             >
                                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -100,7 +101,7 @@
                     <div class="pt-2">
                         <button
                             type="submit"
-                            class="group w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-[#2563EB] to-[#3B82F6] hover:from-[#1D4ED8] hover:to-[#2563EB] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-[0_10px_26px_rgba(37,99,235,0.42)] hover:shadow-[0_12px_32px_rgba(59,130,246,0.58)] active:scale-[0.99] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/60"
+                            class="group w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-[#3B82F6] to-[#2563EB] hover:from-[#2563EB] hover:to-[#1D4ED8] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-[0_10px_26px_rgba(37,99,235,0.42)] hover:shadow-[0_12px_32px_rgba(59,130,246,0.58)] active:scale-[0.99] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/60"
                         >
                             <span>{{ __('Sign In to Account') }}</span>
                             <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -115,7 +116,7 @@
                             Don't have an account?
                             <a
                                 href="{{ route('register') }}"
-                                data-switch-auth="register"
+                                onclick="switchAuthMode('register', event)"
                                 class="text-[#3B82F6] font-semibold hover:text-blue-400 hover:underline transition"
                             >
                                 Register as Customer
@@ -125,19 +126,19 @@
                 </form>
             </div>
 
-            {{-- REGISTER PANEL --}}
+            <!-- PANEL REGISTER -->
             @if (Route::has('register'))
-                <div id="st-panel-register" @if ($mode !== 'register') hidden @endif>
+                <div id="registerPanel" class="st-form-panel @if ($mode !== 'register') hidden @endif">
                     <div class="mb-5 text-center">
                         <h2 class="font-heading font-extrabold text-[26px] leading-tight text-white tracking-tight">
-                            Create Customer Account
+                            Create <span class="text-[#3B82F6]">Account</span>
                         </h2>
                         <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
                             Register to manage and track your international cargo consignments.
                         </p>
                     </div>
 
-                    <form id="st-register-form" method="POST" action="{{ route('register') }}" class="space-y-3.5">
+                    <form id="registerForm" method="POST" action="{{ route('register') }}" class="space-y-3.5">
                         @csrf
 
                         <div>
@@ -212,7 +213,7 @@
                                     <button
                                         type="button"
                                         data-toggle-password="reg_password"
-                                        class="absolute inset-y-0 right-0 flex items-center pr-2.5 text-slate-400 hover:text-[#3B82F6] transition"
+                                        class="absolute inset-y-0 right-0 flex items-center pr-2.5 text-slate-400 hover:text-[#60A5FA] transition"
                                         aria-label="Toggle password visibility"
                                     >
                                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -253,7 +254,7 @@
                         <div class="pt-2">
                             <button
                                 type="submit"
-                                class="group w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-[#2563EB] to-[#3B82F6] hover:from-[#1D4ED8] hover:to-[#2563EB] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-[0_10px_26px_rgba(37,99,235,0.42)] hover:shadow-[0_12px_32px_rgba(59,130,246,0.58)] active:scale-[0.99] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/60"
+                                class="group w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-gradient-to-r from-[#3B82F6] to-[#2563EB] hover:from-[#2563EB] hover:to-[#1D4ED8] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-[0_10px_26px_rgba(37,99,235,0.42)] hover:shadow-[0_12px_32px_rgba(59,130,246,0.58)] active:scale-[0.99] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/60"
                             >
                                 <span>{{ __('Create Account') }}</span>
                                 <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -267,7 +268,7 @@
                             Already have an account?
                             <a
                                 href="{{ route('login') }}"
-                                data-switch-auth="login"
+                                onclick="switchAuthMode('login', event)"
                                 class="text-[#3B82F6] font-semibold hover:text-blue-400 hover:underline transition"
                             >
                                 Sign In
@@ -277,128 +278,229 @@
                 </div>
             @endif
         </div>
+
+        <!-- Border SVG Menyala (mengikuti lekukan sudut membulat secara presisi) -->
+        <svg id="bigCardSvg" class="st-card-border-svg" fill="none">
+            <defs>
+                <linearGradient id="stBorderGradBig" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.75"/>
+                    <stop offset="35%" stop-color="#3B82F6" stop-opacity="0.22"/>
+                    <stop offset="65%" stop-color="#2563EB" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.75"/>
+                </linearGradient>
+            </defs>
+            <path id="bigCardPath" stroke="url(#stBorderGradBig)" stroke-width="1.5"/>
+        </svg>
     </div>
 
-    {{-- LAYER 2: CARD KECIL / GLASS SHIELD (Sudut Berlawanan + 2 Balok Biru Menyatu & Membelah) --}}
-    <div class="shield-overlay" aria-hidden="true">
-        <div id="st-small-shield" class="small-shield-border state-active state-merged">
-            <div class="small-shield-inner">
-                <div class="shield-block block-tl"></div>
-                <div class="shield-block block-br"></div>
-                <x-application-logo variant="mark" theme="light" class="relative z-10 opacity-95 drop-shadow-[0_0_16px_rgba(59,130,246,0.75)]" />
-            </div>
+    <!-- LAYER 2: CARD TENGAH / SHIELD (Chamfer Kiri-Atas & Kanan-Bawah + 2 Segitiga Siku-Siku Membulat) -->
+    <div id="shieldWrap" class="st-shield-wrap">
+        <div id="shieldCard" class="st-shield-card">
+            <div id="shieldGlass" class="st-glass-body st-shield-glass"></div>
+            <svg id="shieldSvg" class="st-card-border-svg" fill="none">
+                <defs>
+                    <linearGradient id="stBorderGradShield" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.85"/>
+                        <stop offset="50%" stop-color="#3B82F6" stop-opacity="0.28"/>
+                        <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.85"/>
+                    </linearGradient>
+                </defs>
+                <path id="shieldPath" stroke="url(#stBorderGradShield)" stroke-width="1.5"/>
+            </svg>
         </div>
+
+        <!-- 2 SEGITIGA SIKU-SIKU BERSUDUT MEMBULAT (Menyatu Jadi Kotak Terbelah '/' di Tengah) -->
+        <svg class="st-tri st-tri-tl" viewBox="0 0 72 72" fill="none">
+            <defs>
+                <linearGradient id="triGradTL" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#93C5FD"/>
+                    <stop offset="45%" stop-color="#3B82F6"/>
+                    <stop offset="100%" stop-color="#1D4ED8"/>
+                </linearGradient>
+            </defs>
+            <path d="M16 4 L52 4 Q64 4 56 12 L12 56 Q4 64 4 52 L4 16 Q4 4 16 4 Z"
+                  fill="url(#triGradTL)" stroke="rgba(191,219,254,0.85)" stroke-width="1.2"/>
+        </svg>
+
+        <svg class="st-tri st-tri-br" viewBox="0 0 72 72" fill="none">
+            <defs>
+                <linearGradient id="triGradBR" x1="100%" y1="100%" x2="0%" y2="0%">
+                    <stop offset="0%" stop-color="#93C5FD"/>
+                    <stop offset="45%" stop-color="#3B82F6"/>
+                    <stop offset="100%" stop-color="#1D4ED8"/>
+                </linearGradient>
+            </defs>
+            <path d="M56 68 L20 68 Q8 68 16 60 L60 16 Q68 8 68 20 L68 56 Q68 68 56 68 Z"
+                  fill="url(#triGradBR)" stroke="rgba(191,219,254,0.85)" stroke-width="1.2"/>
+        </svg>
     </div>
 </div>
 
 @once
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    const bigCard = document.getElementById('st-big-card');
-    const smallShield = document.getElementById('st-small-shield');
-    const loginPanel = document.getElementById('st-panel-login');
-    const registerPanel = document.getElementById('st-panel-register');
-    const ribbonLayer = document.getElementById('sania-ribbon-layer');
+// Membuat SVG path chamfer 45° dengan SEMUA 6 sudut membulat halus
+function buildRoundedChamferPath(w, h, r, cut, t, mode, pad = 0) {
+    const x0 = pad, y0 = pad, x1 = w - pad, y1 = h - pad;
+    const d = t * 0.7071;
+    if (mode === 'tr-bl') {
+        // Card Besar: Chamfer Kanan-Atas & Kiri-Bawah
+        return [
+            `M ${x0 + r} ${y0}`,
+            `L ${x1 - cut - t} ${y0}`,
+            `Q ${x1 - cut} ${y0} ${x1 - cut + d} ${y0 + d}`,
+            `L ${x1 - d} ${y0 + cut - d}`,
+            `Q ${x1} ${y0 + cut} ${x1} ${y0 + cut + t}`,
+            `L ${x1} ${y1 - r}`,
+            `Q ${x1} ${y1} ${x1 - r} ${y1}`,
+            `L ${x0 + cut + t} ${y1}`,
+            `Q ${x0 + cut} ${y1} ${x0 + cut - d} ${y1 - d}`,
+            `L ${x0 + d} ${y1 - cut + d}`,
+            `Q ${x0} ${y1 - cut} ${x0} ${y1 - cut - t}`,
+            `L ${x0} ${y0 + r}`,
+            `Q ${x0} ${y0} ${x0 + r} ${y0} Z`
+        ].join(' ');
+    } else {
+        // Card Tengah (Shield): Chamfer Kiri-Atas & Kanan-Bawah
+        return [
+            `M ${x0 + cut + t} ${y0}`,
+            `L ${x1 - r} ${y0}`,
+            `Q ${x1} ${y0} ${x1} ${y0 + r}`,
+            `L ${x1} ${y1 - cut - t}`,
+            `Q ${x1} ${y1 - cut} ${x1 - d} ${y1 - cut + d}`,
+            `L ${x1 - cut + d} ${y1 - d}`,
+            `Q ${x1 - cut} ${y1} ${x1 - cut - t} ${y1}`,
+            `L ${x0 + r} ${y1}`,
+            `Q ${x0} ${y1} ${x0} ${y1 - r}`,
+            `L ${x0} ${y0 + cut + t}`,
+            `Q ${x0} ${y0 + cut} ${x0 + d} ${y0 + cut - d}`,
+            `L ${x0 + cut - d} ${y0 + d}`,
+            `Q ${x0 + cut} ${y0} ${x0 + cut + t} ${y0} Z`
+        ].join(' ');
+    }
+}
 
-    if (!bigCard || !smallShield) return;
+function syncShapes() {
+    const bigCard = document.getElementById('bigCard');
+    const bigGlass = document.getElementById('bigCardGlass');
+    const bigSvg = document.getElementById('bigCardSvg');
+    const bigPath = document.getElementById('bigCardPath');
+    if (bigCard && bigGlass && bigSvg && bigPath && bigCard.offsetWidth > 0) {
+        const w = bigCard.offsetWidth, h = bigCard.offsetHeight;
+        bigGlass.style.clipPath = `path("${buildRoundedChamferPath(w, h, 26, 66, 16, 'tr-bl', 0)}")`;
+        bigSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        bigPath.setAttribute('d', buildRoundedChamferPath(w, h, 26, 66, 16, 'tr-bl', 1));
+    }
 
-    let currentMode = document.querySelector('.auth-stage')?.dataset.initialMode || 'login';
-    let isAnimating = false;
-    let typingTimer = null;
+    const shieldCard = document.getElementById('shieldCard');
+    const shieldGlass = document.getElementById('shieldGlass');
+    const shieldSvg = document.getElementById('shieldSvg');
+    const shieldPath = document.getElementById('shieldPath');
+    if (shieldCard && shieldGlass && shieldSvg && shieldPath && shieldCard.offsetWidth > 0) {
+        const w = shieldCard.offsetWidth, h = shieldCard.offsetHeight;
+        shieldGlass.style.clipPath = `path("${buildRoundedChamferPath(w, h, 28, 86, 18, 'tl-br', 0)}")`;
+        shieldSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        shieldPath.setAttribute('d', buildRoundedChamferPath(w, h, 28, 86, 18, 'tl-br', 1));
+    }
+}
 
-    function applyFormMode(targetMode) {
-        currentMode = targetMode;
-        if (loginPanel) loginPanel.hidden = (targetMode !== 'login');
-        if (registerPanel) registerPanel.hidden = (targetMode !== 'register');
+let isAnimating = false;
+function switchAuthMode(target, e) {
+    if (e) e.preventDefault();
+    if (isAnimating) return;
+    isAnimating = true;
 
-        const nextUrl = targetMode === 'register'
+    const bigCard = document.getElementById('bigCard');
+    const shieldWrap = document.getElementById('shieldWrap');
+    const loginPanel = document.getElementById('loginPanel');
+    const registerPanel = document.getElementById('registerPanel');
+
+    // 1. Form memudar, Shield + 2 Segitiga muncul di pojok Kiri-Atas & Kanan-Bawah
+    bigCard.classList.add('is-hidden');
+    shieldWrap.classList.remove('phase-exit', 'phase-merge');
+    shieldWrap.classList.add('phase-enter');
+
+    // 2. 80ms: Kedua segitiga meluncur diagonal menyatu jadi kotak terbelah '/' di tengah
+    setTimeout(() => {
+        shieldWrap.classList.remove('phase-enter');
+        shieldWrap.classList.add('phase-merge');
+    }, 80);
+
+    // 3. 540ms: Tukar isi form Login <-> Register di belakang saat kotak masih menyatu di tengah
+    setTimeout(() => {
+        if (target === 'register') {
+            if (loginPanel) loginPanel.classList.add('hidden');
+            if (registerPanel) registerPanel.classList.remove('hidden');
+        } else {
+            if (registerPanel) registerPanel.classList.add('hidden');
+            if (loginPanel) loginPanel.classList.remove('hidden');
+        }
+
+        const nextUrl = target === 'register'
             ? @json(Route::has('register') ? route('register') : route('login'))
             : @json(route('login'));
-
         if (window.history && window.history.replaceState) {
             window.history.replaceState({}, '', nextUrl);
         }
-    }
 
-    function playIntroReveal() {
-        isAnimating = true;
-        bigCard.classList.add('is-hidden');
-        smallShield.classList.remove('state-opening');
-        smallShield.classList.add('state-active', 'state-merged');
+        syncShapes();
+    }, 540);
 
-        setTimeout(() => {
-            smallShield.classList.remove('state-merged');
-            smallShield.classList.add('state-opening');
-            bigCard.classList.remove('is-hidden');
-        }, 300);
+    // 4. 680ms: Kedua segitiga meluncur kembali keluar ke pojok + Shield memudar BERSAMAAN dengan Card Besar terbuka
+    setTimeout(() => {
+        shieldWrap.classList.remove('phase-merge');
+        shieldWrap.classList.add('phase-exit');
+        bigCard.classList.remove('is-hidden');
+    }, 680);
 
-        setTimeout(() => {
-            smallShield.classList.remove('state-active', 'state-merged', 'state-opening');
-            isAnimating = false;
-        }, 750);
-    }
+    // 5. 1150ms: Bersihkan state
+    setTimeout(() => {
+        shieldWrap.classList.remove('phase-exit');
+        isAnimating = false;
+    }, 1150);
+}
 
-    function playShieldTransition(targetForm) {
-        if (isAnimating || currentMode === targetForm) return;
-        isAnimating = true;
+// Jalankan otomatis saat halaman pertama kali dibuka & pasang ResizeObserver + submit/focus handlers
+document.addEventListener('DOMContentLoaded', () => {
+    const bigCard = document.getElementById('bigCard');
+    const shieldCard = document.getElementById('shieldCard');
+    const shieldWrap = document.getElementById('shieldWrap');
+    const ribbonLayer = document.getElementById('sania-ribbon-layer');
+    if (!bigCard || !shieldCard || !shieldWrap) return;
 
-        // 0ms: Tutup Card Besar, munculkan Card Kecil (.state-active) dengan balok di sudut
-        bigCard.classList.add('is-hidden');
-        smallShield.classList.remove('state-opening', 'state-merged', 'state-active');
-        void smallShield.offsetWidth;
-        smallShield.classList.add('state-active');
+    const ro = new ResizeObserver(syncShapes);
+    ro.observe(bigCard);
+    ro.observe(shieldCard);
+    syncShapes();
 
-        // 60ms: Kedua balok meluncur diagonal menyatu ke titik tengah card kecil
-        setTimeout(() => {
-            smallShield.classList.add('state-merged');
-        }, 60);
+    // Intro Reveal (mulai dari kotak terbelah di tengah -> membuka jadi Form Login)
+    isAnimating = true;
+    shieldWrap.classList.add('phase-merge');
+    setTimeout(() => {
+        shieldWrap.classList.remove('phase-merge');
+        shieldWrap.classList.add('phase-exit');
+        bigCard.classList.remove('is-hidden');
+    }, 420);
+    setTimeout(() => {
+        shieldWrap.classList.remove('phase-exit');
+        isAnimating = false;
+    }, 900);
 
-        // 480ms: Tukar form Login <-> Register di belakang saat card kecil menutup penuh
-        setTimeout(() => {
-            applyFormMode(targetForm);
-        }, 480);
-
-        // 620ms: Card kecil & 2 balok membelah keluar bersaman dengan munculnya Card Besar
-        setTimeout(() => {
-            smallShield.classList.remove('state-merged');
-            smallShield.classList.add('state-opening');
-            bigCard.classList.remove('is-hidden');
-        }, 620);
-
-        // 1050ms: Reset class agar siap dipakai ulang
-        setTimeout(() => {
-            smallShield.classList.remove('state-active', 'state-merged', 'state-opening');
-            isAnimating = false;
-        }, 1050);
-    }
-
-    window.playIntroReveal = playIntroReveal;
-    window.playShieldTransition = playShieldTransition;
-
-    // Bind tombol Register as Customer & Sign In
-    document.querySelectorAll('[data-switch-auth]').forEach(function (link) {
-        link.addEventListener('click', function (e) {
-            e.preventDefault();
-            playShieldTransition(link.getAttribute('data-switch-auth'));
-        });
-    });
-
-    // Submit transition (Login & Register): tutup card kecil 450ms sebelum form.submit()
-    [document.getElementById('st-login-form'), document.getElementById('st-register-form')].forEach(function (form) {
+    // Submit transition: 2 segitiga menyatu ke tengah 450ms sebelum form dikirim ke Laravel
+    [document.getElementById('loginForm'), document.getElementById('registerForm')].forEach((form) => {
         if (!form) return;
-        form.addEventListener('submit', function (e) {
+        form.addEventListener('submit', (e) => {
             e.preventDefault();
             if (isAnimating) return;
             isAnimating = true;
 
             bigCard.classList.add('is-hidden');
-            smallShield.classList.remove('state-opening', 'state-merged', 'state-active');
-            void smallShield.offsetWidth;
-            smallShield.classList.add('state-active');
+            shieldWrap.classList.remove('phase-exit', 'phase-merge');
+            shieldWrap.classList.add('phase-enter');
 
             setTimeout(() => {
-                smallShield.classList.add('state-merged');
-            }, 50);
+                shieldWrap.classList.remove('phase-enter');
+                shieldWrap.classList.add('phase-merge');
+            }, 60);
 
             setTimeout(() => {
                 form.submit();
@@ -407,8 +509,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // Toggle Password Visibility
-    document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
+    document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
+        btn.addEventListener('click', () => {
             const targetId = btn.getAttribute('data-toggle-password');
             const input = document.getElementById(targetId);
             if (!input) return;
@@ -416,33 +518,31 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Background curved ribbons parallax & glow boost saat fokus/mengetik input
+    // Efek pergeseran halus pita latar saat input difokuskan / diketik
     if (ribbonLayer) {
-        bigCard.addEventListener('focusin', function (e) {
+        let typingTimer = null;
+        bigCard.addEventListener('focusin', (e) => {
             if (e.target.matches('input[type="email"], input[type="password"], input[type="text"]')) {
                 ribbonLayer.classList.add('is-ribbon-focused');
             }
         });
-        bigCard.addEventListener('focusout', function () {
+        bigCard.addEventListener('focusout', () => {
             setTimeout(() => {
                 if (!bigCard.contains(document.activeElement)) {
                     ribbonLayer.classList.remove('is-ribbon-focused', 'is-ribbon-typing');
                 }
             }, 40);
         });
-        bigCard.addEventListener('input', function (e) {
+        bigCard.addEventListener('input', (e) => {
             if (e.target.matches('input[type="email"], input[type="password"], input[type="text"]')) {
                 ribbonLayer.classList.add('is-ribbon-typing');
                 clearTimeout(typingTimer);
                 typingTimer = setTimeout(() => {
                     ribbonLayer.classList.remove('is-ribbon-typing');
-                }, 500);
+                }, 480);
             }
         });
     }
-
-    // Jalankan animasi pembukaan saat halaman dimuat
-    playIntroReveal();
 });
 </script>
 @endonce

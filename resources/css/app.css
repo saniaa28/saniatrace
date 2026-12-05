@@ -237,117 +237,141 @@
 }
 
 /* ==========================================================================
-   SaniaTrace Exact Glassy v3 Login System (2 Chamfered Cards + 2 Merging Blocks)
+   SaniaTrace Exact Glassy Auth (Rounded SVG Chamfers + 2 Triangles + Ribbons)
    ========================================================================== */
 
 .sania-auth-canvas {
     background-color: #091022;
     background-image:
-        radial-gradient(820px circle at 50% 45%, rgba(37, 99, 235, 0.20), transparent 62%),
-        radial-gradient(540px circle at 20% 80%, rgba(16, 185, 129, 0.08), transparent 55%),
-        linear-gradient(155deg, #091022 0%, #101A36 52%, #162042 100%);
+        radial-gradient(840px circle at 50% 42%, rgba(30, 58, 138, 0.34), transparent 62%),
+        radial-gradient(560px circle at 82% 82%, rgba(37, 99, 235, 0.20), transparent 58%),
+        linear-gradient(155deg, #091022 0%, #0F172A 50%, #162042 100%);
     background-attachment: fixed;
 }
 
-/* 1. Curved 3D Ambient Light Ribbons Layer */
+/* 1. Glossy 3D Curved Background Ribbons (Navy / Royal Blue) */
 .st-ribbon-layer {
     position: fixed;
     inset: 0;
     pointer-events: none;
     overflow: hidden;
     z-index: 0;
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
 }
 
 .st-ribbon-layer.is-ribbon-focused {
-    transform: translate3d(0, -10px, 0) scale(1.03);
-    filter: brightness(1.22) saturate(1.18);
+    transform: translate3d(0, -12px, 0) scale(1.03);
+    filter: brightness(1.20) saturate(1.16);
 }
 
 .st-ribbon-layer.is-ribbon-typing {
-    filter: brightness(1.32) saturate(1.25);
+    filter: brightness(1.30) saturate(1.24);
 }
 
 .st-ribbon-svg {
     position: absolute;
-    inset: -12%;
-    width: 124%;
-    height: 124%;
-    filter: blur(22px);
-    opacity: 0.78;
+    inset: -14%;
+    width: 128%;
+    height: 128%;
 }
 
-.st-ribbon-path-a {
-    animation: stRibbonWaveA 16s ease-in-out infinite alternate;
+.st-ribbon-soft {
+    filter: blur(26px);
+    opacity: 0.85;
+}
+
+.st-ribbon-gloss {
+    filter: blur(6px);
+    opacity: 0.55;
+}
+
+.st-ribbon-wave-a {
+    animation: stWaveRibbonA 18s ease-in-out infinite alternate;
     transform-origin: center;
 }
 
-.st-ribbon-path-b {
-    animation: stRibbonWaveB 19s ease-in-out infinite alternate;
+.st-ribbon-wave-b {
+    animation: stWaveRibbonB 21s ease-in-out infinite alternate;
     transform-origin: center;
 }
 
-.st-ribbon-path-c {
-    animation: stRibbonWaveC 22s ease-in-out infinite alternate;
+.st-ribbon-wave-c {
+    animation: stWaveRibbonC 24s ease-in-out infinite alternate;
     transform-origin: center;
 }
 
-@keyframes stRibbonWaveA {
-    0% { transform: translate3d(-24px, 14px, 0) rotate(-1.5deg) scale(1); }
-    100% { transform: translate3d(28px, -18px, 0) rotate(2deg) scale(1.04); }
+@keyframes stWaveRibbonA {
+    0% { transform: translate3d(-26px, 16px, 0) rotate(-1.5deg) scale(1); }
+    100% { transform: translate3d(30px, -20px, 0) rotate(2deg) scale(1.05); }
 }
 
-@keyframes stRibbonWaveB {
-    0% { transform: translate3d(22px, -16px, 0) rotate(1.5deg) scale(1.02); }
-    100% { transform: translate3d(-26px, 20px, 0) rotate(-2deg) scale(0.98); }
+@keyframes stWaveRibbonB {
+    0% { transform: translate3d(24px, -18px, 0) rotate(1.5deg) scale(1.02); }
+    100% { transform: translate3d(-28px, 22px, 0) rotate(-2deg) scale(0.98); }
 }
 
-@keyframes stRibbonWaveC {
-    0% { transform: translate3d(-16px, -12px, 0) scale(0.99); }
-    100% { transform: translate3d(20px, 16px, 0) scale(1.03); }
+@keyframes stWaveRibbonC {
+    0% { transform: translate3d(-18px, -12px, 0) scale(0.99); }
+    100% { transform: translate3d(22px, 18px, 0) scale(1.04); }
 }
 
-/* Wrapper Utama */
-.auth-stage {
+/* 2. Exact Auth Stage + 2 Cards + 2 Rounded Triangles CSS */
+.st-auth-stage {
     position: relative;
     width: 100%;
     max-width: 460px;
-    min-height: 520px;
+    min-height: 490px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-/* === LAYER 1: CARD BESAR (Sudut Kanan-Atas & Kiri-Bawah Terpotong) === */
-.big-card-border {
+/* Layer 1: Card Besar */
+.st-big-card {
     position: relative;
     width: 100%;
-    padding: 1.5px;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.7), rgba(37, 99, 235, 0.2) 50%, rgba(59, 130, 246, 0.7));
-    clip-path: polygon(0 0, calc(100% - 42px) 0, 100% 42px, 100% 100%, 42px 100%, 0 calc(100% - 42px));
-    transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.42s ease;
     z-index: 10;
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+    transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.32s ease;
 }
 
-.big-card-inner {
-    background: rgba(15, 23, 42, 0.72);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    clip-path: polygon(0 0, calc(100% - 41px) 0, 100% 41px, 100% 100%, 41px 100%, 0 calc(100% - 41px));
-    padding: 36px 32px;
-}
-
-.big-card-border.is-hidden {
+.st-big-card.is-hidden {
     opacity: 0;
-    transform: scale(0.93);
-    filter: blur(6px);
+    transform: scale(0.95);
+    filter: blur(5px);
     pointer-events: none;
 }
 
-/* === LAYER 2: CARD KECIL / GLASS SHIELD (Sudut Berlawanan: Kiri-Atas & Kanan-Bawah Terpotong) === */
-.shield-overlay {
+.st-glass-body {
+    position: relative;
+    width: 100%;
+    padding: 36px 34px;
+    background: linear-gradient(155deg, rgba(22, 34, 68, 0.62) 0%, rgba(11, 18, 38, 0.72) 100%);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: inset 0 1px 0 rgba(147, 197, 253, 0.16);
+}
+
+.st-card-border-svg {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    overflow: visible;
+}
+
+/* Layer 2: Card Tengah (Shield) + 2 Segitiga */
+.st-shield-wrap {
+    --tri-offset: 150px;
+    position: absolute;
+    width: 390px;
+    height: 390px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -355,69 +379,69 @@
     z-index: 30;
 }
 
-.small-shield-border {
-    position: relative;
-    width: 310px;
-    height: 310px;
-    padding: 1.5px;
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.9), rgba(37, 99, 235, 0.25) 50%, rgba(96, 165, 250, 0.9));
-    clip-path: polygon(46px 0, 100% 0, 100% calc(100% - 46px), calc(100% - 46px) 100%, 0 100%, 0 46px);
-    opacity: 0;
-    transform: scale(0.88);
-    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    filter: drop-shadow(0 0 28px rgba(37, 99, 235, 0.45));
+@media (max-width: 480px) {
+    .st-shield-wrap { width: 320px; height: 320px; --tri-offset: 122px; }
 }
 
-.small-shield-inner {
-    position: relative;
-    width: 100%;
+.st-shield-card {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.34s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: drop-shadow(0 0 32px rgba(37, 99, 235, 0.32));
+}
+
+.st-shield-glass {
     height: 100%;
-    background: rgba(22, 32, 66, 0.58);
+    padding: 0;
+    background: linear-gradient(145deg, rgba(26, 42, 84, 0.56) 0%, rgba(12, 20, 44, 0.68) 100%);
     backdrop-filter: blur(26px);
     -webkit-backdrop-filter: blur(26px);
-    clip-path: polygon(45px 0, 100% 0, 100% calc(100% - 45px), calc(100% - 45px) 100%, 0 100%, 0 45px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
 }
 
-/* 2 Balok Biru Menyala di Dalam Card Kecil (Meluncur Diagonal Menyatu & Membelah) */
-.shield-block {
+/* 2 Segitiga Sudut */
+.st-tri {
     position: absolute;
-    width: 62px;
-    height: 62px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #60A5FA 0%, #2563EB 60%, #1D4ED8 100%);
-    box-shadow: 0 0 26px rgba(59, 130, 246, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.45);
-    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-}
-
-/* Posisi Terpisah (Di Sudut Kiri-Atas & Kanan-Bawah Card Kecil) */
-.shield-block.block-tl { transform: translate(-74px, -74px) scale(0.92); }
-.shield-block.block-br { transform: translate(74px, 74px) scale(0.92); }
-
-/* State 1: Muncul & Menyatu ke Tengah */
-.small-shield-border.state-active {
-    opacity: 1;
-    transform: scale(1);
-}
-
-.small-shield-border.state-merged .block-tl,
-.small-shield-border.state-merged .block-br {
-    transform: translate(0, 0) scale(1.06);
-}
-
-/* State 2: Membelah Keluar & Membuka di Atas Card Besar */
-.small-shield-border.state-opening {
+    width: 72px;
+    height: 72px;
     opacity: 0;
-    transform: scale(1.1);
+    z-index: 35;
+    filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.78));
+    transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.28s ease,
+                filter 0.32s ease;
 }
 
-.small-shield-border.state-opening .block-tl { transform: translate(-86px, -86px) scale(0.85); opacity: 0; }
-.small-shield-border.state-opening .block-br { transform: translate(86px, 86px) scale(0.85); opacity: 0; }
+/* Posisi Awal/Akhir: Menempel di Pojok Kiri-Atas & Kanan-Bawah Card Shield */
+.st-tri-tl { transform: translate(calc(var(--tri-offset) * -1), calc(var(--tri-offset) * -1)) scale(0.95); }
+.st-tri-br { transform: translate(var(--tri-offset), var(--tri-offset)) scale(0.95); }
 
-/* Animasi Input Fokus (Saat Mengisi Email & Password) */
+/* State 1: Muncul di Pojok */
+.st-shield-wrap.phase-enter .st-shield-card { opacity: 1; transform: scale(1); }
+.st-shield-wrap.phase-enter .st-tri { opacity: 1; }
+
+/* State 2: Meluncur Diagonal Menyatu di Tengah Membentuk Kotak Terbelah '/' */
+.st-shield-wrap.phase-merge .st-shield-card { opacity: 1; transform: scale(1); }
+.st-shield-wrap.phase-merge .st-tri-tl,
+.st-shield-wrap.phase-merge .st-tri-br {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(1);
+    filter: drop-shadow(0 0 28px rgba(96, 165, 250, 0.95));
+}
+
+/* State 3: Meluncur Kembali ke Pojok & Memudar Sambil Card Besar Terbuka */
+.st-shield-wrap.phase-exit .st-shield-card { opacity: 0; transform: scale(0.96); }
+.st-shield-wrap.phase-exit .st-tri-tl {
+    opacity: 0;
+    transform: translate(calc(var(--tri-offset) * -1), calc(var(--tri-offset) * -1)) scale(0.9);
+}
+.st-shield-wrap.phase-exit .st-tri-br {
+    opacity: 0;
+    transform: translate(var(--tri-offset), var(--tri-offset)) scale(0.9);
+}
+
+/* Input Glass Styling & Focus Glow */
 .st-input-wrap {
     position: relative;
     transition: transform 0.25s ease;
@@ -430,66 +454,61 @@
 .st-input-wrap input[type="email"],
 .st-input-wrap input[type="password"],
 .st-input-wrap input[type="text"],
-.big-card-inner input[type="email"],
-.big-card-inner input[type="password"],
-.big-card-inner input[type="text"] {
-    background-color: rgba(15, 23, 42, 0.72) !important;
-    border: 1px solid rgba(59, 130, 246, 0.32) !important;
+.st-glass-body input[type="email"],
+.st-glass-body input[type="password"],
+.st-glass-body input[type="text"] {
+    background-color: rgba(11, 18, 38, 0.72) !important;
+    border: 1px solid rgba(59, 130, 246, 0.34) !important;
     color: #FFFFFF !important;
     border-radius: 0.75rem;
-    caret-color: #3B82F6;
+    caret-color: #60A5FA;
     transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
-.big-card-inner input::placeholder {
+.st-glass-body input::placeholder {
     color: rgba(148, 163, 184, 0.72) !important;
 }
 
 .st-input-wrap:focus-within input,
-.big-card-inner input:focus {
+.st-glass-body input:focus {
     border-color: #3B82F6 !important;
-    background-color: rgba(16, 26, 54, 0.90) !important;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22), 0 0 20px rgba(37, 99, 235, 0.35) !important;
-}
-
-.st-input-wrap:focus-within .st-input-icon {
-    color: #3B82F6;
-    transform: scale(1.14);
+    background-color: rgba(15, 26, 54, 0.92) !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22), 0 0 22px rgba(37, 99, 235, 0.35) !important;
 }
 
 .st-input-icon {
     transition: color 0.22s ease, transform 0.22s ease;
 }
 
-.big-card-inner input:-webkit-autofill,
-.big-card-inner input:-webkit-autofill:hover,
-.big-card-inner input:-webkit-autofill:focus,
-.big-card-inner input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px #0f172a inset !important;
+.st-input-wrap:focus-within .st-input-icon {
+    color: #60A5FA;
+    transform: scale(1.12);
+}
+
+.st-glass-body input:-webkit-autofill,
+.st-glass-body input:-webkit-autofill:hover,
+.st-glass-body input:-webkit-autofill:focus,
+.st-glass-body input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #0d1630 inset !important;
     -webkit-text-fill-color: #FFFFFF !important;
-    border: 1px solid rgba(59, 130, 246, 0.45) !important;
+    border: 1px solid rgba(59, 130, 246, 0.48) !important;
     transition: background-color 9999s ease-in-out 0s;
 }
 
-.big-card-inner input[type="checkbox"] {
+.st-glass-body input[type="checkbox"] {
     background-color: rgba(15, 23, 42, 0.78) !important;
     border-color: rgba(59, 130, 246, 0.45) !important;
 }
 
-.big-card-inner h1,
-.big-card-inner h2 {
-    color: #FFFFFF !important;
-}
-
-.big-card-inner label,
-.big-card-inner .text-slate-600 {
+.st-glass-body label,
+.st-glass-body .text-slate-600 {
     color: #CBD5E1 !important;
 }
 
-.big-card-inner .text-slate-500 {
+.st-glass-body .text-slate-500 {
     color: #94A3B8 !important;
 }
 
-.big-card-inner a.text-royal {
+.st-glass-body a.text-royal {
     color: #3B82F6 !important;
 }
