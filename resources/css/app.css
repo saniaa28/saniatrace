@@ -333,6 +333,7 @@
 }
 
 .sania-tilt-wrapper {
+    position: relative;
     transform-style: preserve-3d;
     transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
     transition: transform 0.22s ease-out;
@@ -342,31 +343,13 @@
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 3D Flip Container (0deg Front Form <-> 180deg Chamfered SaniaTrace Seal <-> 360deg Target Form) */
-.sania-flip-rotator {
-    display: grid;
-    grid-template-columns: 1fr;
-    transform-style: preserve-3d;
-    transition: transform 0.54s cubic-bezier(0.32, 0.08, 0.24, 1);
-    transform: rotateY(0deg);
-    will-change: transform;
-}
+/* ==========================================================================
+   2-Layer Chamfered Card System:
+   Layer 1 = .sania-main-card (Big Form Card)
+   Layer 2 = .sania-shield-wrap / .sania-shield-card (Compact Transition Shield)
+   ========================================================================== */
 
-.sania-flip-rotator.no-transition {
-    transition: none !important;
-}
-
-.sania-flip-rotator.is-brand-side {
-    transform: rotateY(180deg);
-}
-
-.sania-flip-rotator.is-complete-spin {
-    transform: rotateY(360deg);
-}
-
-/* Chamfered Frosted Navy-Slate Glass Card (Top-Right & Bottom-Left cut diagonally via clip-path) */
 .sania-glass-chamfer-face {
-    grid-area: 1 / 1;
     position: relative;
     background: linear-gradient(155deg, rgba(30, 41, 73, 0.72) 0%, rgba(22, 32, 66, 0.65) 55%, rgba(15, 23, 42, 0.76) 100%);
     backdrop-filter: blur(16px) saturate(140%);
@@ -380,9 +363,6 @@
         0 calc(100% - 26px)
     );
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    align-self: center;
 }
 
 /* Crisp 1.5px Royal Blue Chamfered Border Overlay Following Every Diagonal Edge */
@@ -391,7 +371,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.72) 0%, rgba(59, 130, 246, 0.24) 40%, rgba(16, 185, 129, 0.28) 65%, rgba(59, 130, 246, 0.72) 100%);
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.78) 0%, rgba(59, 130, 246, 0.28) 40%, rgba(16, 185, 129, 0.28) 65%, rgba(59, 130, 246, 0.78) 100%);
     clip-path: polygon(
         evenodd,
         0 0,
@@ -411,13 +391,142 @@
     );
 }
 
-.sania-glass-face-front {
-    transform: rotateY(0deg) translateZ(2px);
+/* Layer 1: Main Form Card */
+.sania-main-card {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.50s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
 }
 
-.sania-glass-face-back {
-    transform: rotateY(180deg) translateZ(2px);
-    min-height: 440px;
+.sania-form-content {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.30s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+}
+
+/* Layer 2 Wrapper & Compact Glass Shield Card */
+.sania-shield-wrap {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(1.16);
+    filter: drop-shadow(0 0 26px rgba(59, 130, 246, 0.45));
+    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.50s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+}
+
+.sania-shield-card {
+    width: 270px;
+    height: 256px;
+    background: linear-gradient(145deg, rgba(30, 48, 92, 0.80) 0%, rgba(15, 23, 42, 0.88) 100%);
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    clip-path: polygon(
+        0 0,
+        calc(100% - 24px) 0,
+        100% 24px,
+        100% 100%,
+        24px 100%,
+        0 calc(100% - 24px)
+    );
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.sania-shield-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(96, 165, 250, 0.95) 0%, rgba(59, 130, 246, 0.45) 38%, rgba(16, 185, 129, 0.45) 65%, rgba(96, 165, 250, 0.95) 100%);
+    clip-path: polygon(
+        evenodd,
+        0 0,
+        calc(100% - 24px) 0,
+        100% 24px,
+        100% 100%,
+        24px 100%,
+        0 calc(100% - 24px),
+        0 0,
+        1.75px 1.75px,
+        1.75px calc(100% - 24.7px),
+        24.7px calc(100% - 1.75px),
+        calc(100% - 1.75px) calc(100% - 1.75px),
+        calc(100% - 1.75px) 24.7px,
+        calc(100% - 24.7px) 1.75px,
+        1.75px 1.75px
+    );
+}
+
+/* Intro Closed State (Initial Page Load Frame Before Opening) */
+.sania-stage-layers.phase-intro-closed .sania-main-card {
+    opacity: 0.25;
+    transform: scale(0.95);
+    transition: none;
+}
+
+.sania-stage-layers.phase-intro-closed .sania-form-content {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: none;
+}
+
+.sania-stage-layers.phase-intro-closed .sania-shield-wrap {
+    opacity: 1;
+    transform: scale(1.05);
+    transition: none;
+}
+
+/* Prep State Before Closing Transition */
+.sania-stage-layers.phase-shield-prep .sania-shield-wrap {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: none !important;
+}
+
+/* Step 1 (Menutup / Morphing): Card Besar meredup + Form fade out, Card Kecil membesar masuk (scale 0.8 -> 1.05) */
+.sania-stage-layers.phase-closing .sania-form-content {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sania-stage-layers.phase-closing .sania-main-card {
+    opacity: 0.32;
+    transform: scale(0.95);
+    transition: opacity 0.34s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sania-stage-layers.phase-closing .sania-shield-wrap {
+    opacity: 1;
+    transform: scale(1.05);
+    transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Step 2 (Membuka / Reveal): 2 Card bertumpuk saling membuka (Card Kecil 1.05 -> 1.16 memudar, Card Besar 0.95 -> 1 muncul) */
+.sania-stage-layers.phase-opening .sania-shield-wrap {
+    opacity: 0;
+    transform: scale(1.16);
+    transition: opacity 0.50s cubic-bezier(0.22, 1, 0.36, 1), transform 0.50s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sania-stage-layers.phase-opening .sania-main-card {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.50s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sania-stage-layers.phase-opening .sania-form-content {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.42s ease 0.08s, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
 }
 
 /* Staggered Entrance Animation for Form Elements */

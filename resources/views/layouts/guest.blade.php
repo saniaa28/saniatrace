@@ -42,7 +42,7 @@
             @if ($frameless)
                 {{ $slot }}
             @else
-                <div class="sania-glass-chamfer-face sania-glass-face-front p-8 sm:p-10">
+                <div class="sania-glass-chamfer-face p-8 sm:p-10">
                     {{ $slot }}
                 </div>
             @endif
