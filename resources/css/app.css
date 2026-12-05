@@ -237,272 +237,340 @@
 }
 
 /* ==========================================================================
-   Glassy Login & Register Form V3 (Kinetic Counter-Rotating Glass Spin)
+   SaniaTrace Futuristic Glassy Auth Theme (Navy / Royal Blue / Emerald)
    ========================================================================== */
 
-.glass-auth-canvas {
-    background-color: #040914;
+.sania-auth-canvas {
+    background-color: #0F172A;
     background-image:
-        radial-gradient(620px circle at 50% 48%, rgba(14, 165, 233, 0.25), transparent 56%),
-        radial-gradient(460px circle at 24% 26%, rgba(37, 99, 235, 0.17), transparent 55%),
-        radial-gradient(460px circle at 76% 74%, rgba(56, 189, 248, 0.16), transparent 55%),
-        linear-gradient(155deg, #030610 0%, #071022 50%, #09152E 100%);
+        radial-gradient(760px circle at 50% 42%, rgba(37, 99, 235, 0.22), transparent 60%),
+        radial-gradient(520px circle at 18% 20%, rgba(16, 185, 129, 0.10), transparent 55%),
+        radial-gradient(560px circle at 84% 82%, rgba(59, 130, 246, 0.16), transparent 58%),
+        linear-gradient(155deg, #0F172A 0%, #162042 52%, #1E2949 100%);
     background-attachment: fixed;
 }
 
-.glass-v3-stage {
-    perspective: 1200px;
-    transform-style: preserve-3d;
+/* Subtle architectural grid & ambient animated light lines */
+.sania-ambient-grid {
+    background-image:
+        linear-gradient(rgba(59, 130, 246, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.85) 20%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.85) 20%, transparent 78%);
 }
 
-.glass-v3-aura {
-    background: radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.36), rgba(56, 189, 248, 0.12) 52%, transparent 74%);
-    filter: blur(38px);
-    transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.glass-v3-stage.is-spinning .glass-v3-aura,
-.glass-v3-stage.is-spinning-reverse .glass-v3-aura {
-    opacity: 1;
-    transform: scale(1.22);
-}
-
-.glass-v3-plane-1,
-.glass-v3-plane-2 {
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+.sania-beam {
+    position: absolute;
+    height: 1.5px;
+    width: 48vw;
+    min-width: 340px;
+    border-radius: 9999px;
+    opacity: 0;
+    pointer-events: none;
     will-change: transform, opacity;
-    transition: border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-.glass-v3-plane-1 {
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.20) 0%, rgba(14, 165, 233, 0.04) 50%, rgba(56, 189, 248, 0.18) 100%);
-    border: 1.5px solid rgba(56, 189, 248, 0.50);
-    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.44), 0 0 28px rgba(56, 189, 248, 0.20);
-    transform: rotate(-6deg) scale(1.01);
-    animation: v3FloatA 7s ease-in-out infinite;
+.sania-beam-blue-1 {
+    top: 22%;
+    left: -30%;
+    background: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.18) 25%, rgba(59, 130, 246, 0.78) 65%, rgba(147, 197, 253, 0.95) 85%, transparent 100%);
+    box-shadow: 0 0 18px rgba(59, 130, 246, 0.55);
+    transform: rotate(-16deg);
+    animation: saniaBeamSweepA 11s ease-in-out infinite;
 }
 
-.glass-v3-plane-2 {
-    background: linear-gradient(225deg, rgba(96, 165, 250, 0.18) 0%, rgba(15, 23, 42, 0.08) 50%, rgba(56, 189, 248, 0.16) 100%);
-    border: 1.5px solid rgba(96, 165, 250, 0.38);
-    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.44);
-    transform: rotate(5deg) scale(1.01);
-    animation: v3FloatB 8.5s ease-in-out infinite;
+.sania-beam-blue-2 {
+    bottom: 24%;
+    right: -32%;
+    background: linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.85) 35%, rgba(59, 130, 246, 0.45) 75%, transparent 100%);
+    box-shadow: 0 0 18px rgba(37, 99, 235, 0.50);
+    transform: rotate(-16deg);
+    animation: saniaBeamSweepB 13.5s ease-in-out 2s infinite;
 }
 
-@keyframes v3FloatA {
-    0%, 100% { transform: rotate(-6deg) translate3d(0, 0, 0) scale(1.01); }
-    50% { transform: rotate(-4deg) translate3d(-2px, -3px, 0) scale(1.02); }
+.sania-beam-emerald {
+    top: 62%;
+    left: -28%;
+    width: 38vw;
+    background: linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.14) 30%, rgba(16, 185, 129, 0.58) 72%, transparent 100%);
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.38);
+    transform: rotate(14deg);
+    animation: saniaBeamSweepC 15s ease-in-out 4s infinite;
 }
 
-@keyframes v3FloatB {
-    0%, 100% { transform: rotate(5deg) translate3d(0, 0, 0) scale(1.01); }
-    50% { transform: rotate(7deg) translate3d(2px, 3px, 0) scale(1.02); }
+@keyframes saniaBeamSweepA {
+    0% { transform: translate3d(-15vw, -4vh, 0) rotate(-16deg); opacity: 0; }
+    20% { opacity: 0.75; }
+    80% { opacity: 0.65; }
+    100% { transform: translate3d(135vw, 14vh, 0) rotate(-16deg); opacity: 0; }
 }
 
-/* Entrance choreography on initial page load */
-.glass-v3-stage.entrance-ready .glass-v3-plane-1 {
-    animation: v3PlaneEnterA 0.85s cubic-bezier(0.22, 1, 0.36, 1) both, v3FloatA 7s ease-in-out 0.85s infinite;
+@keyframes saniaBeamSweepB {
+    0% { transform: translate3d(15vw, 4vh, 0) rotate(-16deg); opacity: 0; }
+    22% { opacity: 0.72; }
+    78% { opacity: 0.60; }
+    100% { transform: translate3d(-135vw, -16vh, 0) rotate(-16deg); opacity: 0; }
 }
 
-.glass-v3-stage.entrance-ready .glass-v3-plane-2 {
-    animation: v3PlaneEnterB 0.85s cubic-bezier(0.22, 1, 0.36, 1) both, v3FloatB 8.5s ease-in-out 0.85s infinite;
+@keyframes saniaBeamSweepC {
+    0% { transform: translate3d(-10vw, 6vh, 0) rotate(14deg); opacity: 0; }
+    25% { opacity: 0.55; }
+    75% { opacity: 0.48; }
+    100% { transform: translate3d(135vw, -14vh, 0) rotate(14deg); opacity: 0; }
 }
 
-.glass-v3-stage.entrance-ready .glass-v3-shell {
-    animation: v3ShellEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Stage, Ambient Focus Orb & Mouse 3D Parallax Wrapper */
+.sania-auth-stage {
+    perspective: 1200px;
 }
 
-@keyframes v3PlaneEnterA {
-    0% { opacity: 0; transform: rotate(-28deg) scale(0.9); }
-    100% { opacity: 1; transform: rotate(-6deg) scale(1.01); }
+.sania-focus-orb {
+    background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.34) 0%, rgba(16, 185, 129, 0.12) 44%, transparent 72%);
+    filter: blur(42px);
+    transform: translate3d(var(--orb-x, 0px), var(--orb-y, 0px), 0) scale(var(--orb-scale, 1));
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
 }
 
-@keyframes v3PlaneEnterB {
-    0% { opacity: 0; transform: rotate(24deg) scale(0.9); }
-    100% { opacity: 1; transform: rotate(5deg) scale(1.01); }
+.sania-tilt-wrapper {
+    transform-style: preserve-3d;
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 0.22s ease-out;
 }
 
-@keyframes v3ShellEnter {
-    0% { opacity: 0; transform: perspective(1200px) rotateZ(12deg) rotateY(-16deg) scale(0.93); }
-    100% { opacity: 1; transform: perspective(1200px) rotateZ(0deg) rotateY(0deg) scale(1); }
+.sania-tilt-wrapper.is-resetting {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Forward transition (Sign In -> Create Account): matching Glassy v3 video 00:01 */
-.glass-v3-stage.is-spinning .glass-v3-shell {
-    animation: v3ShellSpinFwd 0.78s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
-}
-
-.glass-v3-stage.is-spinning .glass-v3-plane-1 {
-    border-color: rgba(125, 211, 252, 0.78);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 42px rgba(56, 189, 248, 0.42);
-    animation: v3PlaneSpinFwdA 0.78s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
-}
-
-.glass-v3-stage.is-spinning .glass-v3-plane-2 {
-    border-color: rgba(147, 197, 253, 0.68);
-    animation: v3PlaneSpinFwdB 0.78s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
-}
-
-/* Reverse transition (Create Account -> Sign In): matching Glassy v3 video 00:04 */
-.glass-v3-stage.is-spinning-reverse .glass-v3-shell {
-    animation: v3ShellSpinRev 0.78s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
-}
-
-.glass-v3-stage.is-spinning-reverse .glass-v3-plane-1 {
-    border-color: rgba(125, 211, 252, 0.78);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 42px rgba(56, 189, 248, 0.42);
-    animation: v3PlaneSpinRevA 0.78s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
-}
-
-.glass-v3-stage.is-spinning-reverse .glass-v3-plane-2 {
-    border-color: rgba(147, 197, 253, 0.68);
-    animation: v3PlaneSpinRevB 0.78s cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
-}
-
-@keyframes v3ShellSpinFwd {
-    0% { transform: perspective(1200px) rotateZ(0deg) rotateX(0deg) rotateY(0deg) scale(1); }
-    35% { transform: perspective(1200px) rotateZ(42deg) rotateX(10deg) rotateY(-14deg) scale(0.92); }
-    72% { transform: perspective(1200px) rotateZ(148deg) rotateX(6deg) rotateY(10deg) scale(0.95); }
-    100% { transform: perspective(1200px) rotateZ(180deg) rotateX(0deg) rotateY(0deg) scale(1); }
-}
-
-@keyframes v3ShellSpinRev {
-    0% { transform: perspective(1200px) rotateZ(0deg) rotateX(0deg) rotateY(0deg) scale(1); }
-    35% { transform: perspective(1200px) rotateZ(-42deg) rotateX(10deg) rotateY(14deg) scale(0.92); }
-    72% { transform: perspective(1200px) rotateZ(-148deg) rotateX(6deg) rotateY(-10deg) scale(0.95); }
-    100% { transform: perspective(1200px) rotateZ(-180deg) rotateX(0deg) rotateY(0deg) scale(1); }
-}
-
-@keyframes v3PlaneSpinFwdA {
-    0% { transform: rotate(-6deg) scale(1.01); }
-    38% { transform: rotate(-48deg) scale(1.05); }
-    100% { transform: rotate(-186deg) scale(1.01); }
-}
-
-@keyframes v3PlaneSpinFwdB {
-    0% { transform: rotate(5deg) scale(1.01); }
-    38% { transform: rotate(46deg) scale(1.04); }
-    100% { transform: rotate(185deg) scale(1.01); }
-}
-
-@keyframes v3PlaneSpinRevA {
-    0% { transform: rotate(-6deg) scale(1.01); }
-    38% { transform: rotate(42deg) scale(1.05); }
-    100% { transform: rotate(174deg) scale(1.01); }
-}
-
-@keyframes v3PlaneSpinRevB {
-    0% { transform: rotate(5deg) scale(1.01); }
-    38% { transform: rotate(-44deg) scale(1.04); }
-    100% { transform: rotate(-175deg) scale(1.01); }
-}
-
-.glass-v3-shell {
-    position: relative;
-    background:
-        radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 55%),
-        radial-gradient(ellipse at 50% 100%, rgba(56, 189, 248, 0.14) 0%, transparent 55%),
-        linear-gradient(155deg, rgba(16, 36, 68, 0.50) 0%, rgba(8, 19, 39, 0.66) 50%, rgba(16, 36, 68, 0.50) 100%);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow:
-        0 26px 65px -12px rgba(0, 0, 0, 0.80),
-        0 0 40px -8px rgba(14, 165, 233, 0.30),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+/* 3D Flip Container (0deg Front Form <-> 180deg Chamfered SaniaTrace Seal <-> 360deg Target Form) */
+.sania-flip-rotator {
+    display: grid;
+    grid-template-columns: 1fr;
+    transform-style: preserve-3d;
+    transition: transform 0.54s cubic-bezier(0.32, 0.08, 0.24, 1);
+    transform: rotateY(0deg);
     will-change: transform;
 }
 
-.glass-v3-shell::before {
+.sania-flip-rotator.no-transition {
+    transition: none !important;
+}
+
+.sania-flip-rotator.is-brand-side {
+    transform: rotateY(180deg);
+}
+
+.sania-flip-rotator.is-complete-spin {
+    transform: rotateY(360deg);
+}
+
+/* Chamfered Frosted Navy-Slate Glass Card (Top-Right & Bottom-Left cut diagonally via clip-path) */
+.sania-glass-chamfer-face {
+    grid-area: 1 / 1;
+    position: relative;
+    background: linear-gradient(155deg, rgba(30, 41, 73, 0.72) 0%, rgba(22, 32, 66, 0.65) 55%, rgba(15, 23, 42, 0.76) 100%);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    clip-path: polygon(
+        0 0,
+        calc(100% - 26px) 0,
+        100% 26px,
+        100% 100%,
+        26px 100%,
+        0 calc(100% - 26px)
+    );
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    align-self: center;
+}
+
+/* Crisp 1.5px Royal Blue Chamfered Border Overlay Following Every Diagonal Edge */
+.sania-glass-chamfer-face::after {
     content: "";
     position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1.5px;
-    background: linear-gradient(135deg, rgba(125, 211, 252, 0.82) 0%, rgba(56, 189, 248, 0.22) 26%, rgba(255, 255, 255, 0.06) 50%, rgba(56, 189, 248, 0.22) 74%, rgba(125, 211, 252, 0.82) 100%);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+    inset: 0;
     pointer-events: none;
-    transition: filter 0.3s ease;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.72) 0%, rgba(59, 130, 246, 0.24) 40%, rgba(16, 185, 129, 0.28) 65%, rgba(59, 130, 246, 0.72) 100%);
+    clip-path: polygon(
+        evenodd,
+        0 0,
+        calc(100% - 26px) 0,
+        100% 26px,
+        100% 100%,
+        26px 100%,
+        0 calc(100% - 26px),
+        0 0,
+        1.5px 1.5px,
+        1.5px calc(100% - 26.6px),
+        26.6px calc(100% - 1.5px),
+        calc(100% - 1.5px) calc(100% - 1.5px),
+        calc(100% - 1.5px) 26.6px,
+        calc(100% - 26.6px) 1.5px,
+        1.5px 1.5px
+    );
 }
 
-.glass-v3-stage.is-spinning .glass-v3-shell::before,
-.glass-v3-stage.is-spinning-reverse .glass-v3-shell::before {
-    filter: brightness(1.35) drop-shadow(0 0 10px rgba(56, 189, 248, 0.65));
+.sania-glass-face-front {
+    transform: rotateY(0deg) translateZ(2px);
 }
 
-.glass-v3-content {
-    transition: opacity 0.20s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), filter 0.20s ease;
+.sania-glass-face-back {
+    transform: rotateY(180deg) translateZ(2px);
+    min-height: 440px;
 }
 
-.glass-v3-content.is-fading-out {
+/* Staggered Entrance Animation for Form Elements */
+.sania-stagger {
     opacity: 0;
-    transform: scale(0.95);
-    filter: blur(4px);
+    transform: translateY(14px);
+    animation: saniaStaggerIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--stagger-delay, 0ms);
+}
+
+@keyframes saniaStaggerIn {
+    0% { opacity: 0; transform: translateY(14px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Interactive Sweeping Glowing Input Wrapper on Focus & Typing */
+.sania-input-shell {
+    position: relative;
+    border-radius: 0.75rem;
+    padding: 1px;
+    background: rgba(59, 130, 246, 0.24);
+    transition: box-shadow 0.28s ease, background 0.28s ease;
+    overflow: hidden;
+}
+
+.sania-input-shell::before {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 240deg,
+        rgba(59, 130, 246, 0.95) 300deg,
+        rgba(16, 185, 129, 0.75) 335deg,
+        transparent 360deg
+    );
+    opacity: 0;
+    transition: opacity 0.28s ease;
     pointer-events: none;
 }
 
-.glass-v3-content.is-fading-in {
-    animation: v3ContentReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.sania-input-shell:focus-within {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22), 0 0 20px rgba(37, 99, 235, 0.28);
 }
 
-@keyframes v3ContentReveal {
-    0% { opacity: 0; transform: translateY(10px) scale(0.97); filter: blur(3px); }
-    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+.sania-input-shell:focus-within::before {
+    opacity: 1;
+    animation: saniaBorderSweep 2.4s linear infinite;
 }
 
-.glass-v3-shell h1,
-.glass-v3-shell h2 {
+.sania-input-shell.is-typing::before {
+    animation-duration: 1.2s;
+}
+
+@keyframes saniaBorderSweep {
+    to { transform: rotate(360deg); }
+}
+
+.sania-input-inner {
+    position: relative;
+    z-index: 1;
+    border-radius: calc(0.75rem - 1px);
+    background-color: rgba(15, 23, 42, 0.76);
+}
+
+.sania-input-icon {
+    transition: color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+}
+
+.sania-input-shell:focus-within .sania-input-icon {
+    color: #3B82F6;
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.65));
+}
+
+.sania-field-label {
+    color: #CBD5E1;
+    transition: color 0.22s ease, transform 0.22s ease;
+}
+
+.sania-field-group:focus-within .sania-field-label {
+    color: #FFFFFF;
+}
+
+.sania-glass-chamfer-face input[type="email"],
+.sania-glass-chamfer-face input[type="password"],
+.sania-glass-chamfer-face input[type="text"] {
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
     color: #FFFFFF !important;
+    caret-color: #3B82F6;
 }
 
-.glass-v3-shell label,
-.glass-v3-shell .text-slate-600 {
-    color: #E2E8F0 !important;
+.sania-glass-chamfer-face input::placeholder {
+    color: rgba(148, 163, 184, 0.72) !important;
+    transition: transform 0.22s ease, color 0.22s ease;
 }
 
-.glass-v3-shell .text-slate-500 {
-    color: #94A3B8 !important;
+.sania-glass-chamfer-face input:focus::placeholder {
+    color: rgba(203, 213, 225, 0.85) !important;
+    transform: translateX(3px);
 }
 
-.glass-v3-shell input[type="email"],
-.glass-v3-shell input[type="password"],
-.glass-v3-shell input[type="text"] {
-    background-color: rgba(255, 255, 255, 0.06) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    color: #FFFFFF !important;
-    border-radius: 0.75rem;
-    caret-color: #38BDF8;
-}
-
-.glass-v3-shell input::placeholder {
-    color: rgba(148, 163, 184, 0.70) !important;
-}
-
-.glass-v3-shell input:focus {
-    border-color: rgba(56, 189, 248, 0.80) !important;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22) !important;
-    background-color: rgba(255, 255, 255, 0.10) !important;
-}
-
-.glass-v3-shell input:-webkit-autofill,
-.glass-v3-shell input:-webkit-autofill:hover,
-.glass-v3-shell input:-webkit-autofill:focus,
-.glass-v3-shell input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px #0c1a36 inset !important;
+.sania-glass-chamfer-face input:-webkit-autofill,
+.sania-glass-chamfer-face input:-webkit-autofill:hover,
+.sania-glass-chamfer-face input:-webkit-autofill:focus,
+.sania-glass-chamfer-face input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #111b36 inset !important;
     -webkit-text-fill-color: #FFFFFF !important;
-    border: 1px solid rgba(56, 189, 248, 0.42) !important;
+    border: 0 !important;
     transition: background-color 9999s ease-in-out 0s;
 }
 
-.glass-v3-shell input[type="checkbox"] {
-    background-color: rgba(255, 255, 255, 0.08) !important;
-    border-color: rgba(255, 255, 255, 0.30) !important;
+.sania-glass-chamfer-face input[type="checkbox"] {
+    background-color: rgba(15, 23, 42, 0.72) !important;
+    border-color: rgba(59, 130, 246, 0.45) !important;
 }
 
-.glass-v3-shell a.text-royal {
-    color: #38BDF8 !important;
+.sania-glass-chamfer-face h1,
+.sania-glass-chamfer-face h2 {
+    color: #FFFFFF !important;
+}
+
+.sania-glass-chamfer-face label,
+.sania-glass-chamfer-face .text-slate-600 {
+    color: #CBD5E1 !important;
+}
+
+.sania-glass-chamfer-face .text-slate-500 {
+    color: #94A3B8 !important;
+}
+
+.sania-glass-chamfer-face a.text-royal {
+    color: #3B82F6 !important;
+}
+
+.sania-glass-chamfer-face :not(.sania-input-inner) > input[type="email"],
+.sania-glass-chamfer-face :not(.sania-input-inner) > input[type="password"],
+.sania-glass-chamfer-face :not(.sania-input-inner) > input[type="text"] {
+    background-color: rgba(15, 23, 42, 0.72) !important;
+    border: 1px solid rgba(59, 130, 246, 0.35) !important;
+    border-radius: 0.75rem !important;
+    padding: 0.625rem 0.875rem !important;
+}
+
+/* Emerald shimmer pulse on the Chamfered Mid-Flip SaniaTrace Seal */
+.sania-seal-pulse {
+    animation: saniaSealGlow 1.8s ease-in-out infinite;
+}
+
+@keyframes saniaSealGlow {
+    0%, 100% { filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.45)); transform: scale(1); }
+    50% { filter: drop-shadow(0 0 24px rgba(16, 185, 129, 0.55)); transform: scale(1.03); }
 }
