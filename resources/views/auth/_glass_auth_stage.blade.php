@@ -456,6 +456,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const SPRING_EASE = 'cubic-bezier(0.34, 1.38, 0.64, 1)';
     const stage = document.getElementById('stGlassStage');
     const shakeWrap = document.getElementById('stShockShakeWrap');
     const card3D = document.getElementById('stCard3D');
@@ -817,13 +818,13 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
-    function triggerCollisionImpact(d, shockwaveDuration = 650) {
-        // 1) Soft Breathing Card Pulse (380ms elastic scale micro-pulse, zero harsh X/Y shake)
+    function triggerCollisionImpact(d, shockwaveDuration = 560) {
+        // 1) Damped Spring Recoil on Card Wrapper (520ms elastic micro-bounce)
         if (shakeWrap) {
             shakeWrap.classList.remove('is-impact-shaking');
             void shakeWrap.offsetWidth;
             shakeWrap.classList.add('is-impact-shaking');
-            setTimeout(() => shakeWrap.classList.remove('is-impact-shaking'), 390);
+            setTimeout(() => shakeWrap.classList.remove('is-impact-shaking'), 540);
         }
 
         // 2) Central 2px Glowing Diagonal Energy Seam (#E7F7FF)
@@ -831,11 +832,11 @@ document.addEventListener('DOMContentLoaded', () => {
             energySeam.animate(
                 [
                     { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(0.45)', opacity: 0 },
-                    { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(1.0)', opacity: 0.88, offset: 0.24 },
-                    { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(0.92)', opacity: 0.65, offset: 0.65 },
+                    { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(1.0)', opacity: 0.85, offset: 0.24 },
+                    { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(0.92)', opacity: 0.55, offset: 0.65 },
                     { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(0.5)', opacity: 0 },
                 ],
-                { duration: Math.min(400, shockwaveDuration), easing: EASE, fill: 'forwards' }
+                { duration: Math.min(440, shockwaveDuration), easing: EASE, fill: 'forwards' }
             );
         }
 
@@ -844,70 +845,76 @@ document.addEventListener('DOMContentLoaded', () => {
             centerFlash.animate(
                 [
                     { transform: 'translate(-50%, -50%) scale(0.4)', opacity: 0 },
-                    { transform: 'translate(-50%, -50%) scale(0.82)', opacity: 0.65, offset: 0.24 },
-                    { transform: 'translate(-50%, -50%) scale(1.22)', opacity: 0.32, offset: 0.65 },
-                    { transform: 'translate(-50%, -50%) scale(1.6)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) scale(0.85)', opacity: 0.60, offset: 0.22 },
+                    { transform: 'translate(-50%, -50%) scale(1.28)', opacity: 0.28, offset: 0.60 },
+                    { transform: 'translate(-50%, -50%) scale(1.65)', opacity: 0 },
                 ],
                 { duration: shockwaveDuration, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
             );
         }
 
-        // 4) Gentle Central Unified Box Breathing Pulse (1 -> 1.06 -> 1 relative to 1.375x)
+        // 4) Soft Jelly Bounce on Unified Central Box (scale 0.92 -> 1.11 -> 0.97 -> 1.02 -> 1 relative to 1.375x, 380ms)
+        const baseScale = 1.375;
         shardTL.animate(
             [
-                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.375)` },
-                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.4575)`, offset: 0.42 },
-                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.375)` },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(${(baseScale * 0.92).toFixed(4)})` },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(${(baseScale * 1.11).toFixed(4)})`, offset: 0.28 },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(${(baseScale * 0.97).toFixed(4)})`, offset: 0.56 },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(${(baseScale * 1.02).toFixed(4)})`, offset: 0.78 },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(${baseScale})` },
             ],
-            { duration: 320, easing: EASE, fill: 'forwards' }
+            { duration: 380, easing: EASE, fill: 'forwards' }
         );
         shardBR.animate(
             [
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.375)` },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.4575)`, offset: 0.42 },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.375)` },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(${(baseScale * 0.92).toFixed(4)})` },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(${(baseScale * 1.11).toFixed(4)})`, offset: 0.28 },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(${(baseScale * 0.97).toFixed(4)})`, offset: 0.56 },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(${(baseScale * 1.02).toFixed(4)})`, offset: 0.78 },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(${baseScale})` },
             ],
-            { duration: 320, easing: EASE, fill: 'forwards' }
+            { duration: 380, easing: EASE, fill: 'forwards' }
         );
 
-        // 5) Soft Feathered Ripple Rings at z-index: 40 (dreamy smooth fade: 0 -> 0.68 -> 0.30 -> 0)
+        // 5) Soft Liquid Halo Rings (radial-gradient mist: scale 0.55 -> 3.6, opacity 0 -> 0.78 -> 0.35 -> 0 over 560ms)
+        const haloDuration = Math.max(560, shockwaveDuration);
         const ring1Keyframes = [
-            { transform: 'translate(-50%, -50%) scale(0.65)', opacity: 0 },
-            { transform: 'translate(-50%, -50%) scale(1.52)', opacity: 0.68, offset: 0.25 },
-            { transform: 'translate(-50%, -50%) scale(2.72)', opacity: 0.30, offset: 0.65 },
-            { transform: 'translate(-50%, -50%) scale(3.5)', opacity: 0 },
+            { transform: 'translate(-50%, -50%) scale(0.55)', opacity: 0 },
+            { transform: 'translate(-50%, -50%) scale(1.48)', opacity: 0.78, offset: 0.22 },
+            { transform: 'translate(-50%, -50%) scale(2.68)', opacity: 0.35, offset: 0.60 },
+            { transform: 'translate(-50%, -50%) scale(3.6)', opacity: 0 },
         ];
-        const ring1Timing = { duration: shockwaveDuration, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' };
+        const ring1Timing = { duration: haloDuration, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' };
 
         if (shockwave1) shockwave1.animate(ring1Keyframes, ring1Timing);
         if (shockwaveCore) {
             shockwaveCore.animate(
                 [
-                    { transform: 'translate(-50%, -50%) scale(0.65)', opacity: 0 },
-                    { transform: 'translate(-50%, -50%) scale(1.52)', opacity: 0.48, offset: 0.25 },
-                    { transform: 'translate(-50%, -50%) scale(2.72)', opacity: 0.20, offset: 0.65 },
-                    { transform: 'translate(-50%, -50%) scale(3.5)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) scale(0.55)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) scale(1.48)', opacity: 0.55, offset: 0.22 },
+                    { transform: 'translate(-50%, -50%) scale(2.68)', opacity: 0.22, offset: 0.60 },
+                    { transform: 'translate(-50%, -50%) scale(3.6)', opacity: 0 },
                 ],
                 ring1Timing
             );
         }
         if (shockwave2) {
-            const ring2Delay = 110;
+            const ring2Delay = 100;
             shockwave2.animate(
                 [
-                    { transform: 'translate(-50%, -50%) scale(0.65)', opacity: 0 },
-                    { transform: 'translate(-50%, -50%) scale(1.60)', opacity: 0.54, offset: 0.25 },
-                    { transform: 'translate(-50%, -50%) scale(2.85)', opacity: 0.24, offset: 0.65 },
-                    { transform: 'translate(-50%, -50%) scale(3.5)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) scale(0.55)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) scale(1.52)', opacity: 0.64, offset: 0.22 },
+                    { transform: 'translate(-50%, -50%) scale(2.74)', opacity: 0.28, offset: 0.60 },
+                    { transform: 'translate(-50%, -50%) scale(3.6)', opacity: 0 },
                 ],
-                { duration: Math.max(280, shockwaveDuration - ring2Delay), delay: ring2Delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+                { duration: Math.max(460, haloDuration - ring2Delay), delay: ring2Delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
             );
         }
 
-        // 6) Gentle Outer Card Border Glow When Ripple Reaches Rim
+        // 6) Gentle Outer Card Border Glow When Liquid Halo Reaches Rim
         setTimeout(() => {
             card3D.classList.add('is-border-surging');
-            setTimeout(() => card3D.classList.remove('is-border-surging'), 280);
+            setTimeout(() => card3D.classList.remove('is-border-surging'), 320);
         }, 120);
     }
 
@@ -916,15 +923,15 @@ document.addEventListener('DOMContentLoaded', () => {
         lockCardDimensions();
         formContent.classList.add('is-leaving');
 
-        // 0ms -> 160ms: Form content fades & hides cleanly without altering locked card height
-        await wait(160);
+        // 0ms -> 140ms: Form content fades & hides cleanly without altering locked card height
+        await wait(140);
 
-        // 160ms -> 420ms (260ms): Only the 2 original shards glide into center while turning glowing glossy blue
+        // 140ms -> 500ms (360ms spring overshoot): Both corner shards swing smoothly to center
         const d = computeShardTravel();
         shardTL.classList.add('is-energized');
         shardBR.classList.add('is-energized');
 
-        const glideInOpts = { duration: 260, easing: EASE, fill: 'forwards' };
+        const glideInOpts = { duration: 360, easing: SPRING_EASE, fill: 'forwards' };
         const tlIn = shardTL.animate(
             [
                 { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
@@ -942,11 +949,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         await Promise.all([tlIn.finished.catch(() => {}), brIn.finished.catch(() => {})]);
 
-        // 420ms: COLLISION! Trigger impactShake + box pulse + flash + 650ms Ring 1 & Ring 2
-        triggerCollisionImpact(d);
+        // 500ms: COLLISION! Trigger damped spring + jelly bounce + 560ms soft liquid halos
+        triggerCollisionImpact(d, 560);
 
-        // 420ms -> 750ms (330ms): Hold & let rings sweep broadly across card
-        await wait(330);
+        // Let liquid halo bloom smoothly before shards swing back out
+        await wait(440);
         return d;
     }
 
@@ -972,11 +979,11 @@ document.addEventListener('DOMContentLoaded', () => {
             card3D.style.height = `${targetH}px`;
         }
 
-        // 750ms -> 1050ms (300ms): Return shards to TL/BR corners while cooling back to solid dark smoked glass
+        // Spring overshoot opening back to corners (360ms)
         shardTL.classList.remove('is-energized');
         shardBR.classList.remove('is-energized');
 
-        const returnOpts = { duration: 300, easing: EASE, fill: 'forwards' };
+        const returnOpts = { duration: 360, easing: SPRING_EASE, fill: 'forwards' };
         const tlOut = shardTL.animate(
             [
                 { transform: `translate(${deltas.tlX}px, ${deltas.tlY}px) rotate(0deg) scale(1.375)` },
@@ -1074,7 +1081,7 @@ document.addEventListener('DOMContentLoaded', () => {
             shardTL.classList.remove('is-energized');
             shardBR.classList.remove('is-energized');
 
-            const returnOpts = { duration: 240, easing: EASE, fill: 'forwards' };
+            const returnOpts = { duration: 360, easing: SPRING_EASE, fill: 'forwards' };
             const tlOut = shardTL.animate(
                 [
                     { transform: `translate(${deltas.tlX}px, ${deltas.tlY}px) rotate(0deg) scale(1.375)` },
@@ -1180,26 +1187,26 @@ document.addEventListener('DOMContentLoaded', () => {
         tShiftY = 0;
         near = 0.25;
 
-        // Forgot-password uses status flash redirect back to same view -> animate 800ms then submit once
+        // Forgot-password uses status flash redirect back to same view -> animate then submit once
         if (modeKey === 'forgot') {
             cancelTransitionAnimations();
             lockCardDimensions();
             formContent.classList.add('is-leaving--fast');
-            await wait(120);
+            await wait(110);
             const d = computeShardTravel();
             shardTL.classList.add('is-energized');
             shardBR.classList.add('is-energized');
-            const glideOpts = { duration: 260, easing: EASE, fill: 'forwards' };
+            const glideOpts = { duration: 340, easing: SPRING_EASE, fill: 'forwards' };
             const tlIn = shardTL.animate([{ transform: 'translate(0px, 0px) rotate(0deg) scale(1)' }, { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.375)` }], glideOpts);
             const brIn = shardBR.animate([{ transform: 'translate(0px, 0px) rotate(0deg) scale(1)' }, { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.375)` }], glideOpts);
             await Promise.all([tlIn.finished.catch(() => {}), brIn.finished.catch(() => {})]);
-            triggerCollisionImpact(d, 420);
-            await wait(420);
+            triggerCollisionImpact(d, 560);
+            await wait(560);
             HTMLFormElement.prototype.submit.call(form);
             return;
         }
 
-        // Parallel Execution at 0ms: Process B (POST Login/Register fetch) + Process A (Exact 800ms Collision & Shockwave Animation)
+        // Parallel Execution at 0ms: Process B (POST Login/Register fetch) + Process A (Spring Overshoot + 560ms Soft Liquid Halo)
         const fetchPromise = fetch(form.action, {
             method: 'POST',
             headers: {
@@ -1224,15 +1231,15 @@ document.addEventListener('DOMContentLoaded', () => {
             lockCardDimensions();
             formContent.classList.add('is-leaving--fast');
 
-            // 0ms -> 120ms (fade completes smoothly over 0ms-150ms while card height remains locked)
-            await wait(120);
+            // 0ms -> 110ms (fade completes smoothly over 0ms-150ms while card height remains locked)
+            await wait(110);
 
-            // 120ms -> 380ms (260ms glide): both corner shards turn bright Royal Blue & unify at card center
+            // 110ms -> 450ms (340ms spring overshoot): corner shards swing smoothly into center
             deltas = computeShardTravel();
             shardTL.classList.add('is-energized');
             shardBR.classList.add('is-energized');
 
-            const glideOpts = { duration: 260, easing: EASE, fill: 'forwards' };
+            const glideOpts = { duration: 340, easing: SPRING_EASE, fill: 'forwards' };
             const tlIn = shardTL.animate(
                 [
                     { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
@@ -1250,9 +1257,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             await Promise.all([tlIn.finished.catch(() => {}), brIn.finished.catch(() => {})]);
 
-            // 380ms: IMPACT! Fire shake + center pulse + 420ms Thick Shockwave Ring (380ms -> 800ms)
-            triggerCollisionImpact(deltas, 420);
-            await wait(420);
+            // 450ms: COLLISION! Trigger damped spring + jelly bounce + 560ms radial-gradient Liquid Halos (450ms -> 1010ms)
+            triggerCollisionImpact(deltas, 560);
+            await wait(560);
         })();
 
         const [, fetchResult] = await Promise.all([animPromise, fetchPromise]);
