@@ -6,35 +6,19 @@
 
 <div id="stGlassStage" class="login-wrap" data-initial-mode="{{ $mode }}">
     <div id="stCard3D" class="login-tilt">
-        <!-- SVG Overlay: 1px Edge Rim + 360° Orbiting Core Light + Blurred Outer Aura -->
-        <svg id="mainCardSvg" class="st-card-outline-svg" fill="none">
-            <defs>
-                <linearGradient id="stBaseRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="rgba(190, 220, 255, 0.36)"/>
-                    <stop offset="45%" stop-color="rgba(147, 197, 253, 0.14)"/>
-                    <stop offset="100%" stop-color="rgba(190, 220, 255, 0.28)"/>
-                </linearGradient>
-                <linearGradient id="stOrbitBeamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#2563EB" stop-opacity="0.15"/>
-                    <stop offset="45%" stop-color="#60A5FA" stop-opacity="0.95"/>
-                    <stop offset="85%" stop-color="#E7F7FF" stop-opacity="1"/>
-                    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.35"/>
-                </linearGradient>
-                <filter id="stOrbitAuraBlur" x="-25%" y="-25%" width="150%" height="150%">
-                    <feGaussianBlur stdDeviation="8" />
-                </filter>
-            </defs>
-            <!-- Static Thin 1px Glass Rim -->
-            <path id="mainRimPath" stroke="url(#stBaseRimGrad)" stroke-width="1"/>
-            <!-- Blurred Outer Aura Following Rounded Chamfers Smoothly -->
-            <path id="mainBeamGlow" class="st-beam-orbit-glow" pathLength="100" stroke="#60A5FA" stroke-width="5.5" stroke-opacity="0.72" stroke-linecap="round" filter="url(#stOrbitAuraBlur)"/>
-            <!-- Crisp 1.8px Running Light Core -->
-            <path id="mainBeamCore" class="st-beam-orbit-core" pathLength="100" stroke="url(#stOrbitBeamGrad)" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
+        <!-- Layer A: Static 1px Glass Rim Base -->
+        <div id="stRimBase" class="rim-base" aria-hidden="true"></div>
 
-        <!-- Smoked Glass Card Fill (Clipped smoothly via rounded SVG clip-path) -->
+        <!-- Layer C (Parent filter drop-shadow) + Layer B (Clipped 1.5px Running Conic Light & Cursor Rim) -->
+        <div class="rim-glow" aria-hidden="true">
+            <div id="stRimLight" class="rim-light"></div>
+        </div>
+
+        <!-- Dark Smoked Transparent Glass Surface (Inset 1.5px) -->
         <div id="stGlassPanel" class="shape-glass" aria-hidden="true"></div>
-        <div id="stCursorRim" class="shape-cursor-rim" aria-hidden="true"></div>
+
+        <!-- Penetrating Cursor Light Core (22px core + 95px halo) -->
+        <div id="stCursorGlow" class="cursor-glow" aria-hidden="true"></div>
 
         <!-- Center Merge Glass Box & Shockwave Ring Hub (Transition Between Forms / Loading) -->
         <div class="st-transition-hub" aria-hidden="true">
@@ -399,7 +383,9 @@
             <div class="tab-backdrop"></div>
             <svg viewBox="0 0 64 64" fill="none">
                 <path d="M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z"
-                      fill="none" stroke="rgba(186, 220, 255, 0.24)" stroke-width="1"/>
+                      fill="none" stroke="rgba(255, 255, 255, 0.24)" stroke-width="1"/>
+                <path class="tab-stroke-glow" d="M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z"
+                      fill="none" stroke="#E7F7FF" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
         </div>
 
@@ -407,7 +393,9 @@
             <div class="tab-backdrop"></div>
             <svg viewBox="0 0 64 64" fill="none">
                 <path d="M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z"
-                      fill="none" stroke="rgba(186, 220, 255, 0.24)" stroke-width="1"/>
+                      fill="none" stroke="rgba(255, 255, 255, 0.24)" stroke-width="1"/>
+                <path class="tab-stroke-glow" d="M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z"
+                      fill="none" stroke="#E7F7FF" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
         </div>
     </div>
@@ -419,20 +407,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
     const stage = document.getElementById('stGlassStage');
     const card3D = document.getElementById('stCard3D');
+    const rimBase = document.getElementById('stRimBase');
+    const rimLight = document.getElementById('stRimLight');
     const glassPanel = document.getElementById('stGlassPanel');
-    const cursorRim = document.getElementById('stCursorRim');
+    const cursorGlow = document.getElementById('stCursorGlow');
     const formContent = document.getElementById('stFormContent');
-    const mainSvg = document.getElementById('mainCardSvg');
-    const mainRimPath = document.getElementById('mainRimPath');
-    const mainBeamGlow = document.getElementById('mainBeamGlow');
-    const mainBeamCore = document.getElementById('mainBeamCore');
     const shardTL = document.getElementById('stShardTL');
     const shardBR = document.getElementById('stShardBR');
     const centerBox = document.getElementById('stCenterGlassBox');
     const shockwave1 = document.getElementById('stShockwaveRing');
     const shockwave2 = document.getElementById('stShockwaveRingSecondary');
 
-    if (!stage || !card3D || !glassPanel || !formContent || !mainSvg || !shardTL || !shardBR) return;
+    if (!stage || !card3D || !rimBase || !rimLight || !glassPanel || !formContent || !shardTL || !shardBR) return;
 
     const ROUTES = {
         login: @json(route('login')),
@@ -451,32 +437,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentMode = stage.dataset.initialMode || 'login';
     let isBusy = false;
-    let activeInput = null;
-    let pointerInsideProximity = false;
 
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
 
     // =========================================================================
-    // 1. Rounded SVG Chamfer Path Generator (TL & BR 73px cuts, TR & BL 20px, All Smooth Corners)
+    // 1. Rounded SVG Chamfer Path Generator & Concentric 1.5px Hollow Rim Clipping
     // =========================================================================
-    function buildSmokedGlassPath(w, h, r = 20, cut = 73, t = 16, pad = 0.5) {
+    function buildSmokedGlassPath(w, h, r = 20, cut = 73, t = 16, pad = 0) {
         const x0 = pad, y0 = pad, x1 = w - pad, y1 = h - pad;
+        const cutAdj = cut + pad * (Math.SQRT2 - 2);
+        const rEff = Math.max(4, r - pad);
         const d = t * 0.7071;
         return [
-            `M ${x0 + cut + t} ${y0}`,
-            `L ${x1 - r} ${y0}`,
-            `Q ${x1} ${y0} ${x1} ${y0 + r}`,
-            `L ${x1} ${y1 - cut - t}`,
-            `Q ${x1} ${y1 - cut} ${x1 - d} ${y1 - cut + d}`,
-            `L ${x1 - cut + d} ${y1 - d}`,
-            `Q ${x1 - cut} ${y1} ${x1 - cut - t} ${y1}`,
-            `L ${x0 + r} ${y1}`,
-            `Q ${x0} ${y1} ${x0} ${y1 - r}`,
-            `L ${x0} ${y0 + cut + t}`,
-            `Q ${x0} ${y0 + cut} ${x0 + d} ${y0 + cut - d}`,
-            `L ${x0 + cut - d} ${y0 + d}`,
-            `Q ${x0 + cut} ${y0} ${x0 + cut + t} ${y0} Z`
+            `M ${x0 + cutAdj + t} ${y0}`,
+            `L ${x1 - rEff} ${y0}`,
+            `Q ${x1} ${y0} ${x1} ${y0 + rEff}`,
+            `L ${x1} ${y1 - cutAdj - t}`,
+            `Q ${x1} ${y1 - cutAdj} ${x1 - d} ${y1 - cutAdj + d}`,
+            `L ${x1 - cutAdj + d} ${y1 - d}`,
+            `Q ${x1 - cutAdj} ${y1} ${x1 - cutAdj - t} ${y1}`,
+            `L ${x0 + rEff} ${y1}`,
+            `Q ${x0} ${y1} ${x0} ${y1 - rEff}`,
+            `L ${x0} ${y0 + cutAdj + t}`,
+            `Q ${x0} ${y0 + cutAdj} ${x0 + d} ${y0 + cutAdj - d}`,
+            `L ${x0 + cutAdj - d} ${y0 + d}`,
+            `Q ${x0 + cutAdj} ${y0} ${x0 + cutAdj + t} ${y0} Z`
         ].join(' ');
     }
 
@@ -485,16 +470,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const h = card3D.offsetHeight;
         if (!w || !h) return;
 
-        const clipD = buildSmokedGlassPath(w, h, 20, 73, 16, 0);
-        const rimD = buildSmokedGlassPath(w, h, 20, 73, 16, 0.6);
+        const rimThickness = 1.5;
+        const outerD = buildSmokedGlassPath(w, h, 20, 73, 16, 0);
+        const baseHoleD = buildSmokedGlassPath(w, h, 20, 73, 16, 1.1);
+        const lightHoleD = buildSmokedGlassPath(w, h, 20, 73, 16, rimThickness);
 
-        glassPanel.style.clipPath = `path("${clipD}")`;
-        if (cursorRim) cursorRim.style.clipPath = `path("${clipD}")`;
+        // Local coordinates for .shape-glass & .cursor-glow (inset: 1.5px)
+        const glassLocalD = buildSmokedGlassPath(
+            w - rimThickness * 2,
+            h - rimThickness * 2,
+            20 - rimThickness,
+            73 + rimThickness * (Math.SQRT2 - 2),
+            16,
+            0
+        );
 
-        mainSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-        mainRimPath.setAttribute('d', rimD);
-        mainBeamGlow.setAttribute('d', rimD);
-        mainBeamCore.setAttribute('d', rimD);
+        rimBase.style.clipPath = `path(evenodd, "${outerD} ${baseHoleD}")`;
+        rimLight.style.clipPath = `path(evenodd, "${outerD} ${lightHoleD}")`;
+        glassPanel.style.clipPath = `path("${glassLocalD}")`;
+        if (cursorGlow) cursorGlow.style.clipPath = `path("${glassLocalD}")`;
     }
 
     const shapeObserver = new ResizeObserver(syncCardShapeGeometry);
@@ -502,135 +496,70 @@ document.addEventListener('DOMContentLoaded', () => {
     syncCardShapeGeometry();
 
     // =========================================================================
-    // Smooth Physics 3D Tilt + Inner Spotlight + Focus Light Attraction
+    // 2. Penetrating Cursor Light + Spring Physics 3D Tilt (Set on .login-wrap Parent)
     // =========================================================================
-    let targetRx = 0, targetRy = 0;
-    let curRx = 0, curRy = 0;
-    let targetMx = 240, targetMy = 220;
-    let curMx = 240, curMy = 220;
-    let targetBoost = 0.25, curBoost = 0.25;
+    let tx = 0, ty = 0, cx = 0, cy = 0, vx = 0, vy = 0; // tilt target, current, velocity
+    let mx = 0, my = 0, smx = 0, smy = 0, near = 0, snear = 0;
 
-    function focusSpotlightAtElement(el) {
-        if (!el) return;
-        const cardRect = glassPanel.getBoundingClientRect();
-        const elRect = el.getBoundingClientRect();
-        targetMx = (elRect.left + elRect.width * 0.45) - cardRect.left;
-        targetMy = (elRect.top + elRect.height * 0.5) - cardRect.top;
-        targetBoost = 0.65;
-    }
+    if (!isReducedMotion && !isCoarsePointer) {
+        const initialRect = stage.getBoundingClientRect();
+        mx = smx = initialRect.width * 0.5;
+        my = smy = initialRect.height * 0.5;
 
-    if (!isReducedMotion) {
-        if (!isCoarsePointer) {
-            window.addEventListener('pointermove', (e) => {
-                if (isBusy) {
-                    targetRx = 0;
-                    targetRy = 0;
-                    targetBoost = 0.25;
-                    return;
-                }
-
-                const rect = card3D.getBoundingClientRect();
-                const proximityRadius = 150;
-                const inProximity =
-                    e.clientX >= rect.left - proximityRadius &&
-                    e.clientX <= rect.right + proximityRadius &&
-                    e.clientY >= rect.top - proximityRadius &&
-                    e.clientY <= rect.bottom + proximityRadius;
-
-                pointerInsideProximity = inProximity;
-
-                if (inProximity) {
-                    const cx = rect.left + rect.width / 2;
-                    const cy = rect.top + rect.height / 2;
-                    const maxRangeX = rect.width / 2 + proximityRadius;
-                    const maxRangeY = rect.height / 2 + proximityRadius;
-
-                    const nx = clamp((e.clientX - cx) / maxRangeX, -1, 1);
-                    const ny = clamp((e.clientY - cy) / maxRangeY, -1, 1);
-
-                    targetRy = nx * 9;
-                    targetRx = -ny * 9;
-
-                    targetMx = e.clientX - rect.left;
-                    targetMy = e.clientY - rect.top;
-
-                    const distEdge = Math.max(
-                        0,
-                        rect.left - e.clientX,
-                        e.clientX - rect.right,
-                        rect.top - e.clientY,
-                        e.clientY - rect.bottom
-                    );
-                    const proximityWeight = 1 - Math.min(distEdge / proximityRadius, 1);
-                    targetBoost = 0.25 + 0.75 * proximityWeight;
-                } else {
-                    targetRx = 0;
-                    targetRy = 0;
-                    if (activeInput) {
-                        focusSpotlightAtElement(activeInput);
-                    } else {
-                        targetBoost = 0.25;
-                    }
-                }
-            }, { passive: true });
-
-            window.addEventListener('pointerleave', () => {
-                pointerInsideProximity = false;
-                targetRx = 0;
-                targetRy = 0;
-                if (activeInput) {
-                    focusSpotlightAtElement(activeInput);
-                } else {
-                    targetBoost = 0.25;
-                }
-            });
-        }
-
-        function tickPhysicsLoop() {
-            curRx += (targetRx - curRx) * 0.085;
-            curRy += (targetRy - curRy) * 0.085;
-            curMx += (targetMx - curMx) * 0.14;
-            curMy += (targetMy - curMy) * 0.14;
-            curBoost += (targetBoost - curBoost) * 0.12;
-
-            card3D.style.setProperty('--rx', `${curRx.toFixed(3)}deg`);
-            card3D.style.setProperty('--ry', `${curRy.toFixed(3)}deg`);
-            glassPanel.style.setProperty('--mouse-x', `${curMx.toFixed(1)}px`);
-            glassPanel.style.setProperty('--mouse-y', `${curMy.toFixed(1)}px`);
-            if (cursorRim) {
-                cursorRim.style.setProperty('--mouse-x', `${curMx.toFixed(1)}px`);
-                cursorRim.style.setProperty('--mouse-y', `${curMy.toFixed(1)}px`);
-                cursorRim.style.setProperty('--border-boost', curBoost.toFixed(3));
+        window.addEventListener('pointermove', (e) => {
+            if (isBusy) {
+                tx = 0;
+                ty = 0;
+                near = 0;
+                return;
             }
+            const r = stage.getBoundingClientRect();
+            const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+            const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+            ty = Math.max(-1.3, Math.min(1.3, dx)) * 8;      // rotateY
+            tx = Math.max(-1.3, Math.min(1.3, dy)) * -8;     // rotateX
+            mx = e.clientX - r.left;
+            my = e.clientY - r.top;
+            near = Math.max(0, Math.min(1, 1.5 - Math.hypot(dx, dy))); // 1 near/inside card, 0 far
+        }, { passive: true });
 
-            requestAnimationFrame(tickPhysicsLoop);
-        }
+        const resetPointer = () => {
+            tx = 0;
+            ty = 0;
+            near = 0;
+        };
+        window.addEventListener('pointerleave', resetPointer);
+        document.addEventListener('mouseleave', resetPointer);
 
-        requestAnimationFrame(tickPhysicsLoop);
+        (function loop() {
+            // Spring physics with smooth wobble & settle
+            vx += (tx - cx) * 0.07; vx *= 0.84; cx += vx;
+            vy += (ty - cy) * 0.07; vy *= 0.84; cy += vy;
+            smx += (mx - smx) * 0.2;
+            smy += (my - smy) * 0.2;
+            snear += (near - snear) * 0.12;
+
+            stage.style.setProperty('--rx', `${cx.toFixed(3)}deg`);
+            stage.style.setProperty('--ry', `${cy.toFixed(3)}deg`);
+            stage.style.setProperty('--mx', `${smx.toFixed(1)}px`);
+            stage.style.setProperty('--my', `${smy.toFixed(1)}px`);
+            stage.style.setProperty('--near', snear.toFixed(3));
+            stage.style.setProperty('--parallax-x', `${(cy * -0.4).toFixed(2)}px`);
+            stage.style.setProperty('--parallax-y', `${(cx * 0.4).toFixed(2)}px`);
+
+            requestAnimationFrame(loop);
+        })();
     }
 
-    // Input Focus Shimmer Sweep + Light Attraction
+    // Input Focus Shimmer Sweep
     formContent.querySelectorAll('.st-input-control').forEach((input) => {
         input.addEventListener('focus', () => {
-            activeInput = input;
             const box = input.closest('.st-input-box');
             if (box) {
                 box.classList.remove('is-sweeping');
                 void box.offsetWidth;
                 box.classList.add('is-sweeping');
             }
-            if (!pointerInsideProximity) {
-                focusSpotlightAtElement(input);
-            }
-        });
-
-        input.addEventListener('blur', () => {
-            if (activeInput === input) activeInput = null;
-            setTimeout(() => {
-                if (!activeInput && !pointerInsideProximity) {
-                    targetBoost = 0.25;
-                }
-            }, 60);
         });
     });
 
