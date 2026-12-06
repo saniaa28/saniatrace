@@ -246,15 +246,13 @@
 }
 
 .st-login-canvas {
-    background-color: #090F24;
-    background-image:
-        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(38, 51, 107, 0.50) 0%, transparent 65%),
-        linear-gradient(160deg, #090F24 0%, #0E1634 48%, #131D45 100%);
+    background-color: #060A18;
+    background-image: radial-gradient(ellipse at 50% 45%, #16224F 0%, #0C132E 52%, #060A18 100%);
     background-attachment: fixed;
 }
 
 .st-login-vignette {
-    background: radial-gradient(ellipse at 50% 48%, transparent 34%, rgba(9, 15, 36, 0.78) 100%);
+    background: radial-gradient(ellipse at 50% 48%, transparent 38%, rgba(3, 6, 16, 0.72) 100%);
 }
 
 /* Isolated GPU Background Layer (Prevents ANGLE D3D11 Readback Flicker) */
@@ -268,7 +266,7 @@
     z-index: 0;
 }
 
-/* Ambient Luminous Aurora Orbs (Royal Blue #2563EB + Soft Indigo #4F46E5/#6366F1 + Sky Blue #38BDF8) */
+/* Soft Ambient Studio Lighting Orbs (blur 115px-130px, 18-25s ultra-slow drift) */
 .st-aurora-orbs {
     position: absolute;
     inset: 0;
@@ -282,47 +280,33 @@
 }
 
 .st-orb--tl {
-    width: 760px;
-    height: 760px;
-    top: -12%;
-    left: 12%;
-    background: radial-gradient(
-        circle at 50% 50%,
-        rgba(56, 189, 248, 0.16) 0%,
-        rgba(37, 99, 235, 0.16) 28%,
-        rgba(99, 102, 241, 0.12) 48%,
-        transparent 68%
-    );
-    animation: stRibbonDrift1 22s ease-in-out infinite alternate;
+    width: 620px;
+    height: 620px;
+    top: 4%;
+    left: 20%;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.34) 0%, rgba(37, 99, 235, 0.12) 48%, transparent 72%);
+    filter: blur(120px);
+    animation: stRibbonDrift1 19s ease-in-out infinite alternate;
 }
 
-.st-orb--cr {
-    width: 820px;
-    height: 820px;
-    top: 10%;
-    right: 6%;
-    background: radial-gradient(
-        circle at 50% 50%,
-        rgba(79, 70, 229, 0.14) 0%,
-        rgba(37, 99, 235, 0.16) 30%,
-        rgba(56, 189, 248, 0.10) 52%,
-        transparent 70%
-    );
-    animation: stRibbonDrift2 26s ease-in-out infinite alternate;
+.st-orb--br {
+    width: 660px;
+    height: 660px;
+    bottom: 2%;
+    right: 18%;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.24) 0%, rgba(79, 70, 229, 0.08) 50%, transparent 74%);
+    filter: blur(130px);
+    animation: stRibbonDrift2 23s ease-in-out infinite alternate;
 }
 
-.st-orb--bl {
-    width: 680px;
-    height: 680px;
-    bottom: -16%;
-    left: 6%;
-    background: radial-gradient(
-        circle at 50% 50%,
-        rgba(99, 102, 241, 0.11) 0%,
-        rgba(37, 99, 235, 0.10) 42%,
-        transparent 68%
-    );
-    animation: stRibbonDrift3 30s ease-in-out infinite alternate;
+.st-orb--tc {
+    width: 520px;
+    height: 520px;
+    top: -4%;
+    left: 36%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0.04) 50%, transparent 72%);
+    filter: blur(115px);
+    animation: stRibbonDrift3 21s ease-in-out infinite alternate;
 }
 
 .st-ribbons-viewport {
@@ -511,10 +495,8 @@
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: #090F24;
-    background-image:
-        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(38, 51, 107, 0.50) 0%, transparent 65%),
-        linear-gradient(160deg, #090F24 0%, #0E1634 48%, #131D45 100%);
+    background-color: #060A18;
+    background-image: radial-gradient(ellipse at 50% 45%, #16224F 0%, #0C132E 52%, #060A18 100%);
     pointer-events: none;
 }
 
@@ -615,6 +597,15 @@
     filter: blur(6px);
     transform: scale(0.96);
     pointer-events: none;
+}
+
+.login-content.is-leaving--fast {
+    opacity: 0;
+    visibility: hidden;
+    filter: blur(4px);
+    transform: scale(0.97);
+    pointer-events: none;
+    transition: opacity 110ms ease-out, filter 110ms ease-out, transform 110ms ease-out;
 }
 
 /* Bounding-Box Aligned Smoked-Glass Corner Triangles (z-index: 20, clip-path instead of mask-image, GPU-locked) */

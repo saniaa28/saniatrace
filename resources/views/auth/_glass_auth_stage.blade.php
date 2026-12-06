@@ -817,7 +817,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
-    function triggerCollisionImpact(d) {
+    function triggerCollisionImpact(d, shockwaveDuration = 650) {
         // 1) Physical Impact Shake on Outer Shake Wrapper (240ms)
         if (shakeWrap) {
             shakeWrap.classList.remove('is-impact-shaking');
@@ -835,7 +835,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(0.95)', opacity: 0.94, offset: 0.65 },
                     { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(0.45)', opacity: 0 },
                 ],
-                { duration: 400, easing: EASE, fill: 'forwards' }
+                { duration: Math.min(400, shockwaveDuration), easing: EASE, fill: 'forwards' }
             );
         }
 
@@ -848,7 +848,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     { transform: 'translate(-50%, -50%) scale(1.20)', opacity: 0.72, offset: 0.48 },
                     { transform: 'translate(-50%, -50%) scale(1.65)', opacity: 0 },
                 ],
-                { duration: 650, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+                { duration: shockwaveDuration, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
             );
         }
 
@@ -872,14 +872,14 @@ document.addEventListener('DOMContentLoaded', () => {
             { duration: 240, easing: 'ease-out', fill: 'forwards' }
         );
 
-        // 5) Thick Volumetric Shockwave Rings at z-index: 40 (650ms, opacity 0 -> 1 @15% -> 0.85 @50% -> 0 @100%)
+        // 5) Thick Volumetric Shockwave Rings at z-index: 40 (480ms on fast submit, 650ms on switch)
         const ring1Keyframes = [
             { transform: 'translate(-50%, -50%) scale(0.7)', opacity: 0 },
             { transform: 'translate(-50%, -50%) scale(1.18)', opacity: 1, offset: 0.15 },
             { transform: 'translate(-50%, -50%) scale(2.22)', opacity: 0.85, offset: 0.50 },
             { transform: 'translate(-50%, -50%) scale(3.6)', opacity: 0 },
         ];
-        const ring1Timing = { duration: 650, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' };
+        const ring1Timing = { duration: shockwaveDuration, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' };
 
         if (shockwave1) shockwave1.animate(ring1Keyframes, ring1Timing);
         if (shockwaveCore) shockwaveCore.animate(ring1Keyframes, ring1Timing);
@@ -891,7 +891,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     { transform: 'translate(-50%, -50%) scale(2.55)', opacity: 0.78, offset: 0.50 },
                     { transform: 'translate(-50%, -50%) scale(4.2)', opacity: 0 },
                 ],
-                { duration: 650, delay: 100, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+                { duration: shockwaveDuration, delay: Math.round(shockwaveDuration * 0.15), easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
             );
         }
 
@@ -899,7 +899,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
             card3D.classList.add('is-border-surging');
             setTimeout(() => card3D.classList.remove('is-border-surging'), 300);
-        }, 160);
+        }, 120);
     }
 
     async function shardsCollideAndExplode() {
@@ -1086,9 +1086,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (isReducedMotion) {
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn) submitBtn.disabled = true;
             HTMLFormElement.prototype.submit.call(form);
             return;
         }
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
 
         isBusy = true;
         tx = 0;
@@ -1097,9 +1102,40 @@ document.addEventListener('DOMContentLoaded', () => {
         tShiftY = 0;
         near = 0.25;
 
-        // Play full 1150ms collision + shockwave + return sequence with strictly locked card height, then submit
-        const deltas = await shardsCollideAndExplode();
-        await shardsReturnToCorners(deltas, 'SUBMITTING');
+        // Fast Parallel Submit Sequence (360ms total wait while 480ms shockwave expands across glass)
+        cancelTransitionAnimations();
+        lockCardDimensions();
+        formContent.classList.add('is-leaving--fast');
+
+        // 80ms -> 300ms (220ms glide): shards turn bright glossy blue & converge at card center
+        await wait(80);
+        const d = computeShardTravel();
+        shardTL.classList.add('is-energized');
+        shardBR.classList.add('is-energized');
+
+        const fastGlideOpts = { duration: 220, easing: EASE, fill: 'forwards' };
+        const tlIn = shardTL.animate(
+            [
+                { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.375)` },
+            ],
+            fastGlideOpts
+        );
+        const brIn = shardBR.animate(
+            [
+                { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.375)` },
+            ],
+            fastGlideOpts
+        );
+
+        await Promise.all([tlIn.finished.catch(() => {}), brIn.finished.catch(() => {})]);
+
+        // 300ms: IMPACT! Fire shake + center pulse + 480ms thick volumetric shockwave
+        triggerCollisionImpact(d, 480);
+
+        // 360ms: Fire parallel native form.submit() immediately while shockwave expands!
+        await wait(60);
         HTMLFormElement.prototype.submit.call(form);
     }
 
