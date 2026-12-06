@@ -246,15 +246,15 @@
 }
 
 .st-login-canvas {
-    background-color: #040814;
+    background-color: #030712;
     background-image:
-        radial-gradient(ellipse at 50% 48%, rgba(29, 78, 216, 0.16) 0%, rgba(8, 17, 38, 0.85) 52%, #040814 100%),
-        linear-gradient(155deg, #040814 0%, #060D20 50%, #081126 100%);
+        radial-gradient(ellipse at 50% 48%, rgba(15, 36, 77, 0.24) 0%, rgba(7, 16, 34, 0.90) 54%, #030712 100%),
+        linear-gradient(155deg, #030712 0%, #050C1B 50%, #071022 100%);
     background-attachment: fixed;
 }
 
 .st-login-vignette {
-    background: radial-gradient(ellipse at 50% 48%, transparent 34%, rgba(4, 8, 20, 0.90) 100%);
+    background: radial-gradient(ellipse at 50% 48%, transparent 32%, rgba(3, 7, 18, 0.92) 100%);
 }
 
 /* Curved Glossy Ribbons Behind Card */
@@ -312,9 +312,29 @@
 
 .login-tilt {
     position: relative;
+    overflow: visible;
     transform-style: preserve-3d;
     transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     will-change: transform;
+}
+
+.st-shock-shake-wrap {
+    position: relative;
+    overflow: visible;
+    will-change: transform;
+}
+
+.st-shock-shake-wrap.is-impact-shaking {
+    animation: impactShake 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes impactShake {
+    0%   { transform: translate(0, 0) scale(1); }
+    20%  { transform: translate(-3px, 2px) scale(1.018); }
+    40%  { transform: translate(3px, -2px) scale(0.992); }
+    60%  { transform: translate(-2px, -2px) scale(1.008); }
+    80%  { transform: translate(2px, 1px) scale(0.998); }
+    100% { transform: translate(0, 0) scale(1); }
 }
 
 /* Static 1px Glass Rim Base (Hollow chamfer ring so interior stays transparent) */
@@ -376,21 +396,21 @@
     animation: stPathOrbit 4.5s linear infinite;
 }
 
-/* Dark Smoked Transparent Glass Surface (blur(16px) So Curved Background Ribbons Refract Visibly) */
+/* Darker Smoked Transparent Glass Surface (rgba(6, 12, 26, 0.56) + blur(18px) for High Contrast) */
 .shape-glass {
     position: absolute;
     inset: 1px;
     background: linear-gradient(
         145deg,
-        rgba(15, 25, 48, 0.42) 0%,
-        rgba(7, 13, 28, 0.34) 55%,
-        rgba(12, 24, 52, 0.44) 100%
+        rgba(10, 18, 38, 0.52) 0%,
+        rgba(6, 12, 26, 0.56) 55%,
+        rgba(8, 16, 36, 0.62) 100%
     );
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
     box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 0.16),
-        0 28px 65px rgba(0, 0, 0, 0.65);
+        0 28px 65px rgba(0, 0, 0, 0.72);
     z-index: 3;
 }
 
@@ -439,18 +459,19 @@
 
 .login-content.is-leaving {
     opacity: 0;
+    visibility: hidden;
     filter: blur(6px);
     transform: scale(0.96);
     pointer-events: none;
 }
 
-/* Bounding-Box Aligned Smoked-Glass Corner Triangles (Same Dark Smoked Glass Material, ~9px Parallel Gap) */
+/* Bounding-Box Aligned Smoked-Glass Corner Triangles (Never Exceed Box Edges, Never Empty Outline) */
 .tab {
     position: absolute;
     width: 64px;
     height: 64px;
     pointer-events: none;
-    z-index: 20;
+    z-index: 30;
     will-change: transform, opacity;
 }
 
@@ -470,12 +491,11 @@
     inset: 0;
     background: linear-gradient(
         145deg,
-        rgba(15, 25, 48, 0.42) 0%,
-        rgba(7, 13, 28, 0.34) 55%,
-        rgba(12, 24, 52, 0.44) 100%
+        rgba(10, 18, 38, 0.56) 0%,
+        rgba(6, 12, 26, 0.62) 100%
     );
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
     clip-path: path('M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z');
     box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
 }
@@ -485,10 +505,12 @@
     position: absolute;
     inset: 0;
     clip-path: path('M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z');
-    background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 45%, #2563EB 100%);
+    background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 50%, #2563EB 100%);
     box-shadow:
-        inset 0 1px 2px rgba(231, 247, 255, 0.85),
-        inset 0 0 18px rgba(147, 197, 253, 0.60);
+        inset 0 1px 2px rgba(231, 247, 255, 0.90),
+        inset 0 0 18px rgba(147, 197, 253, 0.65),
+        0 0 35px rgba(59, 130, 246, 0.95),
+        0 0 70px rgba(37, 99, 235, 0.65);
     opacity: 0;
     transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
@@ -496,8 +518,8 @@
 
 .tab.is-energized {
     filter:
-        drop-shadow(0 0 22px rgba(59, 130, 246, 0.92))
-        drop-shadow(0 0 48px rgba(37, 99, 235, 0.68));
+        drop-shadow(0 0 24px rgba(59, 130, 246, 0.95))
+        drop-shadow(0 0 56px rgba(37, 99, 235, 0.72));
 }
 
 .tab.is-energized .tab-energy {
@@ -549,74 +571,100 @@
     }
 }
 
-/* Center Volumetric Shockwave, Flash, Seam & Impact Surge Hub */
+/* Center Volumetric Shockwave, Flash & Seam Hub (z-index: 40 Above Smoked Glass, Overflow Visible!) */
 .st-transition-hub {
     position: absolute;
     inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    overflow: visible;
     pointer-events: none;
-    z-index: 25;
+    z-index: 40;
+    transform: translateZ(30px);
 }
 
-/* Sharp Diagonal Energy Seam (#E7F7FF) Between Merged Glossy Shards */
+/* Sharp 2px Diagonal Energy Seam (#E7F7FF) Between Merged 88px Glossy Shards */
 .st-energy-seam {
     position: absolute;
-    width: 112px;
+    top: 50%;
+    left: 50%;
+    width: 110px;
     height: 2.5px;
     border-radius: 9999px;
-    background: linear-gradient(90deg, transparent 0%, #93C5FD 15%, #E7F7FF 50%, #93C5FD 85%, transparent 100%);
-    box-shadow: 0 0 14px #E7F7FF, 0 0 28px rgba(96, 165, 250, 0.95);
-    transform: rotate(-45deg) scaleX(0.4);
+    background: linear-gradient(90deg, transparent 0%, #93C5FD 12%, #E7F7FF 50%, #93C5FD 88%, transparent 100%);
+    box-shadow: 0 0 16px #E7F7FF, 0 0 32px rgba(96, 165, 250, 0.98);
+    transform: translate(-50%, -50%) rotate(-45deg) scaleX(0.4);
     opacity: 0;
-    z-index: 26;
+    z-index: 45;
 }
 
 /* Central Radial Energy Flash Lighting Up Smoked Glass on Impact */
 .st-center-flash {
     position: absolute;
+    top: 50%;
+    left: 50%;
     width: 440px;
     height: 440px;
     border-radius: 9999px;
     background: radial-gradient(
         circle,
-        rgba(231, 247, 255, 0.72) 0%,
-        rgba(96, 165, 250, 0.56) 24%,
-        rgba(37, 99, 235, 0.28) 50%,
+        rgba(231, 247, 255, 0.78) 0%,
+        rgba(96, 165, 250, 0.58) 26%,
+        rgba(37, 99, 235, 0.30) 52%,
         transparent 74%
     );
     mix-blend-mode: screen;
     opacity: 0;
-    transform: scale(0.35);
-    z-index: 18;
+    transform: translate(-50%, -50%) scale(0.35);
+    z-index: 38;
 }
 
-/* Primary Thick Volumetric Shockwave Ring (Outer Blur 8px + Crisp 3px Inner Core) */
-.st-shockwave-ring {
+/* Ring 1 (Thick Volumetric Blue Aura: 100x100, border 14px, blur 7px) */
+#shockwave-ring-1 {
     position: absolute;
-    width: 120px;
-    height: 120px;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
     border-radius: 9999px;
-    border: 14px solid rgba(59, 130, 246, 0.78);
+    border: 14px solid rgba(59, 130, 246, 0.85);
     box-shadow:
-        0 0 32px rgba(96, 165, 250, 0.95),
-        inset 0 0 24px rgba(147, 197, 253, 0.85);
-    filter: blur(8px);
+        0 0 36px rgba(96, 165, 250, 0.95),
+        inset 0 0 28px rgba(147, 197, 253, 0.90);
+    filter: blur(7px);
     opacity: 0;
-    transform: scale(0.55);
+    transform: translate(-50%, -50%) scale(0.7);
+    z-index: 41;
 }
 
-.st-shockwave-ring--core {
-    border: 3px solid rgba(231, 247, 255, 0.88);
-    box-shadow: 0 0 18px rgba(231, 247, 255, 0.75);
-    filter: blur(2px);
+/* Crisp 3px Bright Core Ring Centered Inside Ring 1 */
+#shockwave-ring-1-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    border-radius: 9999px;
+    border: 3px solid rgba(231, 247, 255, 0.92);
+    box-shadow: 0 0 20px rgba(231, 247, 255, 0.85);
+    filter: blur(1.5px);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+    z-index: 42;
 }
 
-.st-shockwave-ring--echo {
-    border: 12px solid rgba(37, 99, 235, 0.52);
-    box-shadow: 0 0 38px rgba(59, 130, 246, 0.70);
+/* Ring 2 (Echo Shockwave: +100ms delay, border 8px, blur 12px, scale up to 4.2) */
+#shockwave-ring-2 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+    border-radius: 9999px;
+    border: 8px solid rgba(37, 99, 235, 0.70);
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.85);
     filter: blur(12px);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+    z-index: 40;
 }
 
 /* Outer Card Border Surge When Shockwave Hits Rim */
@@ -779,14 +827,14 @@
 .st-fallback-card {
     background: linear-gradient(
         145deg,
-        rgba(15, 25, 48, 0.42) 0%,
-        rgba(7, 13, 28, 0.34) 55%,
-        rgba(12, 24, 52, 0.44) 100%
+        rgba(10, 18, 38, 0.52) 0%,
+        rgba(6, 12, 26, 0.56) 55%,
+        rgba(8, 16, 36, 0.62) 100%
     );
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
     border: 1px solid rgba(190, 220, 255, 0.20);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 28px 65px rgba(0, 0, 0, 0.65);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 28px 65px rgba(0, 0, 0, 0.72);
     border-radius: 20px;
 }
 

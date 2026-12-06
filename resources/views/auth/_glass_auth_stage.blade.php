@@ -5,7 +5,8 @@
 @endphp
 
 <div id="stGlassStage" class="login-wrap" data-initial-mode="{{ $mode }}">
-    <div id="stCard3D" class="login-tilt">
+    <div id="stShockShakeWrap" class="st-shock-shake-wrap">
+        <div id="stCard3D" class="login-tilt">
         <!-- Layer A: Static 1px Glass Rim Base -->
         <div id="stRimBase" class="rim-base" aria-hidden="true"></div>
 
@@ -38,12 +39,12 @@
         <!-- Inner Glass Penetration Spotlight (Mouse proximity + active input focus illumination) -->
         <div id="stCursorGlow" class="cursor-glow" aria-hidden="true"></div>
 
-        <!-- Center Volumetric Shockwave, Flash & Glowing Diagonal Seam Hub -->
+        <!-- Center Volumetric Shockwave, Flash & Glowing Diagonal Seam Hub (z-index: 40, Unclipped) -->
         <div class="st-transition-hub" aria-hidden="true">
             <div id="stCenterFlash" class="st-center-flash"></div>
-            <div id="stShockwaveRing" class="st-shockwave-ring"></div>
-            <div id="stShockwaveRingCore" class="st-shockwave-ring st-shockwave-ring--core"></div>
-            <div id="stShockwaveRingSecondary" class="st-shockwave-ring st-shockwave-ring--echo"></div>
+            <div id="shockwave-ring-2"></div>
+            <div id="shockwave-ring-1"></div>
+            <div id="shockwave-ring-1-core"></div>
             <div id="stEnergySeam" class="st-energy-seam"></div>
         </div>
 
@@ -418,6 +419,7 @@
                       fill="none" stroke="#E7F7FF" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
         </div>
+        </div>
     </div>
 </div>
 
@@ -426,6 +428,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
     const stage = document.getElementById('stGlassStage');
+    const shakeWrap = document.getElementById('stShockShakeWrap');
     const card3D = document.getElementById('stCard3D');
     const rimBase = document.getElementById('stRimBase');
     const rimLight = document.getElementById('stRimLight');
@@ -439,9 +442,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const shardBR = document.getElementById('stShardBR');
     const centerFlash = document.getElementById('stCenterFlash');
     const energySeam = document.getElementById('stEnergySeam');
-    const shockwave1 = document.getElementById('stShockwaveRing');
-    const shockwaveCore = document.getElementById('stShockwaveRingCore');
-    const shockwave2 = document.getElementById('stShockwaveRingSecondary');
+    const shockwave1 = document.getElementById('shockwave-ring-1');
+    const shockwaveCore = document.getElementById('shockwave-ring-1-core');
+    const shockwave2 = document.getElementById('shockwave-ring-2');
 
     if (!stage || !card3D || !rimBase || !rimLight || !mainSvg || !glassPanel || !formContent || !shardTL || !shardBR) return;
 
@@ -659,160 +662,175 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // =========================================================================
-    // 3. Glossy 90px Shards Collision + Volumetric Shockwave + Card Impact Shake
+    // 3. Exact Height-Locked 88px Shards Collision + Volumetric Shockwaves (1150ms)
     // =========================================================================
+    function lockCardDimensions() {
+        const lockedH = card3D.offsetHeight;
+        const lockedStr = `${lockedH}px`;
+        stage.style.minHeight = lockedStr;
+        if (shakeWrap) shakeWrap.style.minHeight = lockedStr;
+        card3D.style.minHeight = lockedStr;
+        card3D.style.height = lockedStr;
+        return lockedH;
+    }
+
+    function unlockCardDimensions() {
+        stage.style.minHeight = '';
+        if (shakeWrap) shakeWrap.style.minHeight = '';
+        card3D.style.minHeight = '';
+        card3D.style.height = 'auto';
+        card3D.style.transition = '';
+    }
+
+    function cancelTransitionAnimations() {
+        [shardTL, shardBR, centerFlash, energySeam, shockwave1, shockwaveCore, shockwave2].forEach((el) =>
+            el?.getAnimations().forEach((a) => a.cancel())
+        );
+    }
+
     function computeShardTravel() {
         const panelRect = card3D.getBoundingClientRect();
         const cardCx = panelRect.left + panelRect.width / 2;
         const cardCy = panelRect.top + panelRect.height / 2;
         const tlRect = shardTL.getBoundingClientRect();
         const brRect = shardBR.getBoundingClientRect();
-        // +1.6 / -1.6 px diagonal closure yields a crisp ~2.5px bright slit between merged 90px shards
+        // Scale 1.375 (64 * 1.375 = 88px); +/-1.7px diagonal closure produces an exact 2px #E7F7FF diagonal gap
         return {
-            tlX: cardCx - (tlRect.left + tlRect.width / 2) + 1.6,
-            tlY: cardCy - (tlRect.top + tlRect.height / 2) + 1.6,
-            brX: cardCx - (brRect.left + brRect.width / 2) - 1.6,
-            brY: cardCy - (brRect.top + brRect.height / 2) - 1.6,
+            tlX: cardCx - (tlRect.left + tlRect.width / 2) + 1.7,
+            tlY: cardCy - (tlRect.top + tlRect.height / 2) + 1.7,
+            brX: cardCx - (brRect.left + brRect.width / 2) - 1.7,
+            brY: cardCy - (brRect.top + brRect.height / 2) - 1.7,
         };
     }
 
     function triggerCollisionImpact(d) {
-        // 1) Central Diagonal Glowing Energy Seam (#E7F7FF)
+        // 1) Physical Impact Shake on Outer Shake Wrapper (240ms)
+        if (shakeWrap) {
+            shakeWrap.classList.remove('is-impact-shaking');
+            void shakeWrap.offsetWidth;
+            shakeWrap.classList.add('is-impact-shaking');
+            setTimeout(() => shakeWrap.classList.remove('is-impact-shaking'), 260);
+        }
+
+        // 2) Central 2px Glowing Diagonal Energy Seam (#E7F7FF)
         if (energySeam) {
             energySeam.animate(
                 [
-                    { transform: 'rotate(-45deg) scaleX(0.4)', opacity: 0 },
-                    { transform: 'rotate(-45deg) scaleX(1.05)', opacity: 1, offset: 0.22 },
-                    { transform: 'rotate(-45deg) scaleX(0.95)', opacity: 0.92, offset: 0.65 },
-                    { transform: 'rotate(-45deg) scaleX(0.45)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(0.4)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(1.05)', opacity: 1, offset: 0.20 },
+                    { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(0.95)', opacity: 0.94, offset: 0.65 },
+                    { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(0.45)', opacity: 0 },
                 ],
-                { duration: 360, easing: EASE, fill: 'forwards' }
+                { duration: 400, easing: EASE, fill: 'forwards' }
             );
         }
 
-        // 2) Central Radial Energy Flash Lighting Up Smoked Glass
+        // 3) Central Radial Energy Flash Lighting Up Dark Smoked Glass
         if (centerFlash) {
             centerFlash.animate(
                 [
-                    { transform: 'scale(0.35)', opacity: 0.95 },
-                    { transform: 'scale(1.12)', opacity: 0.65, offset: 0.45 },
-                    { transform: 'scale(1.55)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) scale(0.35)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) scale(0.75)', opacity: 1, offset: 0.16 },
+                    { transform: 'translate(-50%, -50%) scale(1.20)', opacity: 0.72, offset: 0.48 },
+                    { transform: 'translate(-50%, -50%) scale(1.65)', opacity: 0 },
                 ],
-                { duration: 560, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+                { duration: 650, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
             );
         }
 
-        // 3) Impact Pulse on Merged ~91px Shards (1 -> 1.16 -> 0.95 -> 1.03 -> 1 relative to 1.42x)
+        // 4) Central 88px Box Impact Pulse (scale 1.15 -> 1 relative to 1.375x)
         shardTL.animate(
             [
-                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.42)` },
-                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.647)`, offset: 0.25 },
-                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.349)`, offset: 0.55 },
-                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.463)`, offset: 0.80 },
-                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.42)` },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.375)` },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.581)`, offset: 0.28 },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.306)`, offset: 0.60 },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.375)` },
             ],
-            { duration: 220, easing: 'ease-out', fill: 'forwards' }
+            { duration: 240, easing: 'ease-out', fill: 'forwards' }
         );
         shardBR.animate(
             [
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.42)` },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.647)`, offset: 0.25 },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.349)`, offset: 0.55 },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.463)`, offset: 0.80 },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.42)` },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.375)` },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.581)`, offset: 0.28 },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.306)`, offset: 0.60 },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.375)` },
             ],
-            { duration: 220, easing: 'ease-out', fill: 'forwards' }
+            { duration: 240, easing: 'ease-out', fill: 'forwards' }
         );
 
-        // 4) Card Micro-Shake / Impact Recoil (220ms)
-        card3D.animate(
-            [
-                { transform: 'rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0px, 0px, 0px) scale(1)' },
-                { transform: 'rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(-2.5px, 2px, 0px) scale(1.015)', offset: 0.22 },
-                { transform: 'rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(2.5px, -2px, 0px) scale(1.012)', offset: 0.48 },
-                { transform: 'rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(-1.5px, -1.2px, 0px) scale(1.006)', offset: 0.74 },
-                { transform: 'rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0px, 0px, 0px) scale(1)' },
-            ],
-            { duration: 220, easing: 'ease-out' }
-        );
+        // 5) Thick Volumetric Shockwave Rings at z-index: 40 (650ms, opacity 0 -> 1 @15% -> 0.85 @50% -> 0 @100%)
+        const ring1Keyframes = [
+            { transform: 'translate(-50%, -50%) scale(0.7)', opacity: 0 },
+            { transform: 'translate(-50%, -50%) scale(1.18)', opacity: 1, offset: 0.15 },
+            { transform: 'translate(-50%, -50%) scale(2.22)', opacity: 0.85, offset: 0.50 },
+            { transform: 'translate(-50%, -50%) scale(3.6)', opacity: 0 },
+        ];
+        const ring1Timing = { duration: 650, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' };
 
-        // 5) Thick Volumetric Dual Shockwave Rings (Outer Blur 8px + Crisp 3px Core + +90ms Echo)
-        const waveTiming = { duration: 600, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' };
-        if (shockwave1) {
-            shockwave1.animate(
-                [
-                    { transform: 'scale(0.55)', opacity: 0.96 },
-                    { transform: 'scale(3.6)', opacity: 0 },
-                ],
-                waveTiming
-            );
-        }
-        if (shockwaveCore) {
-            shockwaveCore.animate(
-                [
-                    { transform: 'scale(0.55)', opacity: 0.92 },
-                    { transform: 'scale(3.55)', opacity: 0 },
-                ],
-                waveTiming
-            );
-        }
+        if (shockwave1) shockwave1.animate(ring1Keyframes, ring1Timing);
+        if (shockwaveCore) shockwaveCore.animate(ring1Keyframes, ring1Timing);
         if (shockwave2) {
             shockwave2.animate(
                 [
-                    { transform: 'scale(0.50)', opacity: 0.85 },
-                    { transform: 'scale(4.1)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) scale(0.7)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) scale(1.28)', opacity: 0.95, offset: 0.15 },
+                    { transform: 'translate(-50%, -50%) scale(2.55)', opacity: 0.78, offset: 0.50 },
+                    { transform: 'translate(-50%, -50%) scale(4.2)', opacity: 0 },
                 ],
-                { duration: 640, delay: 90, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+                { duration: 650, delay: 100, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
             );
         }
 
-        // 6) Outer Border Surge When Shockwave Hits Rim (~300ms)
+        // 6) Outer Card Border Surge When Shockwave Hits Rim
         setTimeout(() => {
             card3D.classList.add('is-border-surging');
             setTimeout(() => card3D.classList.remove('is-border-surging'), 300);
-        }, 120);
+        }, 160);
     }
 
     async function shardsCollideAndExplode() {
-        card3D.style.height = `${card3D.offsetHeight}px`;
+        cancelTransitionAnimations();
+        lockCardDimensions();
         formContent.classList.add('is-leaving');
 
-        // 0ms -> 150ms: form fades & blurs
-        await wait(150);
+        // 0ms -> 160ms: Form content fades & hides cleanly without altering locked card height
+        await wait(160);
 
-        // 150ms -> 400ms (250ms): shards turn glossy solid-blue & converge to ~91px rounded square at center
+        // 160ms -> 420ms (260ms): Only the 2 original shards glide into center while turning glowing glossy blue
         const d = computeShardTravel();
         shardTL.classList.add('is-energized');
         shardBR.classList.add('is-energized');
 
-        const glideInOpts = { duration: 250, easing: EASE, fill: 'forwards' };
+        const glideInOpts = { duration: 260, easing: EASE, fill: 'forwards' };
         const tlIn = shardTL.animate(
             [
                 { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
-                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.42)` },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.375)` },
             ],
             glideInOpts
         );
         const brIn = shardBR.animate(
             [
                 { transform: 'translate(0px, 0px) rotate(180deg) scale(1)' },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.42)` },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.375)` },
             ],
             glideInOpts
         );
 
         await Promise.all([tlIn.finished.catch(() => {}), brIn.finished.catch(() => {})]);
 
-        // 400ms: IMPACT! Pulse + Micro-shake + Central Flash + Thick Volumetric Shockwave + Border Surge
+        // 420ms: COLLISION! Trigger impactShake + box pulse + flash + 650ms Ring 1 & Ring 2
         triggerCollisionImpact(d);
 
-        // Hold & resonate through impact pulse (400ms -> 630ms)
-        await wait(230);
+        // 420ms -> 750ms (330ms): Hold & let rings sweep broadly across card
+        await wait(330);
         return d;
     }
 
     async function shardsReturnToCorners(deltas, nextMode) {
-        if (nextMode && nextMode !== currentMode) {
+        const isSubmitting = nextMode === 'SUBMITTING';
+
+        if (!isSubmitting && nextMode && nextMode !== currentMode) {
             currentMode = nextMode;
             Object.entries(PANELS).forEach(([key, panel]) => {
                 if (panel) panel.classList.toggle('hidden', key !== nextMode);
@@ -822,6 +840,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const prevH = card3D.offsetHeight;
+            card3D.style.minHeight = '';
             card3D.style.height = 'auto';
             const targetH = card3D.offsetHeight;
             card3D.style.height = `${prevH}px`;
@@ -830,38 +849,41 @@ document.addEventListener('DOMContentLoaded', () => {
             card3D.style.height = `${targetH}px`;
         }
 
-        // Cool shards back into dark smoked glass as they return to corners (630ms -> 850ms)
+        // 750ms -> 1050ms (300ms): Return shards to TL/BR corners while cooling back to solid dark smoked glass
         shardTL.classList.remove('is-energized');
         shardBR.classList.remove('is-energized');
 
-        const returnOpts = { duration: 220, easing: EASE, fill: 'forwards' };
+        const returnOpts = { duration: 300, easing: EASE, fill: 'forwards' };
         const tlOut = shardTL.animate(
             [
-                { transform: `translate(${deltas.tlX}px, ${deltas.tlY}px) rotate(0deg) scale(1.42)` },
+                { transform: `translate(${deltas.tlX}px, ${deltas.tlY}px) rotate(0deg) scale(1.375)` },
                 { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
             ],
             returnOpts
         );
         const brOut = shardBR.animate(
             [
-                { transform: `translate(${deltas.brX}px, ${deltas.brY}px) rotate(180deg) scale(1.42)` },
+                { transform: `translate(${deltas.brX}px, ${deltas.brY}px) rotate(180deg) scale(1.375)` },
                 { transform: 'translate(0px, 0px) rotate(180deg) scale(1)' },
             ],
             returnOpts
         );
 
-        if (nextMode !== 'SUBMITTING') {
-            await wait(110);
+        if (!isSubmitting) {
+            await wait(140);
             formContent.classList.remove('is-leaving');
         }
 
         await Promise.all([tlOut.finished.catch(() => {}), brOut.finished.catch(() => {})]);
-        [shardTL, shardBR, centerFlash, energySeam, shockwave1, shockwaveCore, shockwave2].forEach((el) =>
-            el?.getAnimations().forEach((a) => a.cancel())
-        );
-        card3D.style.height = 'auto';
-        card3D.style.transition = '';
-        syncCardShapeGeometry();
+
+        // 1050ms -> 1150ms (100ms): Let outer Ring 2 finish clearing card perimeter before redirect / unlock
+        await wait(100);
+
+        if (!isSubmitting) {
+            cancelTransitionAnimations();
+            unlockCardDimensions();
+            syncCardShapeGeometry();
+        }
     }
 
     async function switchMode(targetMode, e) {
@@ -957,7 +979,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ty = 0;
         near = 0.25;
 
-        // Play full 850ms collision + shockwave + return sequence, then invoke native form.submit()
+        // Play full 1150ms collision + shockwave + return sequence with strictly locked card height, then submit
         const deltas = await shardsCollideAndExplode();
         await shardsReturnToCorners(deltas, 'SUBMITTING');
         HTMLFormElement.prototype.submit.call(form);
