@@ -6,19 +6,37 @@
 
 <div id="stGlassStage" class="login-wrap" data-initial-mode="{{ $mode }}">
     <div id="stCard3D" class="login-tilt">
-        <!-- Unclipped Edge-Masked Rotating Glow Behind Card -->
-        <div class="shape-border-glow-host" aria-hidden="true">
-            <div class="shape-border-glow"></div>
-        </div>
+        <!-- SVG Overlay: 1px Edge Rim + 360° Orbiting Core Light + Blurred Outer Aura -->
+        <svg id="mainCardSvg" class="st-card-outline-svg" fill="none">
+            <defs>
+                <linearGradient id="stBaseRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(190, 220, 255, 0.36)"/>
+                    <stop offset="45%" stop-color="rgba(147, 197, 253, 0.14)"/>
+                    <stop offset="100%" stop-color="rgba(190, 220, 255, 0.28)"/>
+                </linearGradient>
+                <linearGradient id="stOrbitBeamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#2563EB" stop-opacity="0.15"/>
+                    <stop offset="45%" stop-color="#60A5FA" stop-opacity="0.95"/>
+                    <stop offset="85%" stop-color="#E7F7FF" stop-opacity="1"/>
+                    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.35"/>
+                </linearGradient>
+                <filter id="stOrbitAuraBlur" x="-25%" y="-25%" width="150%" height="150%">
+                    <feGaussianBlur stdDeviation="8" />
+                </filter>
+            </defs>
+            <!-- Static Thin 1px Glass Rim -->
+            <path id="mainRimPath" stroke="url(#stBaseRimGrad)" stroke-width="1"/>
+            <!-- Blurred Outer Aura Following Rounded Chamfers Smoothly -->
+            <path id="mainBeamGlow" class="st-beam-orbit-glow" pathLength="100" stroke="#60A5FA" stroke-width="5.5" stroke-opacity="0.72" stroke-linecap="round" filter="url(#stOrbitAuraBlur)"/>
+            <!-- Crisp 1.8px Running Light Core -->
+            <path id="mainBeamCore" class="st-beam-orbit-core" pathLength="100" stroke="url(#stOrbitBeamGrad)" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
 
-        <!-- Layer Luar: Garis Tepi 1px Chamfer (80px TL/BR, 18px TR/BL) + Cahaya Berputar -->
-        <div class="shape-border" aria-hidden="true"></div>
-        <div class="shape-border-cursor" aria-hidden="true"></div>
-
-        <!-- Layer Dalam: Kaca Frosted Inset 1px (Menampakkan Border 1px Termasuk Di Sisi Miring) -->
+        <!-- Smoked Glass Card Fill (Clipped smoothly via rounded SVG clip-path) -->
         <div id="stGlassPanel" class="shape-glass" aria-hidden="true"></div>
+        <div id="stCursorRim" class="shape-cursor-rim" aria-hidden="true"></div>
 
-        <!-- Center Merged Box & Expanding Glowing Shockwave Rings During Transition -->
+        <!-- Center Merge Glass Box & Shockwave Ring Hub (Transition Between Forms / Loading) -->
         <div class="st-transition-hub" aria-hidden="true">
             <div id="stShockwaveRing" class="st-shockwave-ring"></div>
             <div id="stShockwaveRingSecondary" class="st-shockwave-ring"></div>
@@ -27,28 +45,29 @@
             </div>
         </div>
 
-        <!-- Konten Form (Padding 44px 40px 36px agar judul aman dari potongan 80px) -->
+        <!-- Form Content (Padding 36px 40px) -->
         <div id="stFormContent" class="login-content">
-            <div class="mb-5 text-center">
+            <div class="mb-4 text-center">
                 <a href="{{ route('home') }}" class="inline-block transition hover:opacity-90">
-                    <x-application-logo variant="full" theme="light" class="h-9 w-auto mx-auto" />
+                    <x-application-logo variant="full" theme="light" class="h-8 w-auto mx-auto" />
                 </a>
             </div>
 
             {{-- ==================== PANEL 1: LOGIN ==================== --}}
             <div id="stPanelLogin" class="@if ($mode !== 'login') hidden @endif">
-                <div class="mb-6">
-                    <h2 class="font-heading font-extrabold text-2xl text-[#F8FAFC] tracking-tight">
-                        Sign In to SaniaTrace
+                <div class="mb-5 text-center">
+                    <h2 class="font-heading font-extrabold text-[24px] leading-tight text-[#F8FAFC] tracking-tight">
+                        <span class="sr-only">Sign In to SaniaTrace</span>
+                        <span aria-hidden="true">Sign In to <span class="text-[#60A5FA]">SaniaTrace</span></span>
                     </h2>
                     <p class="text-xs text-[#94A3B8] mt-1">
                         Access your shipments, operations board, or administration portal.
                     </p>
                 </div>
 
-                <x-auth-session-status class="mb-4" :status="session('status')" />
+                <x-auth-session-status class="mb-3" :status="session('status')" />
 
-                <form id="stLoginForm" method="POST" action="{{ route('login') }}" class="space-y-4" novalidate>
+                <form id="stLoginForm" method="POST" action="{{ route('login') }}" class="space-y-3.5" novalidate>
                     @csrf
 
                     <div class="st-field-wrap">
@@ -73,7 +92,7 @@
                                 placeholder="name@company.com"
                             />
                         </div>
-                        <p id="stLoginEmailErr" class="text-[11px] text-coral-red mt-1.5 @if ($mode !== 'login' || !$errors->has('email')) hidden @endif" aria-live="polite">
+                        <p id="stLoginEmailErr" class="text-[11px] text-coral-red mt-1 @if ($mode !== 'login' || !$errors->has('email')) hidden @endif" aria-live="polite">
                             @if ($mode === 'login') {{ $errors->first('email') }} @endif
                         </p>
                     </div>
@@ -120,19 +139,19 @@
                                 </svg>
                             </button>
                         </div>
-                        <p id="stLoginPasswordErr" class="text-[11px] text-coral-red mt-1.5 @if ($mode !== 'login' || !$errors->has('password')) hidden @endif" aria-live="polite">
+                        <p id="stLoginPasswordErr" class="text-[11px] text-coral-red mt-1 @if ($mode !== 'login' || !$errors->has('password')) hidden @endif" aria-live="polite">
                             @if ($mode === 'login') {{ $errors->first('password') }} @endif
                         </p>
                     </div>
 
                     <div class="block pt-0.5">
                         <label for="remember_me" class="inline-flex items-center cursor-pointer">
-                            <input id="remember_me" type="checkbox" class="rounded border-[#93C5FD]/35 bg-[#081229]/75 text-[#2563EB] shadow-sm focus:ring-[#3B82F6]" name="remember">
+                            <input id="remember_me" type="checkbox" class="rounded border-[#93C5FD]/35 bg-[#040814]/65 text-[#2563EB] shadow-sm focus:ring-[#3B82F6]" name="remember">
                             <span class="ms-2 text-xs text-[#CBD5E1]">{{ __('Keep me signed in') }}</span>
                         </label>
                     </div>
 
-                    <div id="stLoginBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2.5 text-xs text-red-200" aria-live="polite"></div>
+                    <div id="stLoginBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2 text-xs text-red-200" aria-live="polite"></div>
 
                     <div class="pt-1">
                         <button type="submit" class="st-royal-btn group w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs text-[#F8FAFC] uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/60">
@@ -145,7 +164,7 @@
                     </div>
 
                     @if (Route::has('register'))
-                        <p class="text-center text-xs text-[#94A3B8] pt-2">
+                        <p class="text-center text-xs text-[#94A3B8] pt-1.5">
                             Don't have an account?
                             <a href="{{ route('register') }}" data-auth-switch="register" class="text-[#60A5FA] hover:text-[#93C5FD] font-semibold hover:underline transition">
                                 Register as Customer
@@ -158,20 +177,20 @@
             {{-- ==================== PANEL 2: REGISTER ==================== --}}
             @if (Route::has('register'))
                 <div id="stPanelRegister" class="@if ($mode !== 'register') hidden @endif">
-                    <div class="mb-5">
-                        <h2 class="font-heading font-extrabold text-2xl text-[#F8FAFC] tracking-tight">
-                            Create Customer Account
+                    <div class="mb-4 text-center">
+                        <h2 class="font-heading font-extrabold text-[24px] leading-tight text-[#F8FAFC] tracking-tight">
+                            Create <span class="text-[#60A5FA]">Account</span>
                         </h2>
                         <p class="text-xs text-[#94A3B8] mt-1">
                             Register to manage and track your international cargo consignments.
                         </p>
                     </div>
 
-                    <form id="stRegisterForm" method="POST" action="{{ route('register') }}" class="space-y-3.5" novalidate>
+                    <form id="stRegisterForm" method="POST" action="{{ route('register') }}" class="space-y-3" novalidate>
                         @csrf
 
                         <div class="st-field-wrap">
-                            <label for="reg_name" class="st-field-label block text-xs font-semibold mb-1.5">
+                            <label for="reg_name" class="st-field-label block text-xs font-semibold mb-1">
                                 {{ __('Full Name or Company Name') }}
                             </label>
                             <div class="st-input-box @if ($mode === 'register' && $errors->has('name')) has-error @endif">
@@ -198,7 +217,7 @@
                         </div>
 
                         <div class="st-field-wrap">
-                            <label for="reg_email" class="st-field-label block text-xs font-semibold mb-1.5">
+                            <label for="reg_email" class="st-field-label block text-xs font-semibold mb-1">
                                 {{ __('Work Email Address') }}
                             </label>
                             <div class="st-input-box @if ($mode === 'register' && $errors->has('email')) has-error @endif">
@@ -226,7 +245,7 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="st-field-wrap">
-                                <label for="reg_password" class="st-field-label block text-xs font-semibold mb-1.5">
+                                <label for="reg_password" class="st-field-label block text-xs font-semibold mb-1">
                                     {{ __('Password') }}
                                 </label>
                                 <div class="st-input-box @if ($mode === 'register' && $errors->has('password')) has-error @endif">
@@ -260,7 +279,7 @@
                             </div>
 
                             <div class="st-field-wrap">
-                                <label for="reg_password_confirmation" class="st-field-label block text-xs font-semibold mb-1.5">
+                                <label for="reg_password_confirmation" class="st-field-label block text-xs font-semibold mb-1">
                                     {{ __('Confirm Password') }}
                                 </label>
                                 <div class="st-input-box @if ($mode === 'register' && $errors->has('password_confirmation')) has-error @endif">
@@ -287,7 +306,7 @@
                             @if ($mode === 'register') {{ $errors->first('password') }} @endif
                         </p>
 
-                        <div id="stRegisterBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2.5 text-xs text-red-200" aria-live="polite"></div>
+                        <div id="stRegisterBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2 text-xs text-red-200" aria-live="polite"></div>
 
                         <div class="pt-1">
                             <button type="submit" class="st-royal-btn group w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs text-[#F8FAFC] uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/60">
@@ -299,7 +318,7 @@
                             </button>
                         </div>
 
-                        <p class="text-center text-xs text-[#94A3B8] pt-2">
+                        <p class="text-center text-xs text-[#94A3B8] pt-1.5">
                             Already have an account?
                             <a href="{{ route('login') }}" data-auth-switch="login" class="text-[#60A5FA] hover:text-[#93C5FD] font-semibold hover:underline transition">
                                 Sign In
@@ -312,16 +331,16 @@
             {{-- ==================== PANEL 3: FORGOT PASSWORD ==================== --}}
             @if (Route::has('password.email'))
                 <div id="stPanelForgot" class="@if ($mode !== 'forgot') hidden @endif">
-                    <div class="mb-6">
-                        <h2 class="font-heading font-extrabold text-2xl text-[#F8FAFC] tracking-tight">
-                            Reset Password
+                    <div class="mb-5 text-center">
+                        <h2 class="font-heading font-extrabold text-[24px] leading-tight text-[#F8FAFC] tracking-tight">
+                            Reset <span class="text-[#60A5FA]">Password</span>
                         </h2>
                         <p class="text-xs text-[#94A3B8] mt-1">
                             Forgot your password? Enter your email address and we will email you a password reset link.
                         </p>
                     </div>
 
-                    <div id="stForgotStatusOk" class="hidden mb-4 rounded-xl bg-emerald-500/15 border border-emerald-400/40 px-3.5 py-2.5 text-xs text-emerald-200" aria-live="polite"></div>
+                    <div id="stForgotStatusOk" class="hidden mb-3 rounded-xl bg-emerald-500/15 border border-emerald-400/40 px-3.5 py-2 text-xs text-emerald-200" aria-live="polite"></div>
 
                     <form id="stForgotForm" method="POST" action="{{ route('password.email') }}" class="space-y-4" novalidate>
                         @csrf
@@ -352,7 +371,7 @@
                             </p>
                         </div>
 
-                        <div id="stForgotBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2.5 text-xs text-red-200" aria-live="polite"></div>
+                        <div id="stForgotBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2 text-xs text-red-200" aria-live="polite"></div>
 
                         <div class="pt-1">
                             <button type="submit" class="st-royal-btn group w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs text-[#F8FAFC] uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/60">
@@ -364,7 +383,7 @@
                             </button>
                         </div>
 
-                        <p class="text-center text-xs text-[#94A3B8] pt-2">
+                        <p class="text-center text-xs text-[#94A3B8] pt-1.5">
                             Remember your credentials?
                             <a href="{{ route('login') }}" data-auth-switch="login" class="text-[#60A5FA] hover:text-[#93C5FD] font-semibold hover:underline transition">
                                 Back to Sign In
@@ -375,26 +394,20 @@
             @endif
         </div>
 
-        <!-- Panel Kaca Terpisah Berbentuk Segitiga Siku-Siku Sudut Membulat (SIBLING di luar card!) -->
+        <!-- 2 Smoked-Glass Corner Triangles (Tightly Aligned Inside Bounding Box, ~9px Parallel Gap, All Rounded Corners) -->
         <div id="stShardTL" class="tab tab-tl" aria-hidden="true">
             <div class="tab-backdrop"></div>
-            <svg viewBox="0 0 66 66" fill="none">
-                <defs>
-                    <linearGradient id="tabFillTL" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="rgba(255,255,255,.12)"/>
-                        <stop offset="100%" stop-color="rgba(255,255,255,.02)"/>
-                    </linearGradient>
-                </defs>
-                <path d="M11 3 L51 3 Q63 3 54.5 11.5 L11.5 54.5 Q3 63 3 51 L3 11 Q3 3 11 3 Z"
-                      fill="url(#tabFillTL)" stroke="rgba(215,228,245,.40)" stroke-width="1.2"/>
+            <svg viewBox="0 0 64 64" fill="none">
+                <path d="M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z"
+                      fill="none" stroke="rgba(186, 220, 255, 0.24)" stroke-width="1"/>
             </svg>
         </div>
 
         <div id="stShardBR" class="tab tab-br" aria-hidden="true">
             <div class="tab-backdrop"></div>
-            <svg viewBox="0 0 66 66" fill="none">
-                <path d="M11 3 L51 3 Q63 3 54.5 11.5 L11.5 54.5 Q3 63 3 51 L3 11 Q3 3 11 3 Z"
-                      fill="rgba(255,255,255,.03)" stroke="rgba(215,228,245,.40)" stroke-width="1.2"/>
+            <svg viewBox="0 0 64 64" fill="none">
+                <path d="M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z"
+                      fill="none" stroke="rgba(186, 220, 255, 0.24)" stroke-width="1"/>
             </svg>
         </div>
     </div>
@@ -407,14 +420,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const stage = document.getElementById('stGlassStage');
     const card3D = document.getElementById('stCard3D');
     const glassPanel = document.getElementById('stGlassPanel');
+    const cursorRim = document.getElementById('stCursorRim');
     const formContent = document.getElementById('stFormContent');
+    const mainSvg = document.getElementById('mainCardSvg');
+    const mainRimPath = document.getElementById('mainRimPath');
+    const mainBeamGlow = document.getElementById('mainBeamGlow');
+    const mainBeamCore = document.getElementById('mainBeamCore');
     const shardTL = document.getElementById('stShardTL');
     const shardBR = document.getElementById('stShardBR');
     const centerBox = document.getElementById('stCenterGlassBox');
     const shockwave1 = document.getElementById('stShockwaveRing');
     const shockwave2 = document.getElementById('stShockwaveRingSecondary');
 
-    if (!stage || !card3D || !glassPanel || !formContent || !shardTL || !shardBR) return;
+    if (!stage || !card3D || !glassPanel || !formContent || !mainSvg || !shardTL || !shardBR) return;
 
     const ROUTES = {
         login: @json(route('login')),
@@ -439,11 +457,57 @@ document.addEventListener('DOMContentLoaded', () => {
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
 
-    // Smooth Physics 3D Tilt (--rx, --ry) + Inner Spotlight (--mouse-x, --mouse-y) + Focus Light Attraction
+    // =========================================================================
+    // 1. Rounded SVG Chamfer Path Generator (TL & BR 73px cuts, TR & BL 20px, All Smooth Corners)
+    // =========================================================================
+    function buildSmokedGlassPath(w, h, r = 20, cut = 73, t = 16, pad = 0.5) {
+        const x0 = pad, y0 = pad, x1 = w - pad, y1 = h - pad;
+        const d = t * 0.7071;
+        return [
+            `M ${x0 + cut + t} ${y0}`,
+            `L ${x1 - r} ${y0}`,
+            `Q ${x1} ${y0} ${x1} ${y0 + r}`,
+            `L ${x1} ${y1 - cut - t}`,
+            `Q ${x1} ${y1 - cut} ${x1 - d} ${y1 - cut + d}`,
+            `L ${x1 - cut + d} ${y1 - d}`,
+            `Q ${x1 - cut} ${y1} ${x1 - cut - t} ${y1}`,
+            `L ${x0 + r} ${y1}`,
+            `Q ${x0} ${y1} ${x0} ${y1 - r}`,
+            `L ${x0} ${y0 + cut + t}`,
+            `Q ${x0} ${y0 + cut} ${x0 + d} ${y0 + cut - d}`,
+            `L ${x0 + cut - d} ${y0 + d}`,
+            `Q ${x0 + cut} ${y0} ${x0 + cut + t} ${y0} Z`
+        ].join(' ');
+    }
+
+    function syncCardShapeGeometry() {
+        const w = card3D.offsetWidth;
+        const h = card3D.offsetHeight;
+        if (!w || !h) return;
+
+        const clipD = buildSmokedGlassPath(w, h, 20, 73, 16, 0);
+        const rimD = buildSmokedGlassPath(w, h, 20, 73, 16, 0.6);
+
+        glassPanel.style.clipPath = `path("${clipD}")`;
+        if (cursorRim) cursorRim.style.clipPath = `path("${clipD}")`;
+
+        mainSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        mainRimPath.setAttribute('d', rimD);
+        mainBeamGlow.setAttribute('d', rimD);
+        mainBeamCore.setAttribute('d', rimD);
+    }
+
+    const shapeObserver = new ResizeObserver(syncCardShapeGeometry);
+    shapeObserver.observe(card3D);
+    syncCardShapeGeometry();
+
+    // =========================================================================
+    // Smooth Physics 3D Tilt + Inner Spotlight + Focus Light Attraction
+    // =========================================================================
     let targetRx = 0, targetRy = 0;
     let curRx = 0, curRy = 0;
-    let targetMx = 220, targetMy = 220;
-    let curMx = 220, curMy = 220;
+    let targetMx = 240, targetMy = 220;
+    let curMx = 240, curMy = 220;
     let targetBoost = 0.25, curBoost = 0.25;
 
     function focusSpotlightAtElement(el) {
@@ -533,9 +597,11 @@ document.addEventListener('DOMContentLoaded', () => {
             card3D.style.setProperty('--ry', `${curRy.toFixed(3)}deg`);
             glassPanel.style.setProperty('--mouse-x', `${curMx.toFixed(1)}px`);
             glassPanel.style.setProperty('--mouse-y', `${curMy.toFixed(1)}px`);
-            card3D.style.setProperty('--mouse-x', `${curMx.toFixed(1)}px`);
-            card3D.style.setProperty('--mouse-y', `${curMy.toFixed(1)}px`);
-            card3D.style.setProperty('--border-boost', curBoost.toFixed(3));
+            if (cursorRim) {
+                cursorRim.style.setProperty('--mouse-x', `${curMx.toFixed(1)}px`);
+                cursorRim.style.setProperty('--mouse-y', `${curMy.toFixed(1)}px`);
+                cursorRim.style.setProperty('--border-boost', curBoost.toFixed(3));
+            }
 
             requestAnimationFrame(tickPhysicsLoop);
         }
@@ -568,7 +634,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Transition: Outer Triangle Tabs -> Center Glass Box + Shockwave Ring
+    // =========================================================================
+    // Corner Shards Merge + Expanding Shockwave Ring Transition
+    // =========================================================================
     function computeShardTravel() {
         const panelRect = card3D.getBoundingClientRect();
         const cx = panelRect.left + panelRect.width / 2;
@@ -614,14 +682,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const tlIn = shardTL.animate(
             [
                 { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
-                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(-18deg) scale(0.9)` },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(-18deg) scale(0.92)` },
             ],
             { duration: 320, easing: EASE, fill: 'forwards' }
         );
         const brIn = shardBR.animate(
             [
                 { transform: 'translate(0px, 0px) rotate(180deg) scale(1)' },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(198deg) scale(0.9)` },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(198deg) scale(0.92)` },
             ],
             { duration: 320, easing: EASE, fill: 'forwards' }
         );
@@ -668,14 +736,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const tlOut = shardTL.animate(
             [
-                { transform: `translate(${deltas.tlX}px, ${deltas.tlY}px) rotate(-18deg) scale(0.9)` },
+                { transform: `translate(${deltas.tlX}px, ${deltas.tlY}px) rotate(-18deg) scale(0.92)` },
                 { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
             ],
             { duration: 340, easing: EASE, fill: 'forwards' }
         );
         const brOut = shardBR.animate(
             [
-                { transform: `translate(${deltas.brX}px, ${deltas.brY}px) rotate(198deg) scale(0.9)` },
+                { transform: `translate(${deltas.brX}px, ${deltas.brY}px) rotate(198deg) scale(0.92)` },
                 { transform: 'translate(0px, 0px) rotate(180deg) scale(1)' },
             ],
             { duration: 340, easing: EASE, fill: 'forwards' }
@@ -690,6 +758,7 @@ document.addEventListener('DOMContentLoaded', () => {
         shardBR.style.opacity = '';
         card3D.style.height = 'auto';
         card3D.style.transition = '';
+        syncCardShapeGeometry();
     }
 
     async function switchMode(targetMode, e) {
@@ -707,6 +776,7 @@ document.addEventListener('DOMContentLoaded', () => {
             Object.entries(PANELS).forEach(([key, panel]) => panel?.classList.toggle('hidden', key !== targetMode));
             if (window.history?.replaceState && ROUTES[targetMode]) window.history.replaceState({}, '', ROUTES[targetMode]);
             formContent.classList.remove('is-leaving');
+            syncCardShapeGeometry();
             isBusy = false;
             return;
         }

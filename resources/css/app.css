@@ -237,32 +237,27 @@
 }
 
 /* ==========================================================================
-   SaniaTrace Glassy Login (Exact TL/BR 80px Chamfer + 66px Outer Tabs + Spin)
+   SaniaTrace Smoked Glassy Login V3 (Rounded SVG Chamfers + Bounding-Box Tabs)
    ========================================================================== */
 
-@property --angle {
-    syntax: '<angle>';
-    initial-value: 0deg;
-    inherits: false;
-}
-
-@keyframes spin {
-    to { --angle: 360deg; }
+@keyframes stPathOrbit {
+    0% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -100; }
 }
 
 .st-login-canvas {
-    background-color: #081229;
+    background-color: #040814;
     background-image:
-        radial-gradient(ellipse at 25% 18%, rgba(40, 75, 159, 0.42) 0%, rgba(17, 35, 73, 0.55) 42%, rgba(11, 31, 68, 0.88) 74%, #081229 100%),
-        linear-gradient(155deg, #081229 0%, #0B1F44 52%, #112349 100%);
+        radial-gradient(ellipse at 50% 48%, rgba(29, 78, 216, 0.16) 0%, rgba(8, 17, 38, 0.85) 52%, #040814 100%),
+        linear-gradient(155deg, #040814 0%, #060D20 50%, #081126 100%);
     background-attachment: fixed;
 }
 
 .st-login-vignette {
-    background: radial-gradient(ellipse at 50% 48%, transparent 36%, rgba(8, 18, 41, 0.88) 100%);
+    background: radial-gradient(ellipse at 50% 48%, transparent 34%, rgba(4, 8, 20, 0.90) 100%);
 }
 
-/* Flowing Curved Abstract Light Ribbons Behind Card */
+/* 3. High-Contrast Curved Glossy Ribbons Behind Card */
 .st-ribbon-backdrop {
     position: fixed;
     inset: 0;
@@ -277,38 +272,35 @@
 }
 
 .st-ribbon-drift-2 {
-    animation: stRibbonDrift2 27s ease-in-out infinite alternate;
+    animation: stRibbonDrift2 26s ease-in-out infinite alternate;
     transform-origin: center;
 }
 
 .st-ribbon-drift-3 {
-    animation: stRibbonDrift3 31s ease-in-out infinite alternate;
+    animation: stRibbonDrift3 30s ease-in-out infinite alternate;
     transform-origin: center;
 }
 
 @keyframes stRibbonDrift1 {
-    0% { transform: translate3d(-22px, 14px, 0) rotate(-1.5deg); }
-    100% { transform: translate3d(26px, -18px, 0) rotate(1.8deg); }
+    0% { transform: translate3d(-16px, 12px, 0) rotate(-1.2deg); }
+    100% { transform: translate3d(20px, -16px, 0) rotate(1.4deg); }
 }
 
 @keyframes stRibbonDrift2 {
-    0% { transform: translate3d(18px, -16px, 0) rotate(1.4deg); }
-    100% { transform: translate3d(-24px, 20px, 0) rotate(-1.6deg); }
+    0% { transform: translate3d(14px, -14px, 0) rotate(1deg); }
+    100% { transform: translate3d(-18px, 16px, 0) rotate(-1.3deg); }
 }
 
 @keyframes stRibbonDrift3 {
-    0% { transform: translate3d(-14px, -12px, 0) rotate(-1deg); }
-    100% { transform: translate3d(20px, 16px, 0) rotate(1.3deg); }
+    0% { transform: translate3d(-10px, -8px, 0); }
+    100% { transform: translate3d(16px, 12px, 0); }
 }
 
-/* Exact Card Wrapper & Tilt Container */
+/* 1. Proportional Card Wrapper (Max 490px, Tight Diagonal Bounding Box) */
 .login-wrap {
     position: relative;
-    width: min(440px, 92vw);
-    --cut: 80px;
-    --tab: 66px;
-    --r: 18px;
-    perspective: 1000px;
+    width: min(490px, 92vw);
+    perspective: 1200px;
 }
 
 .login-tilt {
@@ -318,127 +310,80 @@
     will-change: transform;
 }
 
-/* Glowing Aura Copy Behind Card (Blurred 10px, edge-masked only, unclipped outer wrap) */
-.shape-border-glow-host {
-    position: absolute;
-    inset: -14px;
-    pointer-events: none;
-    z-index: 0;
-    filter: blur(10px);
-    opacity: 0.65;
-}
-
-.shape-border-glow {
-    position: absolute;
-    inset: 14px;
-    border-radius: 0 var(--r) 0 var(--r);
-    padding: 3px;
-    background:
-        conic-gradient(from var(--angle), transparent 0 240deg,
-            rgba(96, 165, 250, 0.9) 300deg, #fff 335deg, transparent 360deg);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    clip-path: polygon(
-        var(--cut) 0,
-        100% 0,
-        100% calc(100% - var(--cut)),
-        calc(100% - var(--cut)) 100%,
-        0 100%,
-        0 var(--cut)
-    );
-    animation: spin 4.5s linear infinite;
-}
-
-/* Outer Layer = Exact 1px Chamfered Perimeter + Rotating Light */
-.shape-border {
+/* SVG Overlay for Crisp 1px Rim + Rotating Light Core + Outer Blurred Aura */
+.st-card-outline-svg {
     position: absolute;
     inset: 0;
-    border-radius: 0 var(--r) 0 var(--r);
-    clip-path: polygon(
-        var(--cut) 0,
-        100% 0,
-        100% calc(100% - var(--cut)),
-        calc(100% - var(--cut)) 100%,
-        0 100%,
-        0 var(--cut)
-    );
-    background:
-        conic-gradient(from var(--angle), transparent 0 240deg,
-            rgba(96, 165, 250, 0.9) 300deg, #fff 335deg, transparent 360deg),
-        linear-gradient(135deg, rgba(215, 228, 245, 0.65), rgba(215, 228, 245, 0.18) 50%, rgba(215, 228, 245, 0.55));
-    animation: spin 4.5s linear infinite;
-    z-index: 2;
-}
-
-/* Cursor Proximity Specular Rim Boost Layered cleanly on 1px Edge */
-.shape-border-cursor {
-    position: absolute;
-    inset: 0;
-    border-radius: 0 var(--r) 0 var(--r);
-    padding: 1.5px;
-    background: radial-gradient(
-        circle 220px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(231, 247, 255, 0.92),
-        rgba(96, 165, 250, 0.55) 45%,
-        transparent 75%
-    );
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    clip-path: polygon(
-        var(--cut) 0,
-        100% 0,
-        100% calc(100% - var(--cut)),
-        calc(100% - var(--cut)) 100%,
-        0 100%,
-        0 var(--cut)
-    );
-    opacity: var(--border-boost, 0.25);
+    width: 100%;
+    height: 100%;
     pointer-events: none;
-    z-index: 4;
-    transition: opacity 180ms ease;
+    z-index: 12;
+    overflow: visible;
 }
 
-/* Inner Layer = Frosted Navy Glass Inset 1px (Exposing 1px Edge Everywhere Including Chamfers!) */
+.st-beam-orbit-glow {
+    stroke-dasharray: 24 76;
+    animation: stPathOrbit 4.5s linear infinite;
+}
+
+.st-beam-orbit-core {
+    stroke-dasharray: 20 80;
+    animation: stPathOrbit 4.5s linear infinite;
+}
+
+/* 2. Dark Smoked Glass Surface (Medium Blur 16px So Ribbons Refract Visibly Through) */
 .shape-glass {
     --mouse-x: 50%;
     --mouse-y: 50%;
     position: absolute;
-    inset: 1px;
-    border-radius: 0 calc(var(--r) - 1px) 0 calc(var(--r) - 1px);
-    clip-path: polygon(
-        calc(var(--cut) - 0.59px) 0,
-        100% 0,
-        100% calc(100% - var(--cut) + 0.59px),
-        calc(100% - var(--cut) + 0.59px) 100%,
-        0 100%,
-        0 calc(var(--cut) - 0.59px)
-    );
+    inset: 0;
     background:
         radial-gradient(
-            circle 380px at var(--mouse-x) var(--mouse-y),
-            rgba(59, 130, 246, 0.22) 0%,
+            circle 400px at var(--mouse-x) var(--mouse-y),
+            rgba(59, 130, 246, 0.20) 0%,
             rgba(147, 197, 253, 0.08) 42%,
             transparent 72%
         ),
-        linear-gradient(160deg, rgba(17, 35, 73, 0.55), rgba(11, 31, 68, 0.35));
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        linear-gradient(145deg, rgba(15, 25, 48, 0.42) 0%, rgba(7, 13, 28, 0.34) 55%, rgba(12, 24, 52, 0.44) 100%);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.16),
+        inset 0 0 32px rgba(37, 99, 235, 0.12),
+        0 28px 65px rgba(0, 0, 0, 0.65);
     z-index: 3;
-    transition: height 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cursor Proximity Specular Rim Layer */
+.shape-cursor-rim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        circle 220px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(231, 247, 255, 0.22),
+        rgba(96, 165, 250, 0.10) 45%,
+        transparent 72%
+    );
+    mix-blend-mode: screen;
+    opacity: var(--border-boost, 0.25);
+    z-index: 5;
+    transition: opacity 180ms ease;
 }
 
 .login-content {
     position: relative;
-    padding: 44px 40px 36px;
-    z-index: 10;
+    padding: 36px 40px;
+    z-index: 15;
     transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
                 filter 260ms cubic-bezier(0.22, 1, 0.36, 1),
                 transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 480px) {
+    .login-content {
+        padding: 32px 26px;
+    }
 }
 
 .login-content.is-leaving {
@@ -448,11 +393,11 @@
     pointer-events: none;
 }
 
-/* External Right-Triangle Rounded Glass Tabs in Empty Cut Spaces (~10px dark gap) */
+/* Bounding-Box Aligned Smoked-Glass Corner Triangles (Never Exceed Box Edges, ~9px Parallel Gap) */
 .tab {
     position: absolute;
-    width: var(--tab);
-    height: var(--tab);
+    width: 64px;
+    height: 64px;
     pointer-events: none;
     z-index: 20;
     will-change: transform, opacity;
@@ -472,9 +417,11 @@
 .tab-backdrop {
     position: absolute;
     inset: 0;
-    clip-path: path('M11 3 L51 3 Q63 3 54.5 11.5 L11.5 54.5 Q3 63 3 51 L3 11 Q3 3 11 3 Z');
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(8, 14, 28, 0.38);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    clip-path: path('M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z');
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14);
 }
 
 .tab svg {
@@ -485,19 +432,19 @@
 }
 
 .tab-tl svg path {
-    stroke-opacity: 0.4;
+    stroke-opacity: 0.45;
     animation: tabStrokeGlow 4.5s ease-in-out 0.8s infinite;
 }
 
 .tab-br svg path {
-    stroke-opacity: 0.4;
+    stroke-opacity: 0.45;
     animation: tabStrokeGlow 4.5s ease-in-out 3s infinite;
 }
 
 @keyframes tabStrokeGlow {
-    0%, 100% { stroke-opacity: 0.4; }
-    18% { stroke-opacity: 0.9; filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.65)); }
-    42% { stroke-opacity: 0.4; }
+    0%, 100% { stroke-opacity: 0.42; }
+    18% { stroke-opacity: 0.92; filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.65)); }
+    42% { stroke-opacity: 0.42; }
 }
 
 /* Center Merge Box & Shockwave Ring Hub (Transition Between Forms / Loading) */
@@ -512,12 +459,14 @@
 }
 
 .st-center-glass-box {
-    width: 48px;
-    height: 48px;
+    width: 50px;
+    height: 50px;
     border-radius: 12px;
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.88) 0%, rgba(37, 99, 235, 0.95) 100%);
-    border: 1.5px solid rgba(231, 247, 255, 0.78);
-    box-shadow: 0 0 32px rgba(59, 130, 246, 0.85), inset 0 1px 1px rgba(231, 247, 255, 0.65);
+    background: linear-gradient(135deg, rgba(15, 25, 48, 0.72) 0%, rgba(37, 99, 235, 0.65) 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(186, 220, 255, 0.72);
+    box-shadow: 0 0 32px rgba(59, 130, 246, 0.78), inset 0 1px 1px rgba(231, 247, 255, 0.55);
     opacity: 0;
     transform: scale(0.75);
 }
@@ -536,7 +485,7 @@
     transform: scale(0.35);
 }
 
-/* Dark Frosted Inset Inputs with Light Sweep Shimmer & Icon Glow */
+/* 2. Semi-Transparent Frosted Input Fields */
 .st-field-wrap {
     position: relative;
 }
@@ -554,8 +503,10 @@
     position: relative;
     height: 46px;
     border-radius: 12px;
-    background: rgba(8, 18, 41, 0.55);
-    border: 1px solid rgba(147, 197, 253, 0.18);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     overflow: hidden;
     transition: border-color 240ms ease, box-shadow 240ms ease, background-color 240ms ease;
 }
@@ -582,11 +533,11 @@
 
 .st-input-box:focus-within {
     border-color: #3B82F6;
-    background: rgba(11, 31, 68, 0.72);
+    background: rgba(15, 25, 48, 0.46);
     box-shadow:
         0 0 0 3px rgba(37, 99, 235, 0.22),
         0 0 22px rgba(59, 130, 246, 0.32),
-        inset 0 0 12px rgba(59, 130, 246, 0.16);
+        inset 0 0 12px rgba(59, 130, 246, 0.14);
 }
 
 .st-input-box.has-error {
@@ -631,7 +582,7 @@
 .st-input-control:-webkit-autofill:hover,
 .st-input-control:-webkit-autofill:focus,
 .st-input-control:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px #081229 inset !important;
+    -webkit-box-shadow: 0 0 0 1000px #070d1c inset !important;
     -webkit-text-fill-color: #F8FAFC !important;
     transition: background-color 9999s ease-in-out 0s;
 }
@@ -648,11 +599,11 @@
     animation: stValidationShake 320ms ease-in-out;
 }
 
-/* Primary Royal Blue Submit Button + Glass Sheen */
+/* Primary Royal Blue Submit Button (#2563EB -> #3B82F6 -> #60A5FA) */
 .st-royal-btn {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #2563EB 0%, #2969ED 45%, #3B82F6 100%);
+    background: linear-gradient(90deg, #2563EB 0%, #3B82F6 55%, #60A5FA 100%);
     box-shadow: 0 10px 28px -5px rgba(37, 99, 235, 0.56), inset 0 1px 0 rgba(231, 247, 255, 0.28);
     transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
 }
@@ -681,19 +632,19 @@
 
 /* Default styling for standalone sub-auth views (e.g. reset-password) */
 .st-fallback-card {
-    background: linear-gradient(160deg, rgba(17, 35, 73, 0.55), rgba(11, 31, 68, 0.38));
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    border: 1px solid rgba(215, 228, 245, 0.35);
-    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(15, 25, 48, 0.42), rgba(7, 13, 28, 0.34));
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(190, 220, 255, 0.20);
+    border-radius: 20px;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .st-ribbon-drift-1,
     .st-ribbon-drift-2,
     .st-ribbon-drift-3,
-    .shape-border,
-    .shape-border-glow,
+    .st-beam-orbit-glow,
+    .st-beam-orbit-core,
     .tab-tl svg path,
     .tab-br svg path {
         animation: none !important;

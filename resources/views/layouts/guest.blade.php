@@ -18,45 +18,59 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen st-login-canvas flex flex-col justify-center items-center py-8 px-4 sm:px-6 font-sans text-[#F8FAFC] antialiased selection:bg-[#2563EB] selection:text-white overflow-x-hidden relative">
-    <!-- 2A. Flowing Curved Abstract Light Ribbons Behind Card (#1B2759, #2563EB, #60A5FA) -->
+    <!-- 3. High-Contrast Deep Midnight Canvas (#040814 -> #081126) + Sharp Glossy 3D Curved Blue Ribbons -->
     <div aria-hidden="true" class="st-ribbon-backdrop">
-        <svg class="absolute -inset-[16%] w-[132%] h-[132%]" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
+        <svg class="absolute -inset-[10%] w-[120%] h-[120%]" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
             <defs>
-                <linearGradient id="stNavyFlowA" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#1B2759" stop-opacity="0"/>
-                    <stop offset="32%" stop-color="#284B9F" stop-opacity="0.52"/>
-                    <stop offset="58%" stop-color="#2563EB" stop-opacity="0.58"/>
-                    <stop offset="82%" stop-color="#60A5FA" stop-opacity="0.34"/>
-                    <stop offset="100%" stop-color="#081229" stop-opacity="0"/>
+                <!-- Glossy Dark Metallic Ribbon Bodies -->
+                <linearGradient id="stMetallicBandA" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#07112B" stop-opacity="0"/>
+                    <stop offset="28%" stop-color="#11265E" stop-opacity="0.72"/>
+                    <stop offset="52%" stop-color="#1D4ED8" stop-opacity="0.78"/>
+                    <stop offset="76%" stop-color="#3B82F6" stop-opacity="0.52"/>
+                    <stop offset="100%" stop-color="#040814" stop-opacity="0"/>
                 </linearGradient>
-                <linearGradient id="stNavyFlowB" x1="100%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#1C234F" stop-opacity="0"/>
-                    <stop offset="40%" stop-color="#2563EB" stop-opacity="0.46"/>
-                    <stop offset="70%" stop-color="#60A5FA" stop-opacity="0.38"/>
-                    <stop offset="100%" stop-color="#0B1F44" stop-opacity="0"/>
+                <linearGradient id="stMetallicBandB" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#060F24" stop-opacity="0"/>
+                    <stop offset="35%" stop-color="#163278" stop-opacity="0.65"/>
+                    <stop offset="65%" stop-color="#2563EB" stop-opacity="0.60"/>
+                    <stop offset="100%" stop-color="#040814" stop-opacity="0"/>
                 </linearGradient>
-                <linearGradient id="stNavyHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#60A5FA" stop-opacity="0"/>
-                    <stop offset="50%" stop-color="#93C5FD" stop-opacity="0.42"/>
-                    <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+
+                <!-- Crisp Luminous Ribbon Edge Highlight Lines (#1D4ED8 -> #3B82F6 -> #60A5FA) -->
+                <linearGradient id="stCrispRimBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0"/>
+                    <stop offset="32%" stop-color="#3B82F6" stop-opacity="0.90"/>
+                    <stop offset="56%" stop-color="#60A5FA" stop-opacity="0.95"/>
+                    <stop offset="82%" stop-color="#3B82F6" stop-opacity="0.70"/>
+                    <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0"/>
                 </linearGradient>
-                <filter id="stWaveBlurWide" x="-25%" y="-25%" width="150%" height="150%">
-                    <feGaussianBlur stdDeviation="50" />
+
+                <filter id="stBandSoft" x="-15%" y="-15%" width="130%" height="130%">
+                    <feGaussianBlur stdDeviation="16" />
                 </filter>
-                <filter id="stWaveBlurMid" x="-20%" y="-20%" width="140%" height="140%">
-                    <feGaussianBlur stdDeviation="34" />
+                <filter id="stRimGlow" x="-10%" y="-10%" width="120%" height="120%">
+                    <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                    <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
                 </filter>
             </defs>
 
-            <g filter="url(#stWaveBlurWide)" opacity="0.90">
-                <path class="st-ribbon-drift-1" d="M-180,-60 C220,180 480,85 830,360 C1120,585 1300,520 1620,840" stroke="url(#stNavyFlowA)" stroke-width="145" stroke-linecap="round"/>
-                <path class="st-ribbon-drift-2" d="M-160,250 C220,400 520,280 860,550 C1140,770 1320,710 1620,960" stroke="url(#stNavyFlowB)" stroke-width="130" stroke-linecap="round"/>
-                <path class="st-ribbon-drift-3" d="M220,-130 C520,100 720,15 1040,255 C1280,435 1440,390 1660,580" stroke="url(#stNavyFlowA)" stroke-width="115" stroke-linecap="round"/>
+            <!-- Sculpted 3D Ribbon Bodies Crossing Center Card Diagonally -->
+            <g filter="url(#stBandSoft)" opacity="0.95">
+                <path class="st-ribbon-drift-1" d="M-120,620 C240,460 520,260 820,420 C1060,550 1260,340 1580,180" stroke="url(#stMetallicBandA)" stroke-width="115" stroke-linecap="round"/>
+                <path class="st-ribbon-drift-2" d="M-140,210 C220,390 480,580 780,450 C1080,320 1280,520 1600,690" stroke="url(#stMetallicBandB)" stroke-width="96" stroke-linecap="round"/>
+                <path class="st-ribbon-drift-3" d="M220,-80 C480,140 660,310 920,220 C1160,138 1340,260 1620,420" stroke="url(#stMetallicBandA)" stroke-width="72" stroke-linecap="round"/>
             </g>
 
-            <g filter="url(#stWaveBlurMid)" opacity="0.68">
-                <path class="st-ribbon-drift-1" d="M-180,-30 C220,210 480,115 830,390 C1120,615 1300,550 1620,870" stroke="url(#stNavyHighlight)" stroke-width="32" stroke-linecap="round"/>
-                <path class="st-ribbon-drift-2" d="M-160,210 C220,360 520,240 860,510 C1140,730 1320,670 1620,920" stroke="url(#stNavyHighlight)" stroke-width="26" stroke-linecap="round"/>
+            <!-- Sharp Glossy Metallic Edge Light Lines (Visibly Refracted Behind Blur 16px Glass!) -->
+            <g filter="url(#stRimGlow)" opacity="0.92">
+                <path class="st-ribbon-drift-1" d="M-120,572 C240,412 520,212 820,372 C1060,502 1260,292 1580,132" stroke="url(#stCrispRimBlue)" stroke-width="2.6" stroke-linecap="round"/>
+                <path class="st-ribbon-drift-1" d="M-120,668 C240,508 520,308 820,468 C1060,598 1260,388 1580,228" stroke="url(#stCrispRimBlue)" stroke-width="1.8" stroke-linecap="round"/>
+                <path class="st-ribbon-drift-2" d="M-140,168 C220,348 480,538 780,408 C1080,278 1280,478 1600,648" stroke="url(#stCrispRimBlue)" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="st-ribbon-drift-2" d="M-140,252 C220,432 480,622 780,492 C1080,362 1280,562 1600,732" stroke="url(#stCrispRimBlue)" stroke-width="1.6" stroke-linecap="round"/>
             </g>
         </svg>
 
@@ -67,8 +81,8 @@
         @if ($frameless)
             {{ $slot }}
         @else
-            <div class="w-[min(440px,92vw)] relative">
-                <div class="st-fallback-card p-7 sm:p-9">
+            <div class="w-[min(490px,92vw)] relative">
+                <div class="st-fallback-card p-8 sm:p-10">
                     <div class="mb-5 text-center">
                         <a href="{{ route('home') }}" class="inline-block transition hover:opacity-90">
                             <x-application-logo variant="full" theme="light" class="h-9 w-auto mx-auto" />
