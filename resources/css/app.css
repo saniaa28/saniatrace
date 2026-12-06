@@ -480,6 +480,30 @@
     box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
 }
 
+/* Energized Solid-Glossy Royal Blue Overlay on Corner Shards During Collision */
+.tab-energy {
+    position: absolute;
+    inset: 0;
+    clip-path: path('M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z');
+    background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 45%, #2563EB 100%);
+    box-shadow:
+        inset 0 1px 2px rgba(231, 247, 255, 0.85),
+        inset 0 0 18px rgba(147, 197, 253, 0.60);
+    opacity: 0;
+    transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.tab.is-energized {
+    filter:
+        drop-shadow(0 0 22px rgba(59, 130, 246, 0.92))
+        drop-shadow(0 0 48px rgba(37, 99, 235, 0.68));
+}
+
+.tab.is-energized .tab-energy {
+    opacity: 1;
+}
+
 .tab svg {
     position: relative;
     width: 100%;
@@ -525,7 +549,7 @@
     }
 }
 
-/* Center Merge Box & Shockwave Ring Hub (Transition Between Forms / Loading) */
+/* Center Volumetric Shockwave, Flash, Seam & Impact Surge Hub */
 .st-transition-hub {
     position: absolute;
     inset: 0;
@@ -536,31 +560,74 @@
     z-index: 25;
 }
 
-.st-center-glass-box {
-    width: 50px;
-    height: 50px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, rgba(15, 25, 48, 0.72) 0%, rgba(37, 99, 235, 0.65) 100%);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1.5px solid rgba(186, 220, 255, 0.72);
-    box-shadow: 0 0 32px rgba(59, 130, 246, 0.78), inset 0 1px 1px rgba(231, 247, 255, 0.55);
+/* Sharp Diagonal Energy Seam (#E7F7FF) Between Merged Glossy Shards */
+.st-energy-seam {
+    position: absolute;
+    width: 112px;
+    height: 2.5px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, transparent 0%, #93C5FD 15%, #E7F7FF 50%, #93C5FD 85%, transparent 100%);
+    box-shadow: 0 0 14px #E7F7FF, 0 0 28px rgba(96, 165, 250, 0.95);
+    transform: rotate(-45deg) scaleX(0.4);
     opacity: 0;
-    transform: scale(0.75);
+    z-index: 26;
 }
 
-.st-shockwave-ring {
+/* Central Radial Energy Flash Lighting Up Smoked Glass on Impact */
+.st-center-flash {
     position: absolute;
-    width: 72px;
-    height: 72px;
+    width: 440px;
+    height: 440px;
     border-radius: 9999px;
-    border: 2.5px solid rgba(96, 165, 250, 0.95);
-    box-shadow:
-        0 0 28px rgba(37, 99, 235, 0.85),
-        inset 0 0 16px rgba(231, 247, 255, 0.45);
-    filter: blur(1px);
+    background: radial-gradient(
+        circle,
+        rgba(231, 247, 255, 0.72) 0%,
+        rgba(96, 165, 250, 0.56) 24%,
+        rgba(37, 99, 235, 0.28) 50%,
+        transparent 74%
+    );
+    mix-blend-mode: screen;
     opacity: 0;
     transform: scale(0.35);
+    z-index: 18;
+}
+
+/* Primary Thick Volumetric Shockwave Ring (Outer Blur 8px + Crisp 3px Inner Core) */
+.st-shockwave-ring {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 9999px;
+    border: 14px solid rgba(59, 130, 246, 0.78);
+    box-shadow:
+        0 0 32px rgba(96, 165, 250, 0.95),
+        inset 0 0 24px rgba(147, 197, 253, 0.85);
+    filter: blur(8px);
+    opacity: 0;
+    transform: scale(0.55);
+}
+
+.st-shockwave-ring--core {
+    border: 3px solid rgba(231, 247, 255, 0.88);
+    box-shadow: 0 0 18px rgba(231, 247, 255, 0.75);
+    filter: blur(2px);
+}
+
+.st-shockwave-ring--echo {
+    border: 12px solid rgba(37, 99, 235, 0.52);
+    box-shadow: 0 0 38px rgba(59, 130, 246, 0.70);
+    filter: blur(12px);
+}
+
+/* Outer Card Border Surge When Shockwave Hits Rim */
+.login-tilt.is-border-surging .rim-glow {
+    filter:
+        drop-shadow(0 0 14px rgb(147 197 253 / 1))
+        drop-shadow(0 0 32px rgb(37 99 235 / .92)) !important;
+}
+
+.login-tilt.is-border-surging .st-card-outline-svg {
+    filter: drop-shadow(0 0 16px rgba(96, 165, 250, 0.95));
 }
 
 /* 2. Semi-Transparent Frosted Input Fields */
