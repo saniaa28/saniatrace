@@ -237,420 +237,591 @@
 }
 
 /* ==========================================================================
-   SaniaTrace Glassy Login & Register V3 (Exact App Palette + Morph & Shards)
-   Tokens:
-     Canvas: #0A0B2B -> #070A25 | Navy Gradient: #23306E -> #151C4B
-     Panel Glass: #3C4885 | Dark Input: #14233A / #151E38
-     Royal Blue: #2563EB -> #387FF5 / #3B82F6 | Accent: #4E8AFF | Border: #93AFED
+   SaniaTrace Glassy Login (Brand Navy #0B1F44 + Brand Blue #2563EB / #3B82F6)
    ========================================================================== */
 
-.st-v3-canvas {
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes stAngleRotate {
+    0% { --angle: 0deg; }
+    100% { --angle: 360deg; }
+}
+
+.st-login-canvas {
     background-color: #070A25;
     background-image:
-        radial-gradient(ellipse at 30% 20%, rgba(35, 48, 110, 0.72) 0%, rgba(10, 11, 43, 0.94) 55%, #070A25 100%),
-        linear-gradient(160deg, #0A0B2B 0%, #070A25 100%);
+        radial-gradient(ellipse at 28% 20%, rgba(17, 41, 84, 0.78) 0%, rgba(7, 21, 46, 0.94) 55%, #05091B 100%),
+        linear-gradient(160deg, #07152E 0%, #070A25 100%);
     background-attachment: fixed;
 }
 
-/* Dark metallic/carbon diagonal micro-weave + curved glowing navy-blue ribbons */
-.st-v3-carbon-texture {
-    background-image:
-        repeating-linear-gradient(
-            135deg,
-            rgba(35, 48, 110, 0.10) 0px,
-            rgba(35, 48, 110, 0.10) 2px,
-            rgba(7, 10, 37, 0.25) 2px,
-            rgba(7, 10, 37, 0.25) 7px
-        );
-    opacity: 0.42;
+.st-login-vignette {
+    background: radial-gradient(ellipse at 50% 48%, transparent 38%, rgba(5, 8, 24, 0.85) 100%);
 }
 
-.st-v3-vignette {
-    background: radial-gradient(ellipse at 50% 48%, transparent 42%, rgba(7, 10, 37, 0.76) 100%);
-}
-
-.st-v3-ribbon-layer {
+/* 3-4 Blurred Curved Diagonal Blue Ribbons (20-30s ease-in-out infinite alternate) */
+.st-ribbon-backdrop {
     position: fixed;
     inset: 0;
     pointer-events: none;
     overflow: hidden;
     z-index: 0;
-    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
 }
 
-.st-v3-ribbon-layer.is-focused {
-    transform: translate3d(0, -6px, 0) scale(1.015);
-    filter: brightness(1.12);
-}
-
-.st-v3-ribbon-drift-a {
-    animation: stV3DriftA 22s ease-in-out infinite alternate;
+.st-ribbon-drift-1 {
+    animation: stDriftSlow1 22s ease-in-out infinite alternate;
     transform-origin: center;
 }
 
-.st-v3-ribbon-drift-b {
-    animation: stV3DriftB 26s ease-in-out infinite alternate;
+.st-ribbon-drift-2 {
+    animation: stDriftSlow2 26s ease-in-out infinite alternate;
     transform-origin: center;
 }
 
-@keyframes stV3DriftA {
-    0% { transform: translate3d(-14px, 8px, 0) scale(1); }
-    100% { transform: translate3d(16px, -10px, 0) scale(1.025); }
+.st-ribbon-drift-3 {
+    animation: stDriftSlow3 30s ease-in-out infinite alternate;
+    transform-origin: center;
 }
 
-@keyframes stV3DriftB {
-    0% { transform: translate3d(14px, -8px, 0) scale(1.01); }
-    100% { transform: translate3d(-16px, 12px, 0) scale(0.99); }
+@keyframes stDriftSlow1 {
+    0% { transform: translate3d(-18px, 12px, 0) rotate(-1.4deg); }
+    100% { transform: translate3d(22px, -16px, 0) rotate(1.6deg); }
 }
 
-/* Page fade-out on successful authentication */
-body.st-page-fadeout {
+@keyframes stDriftSlow2 {
+    0% { transform: translate3d(16px, -14px, 0) rotate(1.2deg); }
+    100% { transform: translate3d(-20px, 18px, 0) rotate(-1.5deg); }
+}
+
+@keyframes stDriftSlow3 {
+    0% { transform: translate3d(-12px, -10px, 0) rotate(-0.8deg); }
+    100% { transform: translate3d(18px, 14px, 0) rotate(1.2deg); }
+}
+
+/* Stage & Card 3D Perspective Wrapper */
+.st-glass-stage {
+    position: relative;
+    width: min(92vw, 440px);
+    perspective: 1000px;
+}
+
+.st-card-3d {
+    --mx: 50%;
+    --my: 50%;
+    --nx: 0;
+    --ny: 0;
+    --border-boost: 0.4;
+    --card-clip: polygon(
+        44px 0px,
+        100% 0px,
+        100% 0px,
+        100% 100%,
+        100% 100%,
+        0px 100%,
+        0px 100%,
+        0px 44px
+    );
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.st-card-3d.is-octagon {
+    --card-clip: polygon(
+        48px 0px,
+        calc(100% - 48px) 0px,
+        100% 48px,
+        100% calc(100% - 48px),
+        calc(100% - 48px) 100%,
+        48px 100%,
+        0px calc(100% - 48px),
+        0px 48px
+    );
+}
+
+/* Entrance Animation: opacity 0->1, scale 0.96->1, blur(12px)->0 over 700ms */
+.st-card-entrance {
+    animation: stCardEnter 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes stCardEnter {
+    0% { opacity: 0; transform: scale(0.96); filter: blur(12px); }
+    100% { opacity: 1; transform: scale(1); filter: blur(0px); }
+}
+
+.st-stagger-item {
     opacity: 0;
+    transform: translateY(8px);
+    animation: stItemEnter 520ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    animation-delay: var(--st-delay, 0ms);
+}
+
+@keyframes stItemEnter {
+    0% { opacity: 0; transform: translateY(8px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Layer Behind Card: Outer Drop Shadow + Unclipped Wrapper for Blurred Rotating Border Glow */
+.st-card-shadow-wrap {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    filter:
+        drop-shadow(0 28px 40px rgba(0, 0, 0, 0.55))
+        drop-shadow(0 0 42px rgba(37, 99, 235, 0.18));
+}
+
+.st-card-outer-shadow {
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    background: rgba(7, 16, 40, 0.45);
+    clip-path: var(--card-clip);
+    transition: clip-path 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.st-border-glow-wrap {
+    position: absolute;
+    inset: -16px;
+    filter: blur(10px);
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.st-border-glow-blur {
+    position: absolute;
+    inset: 16px;
+    border-radius: 24px;
+    padding: 3px;
+    background: conic-gradient(
+        from var(--angle),
+        transparent 0deg,
+        transparent 250deg,
+        #60A5FA 300deg,
+        #FFFFFF 330deg,
+        transparent 360deg
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    clip-path: var(--card-clip);
+    animation: stAngleRotate 4.5s linear infinite;
+    transition: clip-path 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Main Frosted Navy Glass Body */
+.st-glass-panel {
+    position: relative;
+    width: 100%;
+    border-radius: 24px;
+    background: rgba(11, 31, 68, 0.35);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    clip-path: var(--card-clip);
+    transform-style: preserve-3d;
+    transition: clip-path 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 10;
+    overflow: hidden;
+}
+
+/* Rotating Sharp 1.5px Conic Border Light Following Exact Clip-Path */
+.st-glass-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(
+        from var(--angle),
+        transparent 0deg,
+        transparent 250deg,
+        #60A5FA 300deg,
+        #FFFFFF 330deg,
+        transparent 360deg
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 25;
+    animation: stAngleRotate 4.5s linear infinite;
+}
+
+/* Cursor Proximity Intensified Border Glow (opacity 0.4 -> 1) */
+.st-border-cursor-boost {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: radial-gradient(
+        circle 220px at var(--mx) var(--my),
+        rgba(147, 175, 237, 0.95),
+        rgba(59, 130, 246, 0.55) 45%,
+        transparent 74%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: var(--border-boost);
+    pointer-events: none;
+    z-index: 26;
+    transition: opacity 180ms ease;
+}
+
+/* Blue Light Penetrating Through Card Glass Following Cursor (--mx, --my) */
+.st-cursor-penetrate {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle 220px at var(--mx) var(--my),
+        rgba(96, 165, 250, 0.35),
+        transparent 70%
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Subtle 0.04 Noise Grain Inside Glass */
+.st-glass-noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* Detached Top-Left Chamfer Corner Glass Tab */
+.st-tl-corner-tab {
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    width: 44px;
+    height: 44px;
+    pointer-events: none;
+    z-index: 32;
+    filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.40));
+    transition: transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 340ms ease;
+}
+
+.st-tl-corner-tab.is-detached {
+    transform: translate(160px, 195px) scale(0.8);
+    opacity: 0;
+}
+
+/* Bottom-Right Illuminated L-Bracket Accent (28px lines) */
+.st-br-bracket {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    border-right: 1.5px solid rgba(96, 165, 250, 0.72);
+    border-bottom: 1.5px solid rgba(96, 165, 250, 0.72);
+    border-bottom-right-radius: 16px;
+    filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.65));
+    pointer-events: none;
+    z-index: 28;
     transition: opacity 300ms ease;
 }
 
-/* Auth Card Stage & Wrapper */
-.st-v3-card-wrap {
-    position: relative;
-    width: min(92vw, 412px);
-    filter: drop-shadow(0 0 40px rgba(37, 99, 235, 0.18));
-    transition: filter 0.35s ease;
+.st-card-3d.is-octagon .st-br-bracket {
+    opacity: 0;
 }
 
-.st-v3-card-wrap.is-animating {
-    will-change: transform, opacity, filter;
+/* Multi-depth Parallax Layers Inside Card (translateZ 10..30px + counter shift max 6px) */
+.st-parallax-layer {
+    transform: translate3d(
+        calc(var(--nx) * var(--p-xy, -4px)),
+        calc(var(--ny) * var(--p-xy, -4px)),
+        var(--pz, 14px)
+    );
+    transform-style: preserve-3d;
 }
 
-/* Outer Chamfered 1px Border Shell + Inner Frosted Glass Body (Fixed 8-vertex polygon for 60fps morph) */
-.st-v3-card-border {
-    --cp-idle: polygon(
-        24px 0px,
-        calc(100% - 15px) 0px,
-        100% 15px,
-        100% calc(100% - 24px),
-        calc(100% - 24px) 100%,
-        15px 100%,
-        0px calc(100% - 15px),
-        0px 24px
-    );
-    --cp-oct: polygon(
-        48px 0px,
-        calc(100% - 20px) 0px,
-        100% 20px,
-        100% calc(100% - 48px),
-        calc(100% - 48px) 100%,
-        20px 100%,
-        0px calc(100% - 20px),
-        0px 48px
-    );
+/* Form Blur-Out / Blur-In During Loading Transition */
+.st-form-layer {
     position: relative;
+    z-index: 15;
+    transform-style: preserve-3d;
+    transition: opacity 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                filter 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.st-form-layer.is-fading-out {
+    opacity: 0;
+    filter: blur(10px);
+    transform: scale(0.97);
+    pointer-events: none;
+}
+
+/* Input Controls (Height 48px, Radius 12px, Sweep Underline & Glow) */
+.st-login-label {
+    color: #CBD5E1;
+    transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1), color 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.st-login-field:focus-within .st-login-label {
+    transform: translateY(-2px);
+    color: #FFFFFF;
+}
+
+.st-login-input-shell {
+    position: relative;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    overflow: hidden;
+    transition: border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                background-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.st-login-input-shell:focus-within {
+    border-color: #3B82F6;
+    background: rgba(17, 41, 84, 0.55);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18), 0 0 24px rgba(37, 99, 235, 0.35);
+}
+
+.st-login-input-shell.has-error {
+    border-color: rgba(239, 68, 68, 0.80) !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.20) !important;
+}
+
+.st-login-input-icon {
+    color: #94A3B8;
+    transition: color 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.st-login-input-shell:focus-within .st-login-input-icon {
+    color: #3B82F6;
+}
+
+.st-input-sweep-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: linear-gradient(90deg, #2563EB, #60A5FA, #DBEAFE);
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.75);
+    transition: width 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+}
+
+.st-login-input-shell:focus-within .st-input-sweep-line {
     width: 100%;
-    padding: 1px;
-    background: linear-gradient(
-        135deg,
-        rgba(147, 175, 237, 0.44) 0%,
-        rgba(147, 175, 237, 0.24) 48%,
-        rgba(78, 138, 255, 0.14) 100%
-    );
-    clip-path: var(--cp-idle);
-    transition:
-        clip-path 0.30s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.st-v3-card-border.is-octagon {
-    clip-path: var(--cp-oct);
-}
-
-.st-v3-card-glass {
-    position: relative;
+.st-login-input {
     width: 100%;
     height: 100%;
-    padding: 28px 28px 24px;
-    background: linear-gradient(155deg, rgba(60, 72, 133, 0.36) 0%, rgba(35, 48, 110, 0.42) 52%, rgba(21, 28, 75, 0.50) 100%);
-    backdrop-filter: blur(24px) saturate(140%);
-    -webkit-backdrop-filter: blur(24px) saturate(140%);
-    clip-path: var(--cp-idle);
-    box-shadow: inset 0 1px 0 rgba(147, 175, 237, 0.22);
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #FFFFFF !important;
+    caret-color: #60A5FA;
+    font-size: 0.875rem;
+}
+
+.st-login-input::placeholder {
+    color: rgba(148, 163, 184, 0.65) !important;
+}
+
+.st-login-input::-ms-reveal,
+.st-login-input::-ms-clear {
+    display: none !important;
+}
+
+.st-login-input:-webkit-autofill,
+.st-login-input:-webkit-autofill:hover,
+.st-login-input:-webkit-autofill:focus,
+.st-login-input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #0d1d42 inset !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+@keyframes stShakeError {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+}
+
+.st-login-input-shell.is-shaking {
+    animation: stShakeError 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Sign In Primary Button */
+.st-signin-btn {
+    position: relative;
     overflow: hidden;
-    transition: clip-path 0.30s cubic-bezier(0.22, 1, 0.36, 1);
+    background: linear-gradient(90deg, #3B82F6 0%, #2563EB 100%);
+    box-shadow: 0 10px 26px -6px rgba(37, 99, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 250ms ease;
 }
 
-.st-v3-card-border.is-octagon .st-v3-card-glass {
-    clip-path: var(--cp-oct);
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .st-v3-card-glass {
-        background: rgba(12, 22, 38, 0.85);
-    }
-}
-
-/* Subtle slow interior blue sheen visible when card empties during morph */
-.st-v3-empty-sheen {
+.st-signin-btn::after {
+    content: "";
     position: absolute;
-    inset: -30%;
-    background: radial-gradient(circle at 42% 38%, rgba(37, 99, 235, 0.24) 0%, rgba(21, 28, 75, 0.14) 48%, transparent 74%);
-    opacity: 0;
+    top: 0;
+    left: -80%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.30), transparent);
+    transform: skewX(-24deg);
+    transition: left 550ms cubic-bezier(0.2, 0.8, 0.2, 1);
     pointer-events: none;
-    transition: opacity 0.25s ease;
-    animation: stEmptySheenMove 4s ease-in-out infinite alternate;
 }
 
-.st-v3-card-border.is-octagon .st-v3-empty-sheen {
-    opacity: 1;
+.st-signin-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 32px -4px rgba(37, 99, 235, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
-@keyframes stEmptySheenMove {
-    0% { transform: translate(-8%, -6%) rotate(0deg); }
-    100% { transform: translate(8%, 6%) rotate(12deg); }
+.st-signin-btn:hover::after {
+    left: 135%;
 }
 
-/* Corner Shards (Idle Glass Tabs <-> Detach Into Solid Glowing Blue Shards -> Merge at Center) */
-.st-corner-shard {
-    position: absolute;
-    width: 46px;
-    height: 46px;
-    z-index: 30;
-    pointer-events: none;
-    will-change: transform, opacity;
-}
-
-.st-corner-shard.tl {
-    top: -11px;
-    left: -11px;
-}
-
-.st-corner-shard.br {
-    bottom: -11px;
-    right: -11px;
-}
-
-@media (max-width: 480px) {
-    .st-corner-shard {
-        width: 38px;
-        height: 38px;
-    }
-    .st-corner-shard.tl { top: -8px; left: -8px; }
-    .st-corner-shard.br { bottom: -8px; right: -8px; }
-}
-
-.st-shard-glass,
-.st-shard-solid {
-    position: absolute;
-    inset: 0;
-    transition: opacity 0.22s ease;
-}
-
-.st-shard-glass {
-    opacity: 1;
-    filter: drop-shadow(0 0 10px rgba(147, 175, 237, 0.24));
-}
-
-.st-corner-shard.br .st-shard-glass {
-    filter: drop-shadow(0 0 14px rgba(78, 138, 255, 0.36));
-}
-
-.st-shard-solid {
-    opacity: 0;
-    filter: drop-shadow(0 0 16px rgba(37, 99, 235, 0.72));
-}
-
-.st-corner-shard.is-solid .st-shard-glass {
-    opacity: 0;
-}
-
-.st-corner-shard.is-solid .st-shard-solid {
-    opacity: 1;
-}
-
-/* Center Merged Square Loader Icon + Concentric Pulse Rings */
-.st-loader-hub {
+/* Loading Transition: 2 Flying Blue Shards -> Merged 56px Rounded Box + Expanding Pulse Rings */
+.st-submit-loader {
     position: absolute;
     inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
-    z-index: 35;
+    z-index: 40;
+    opacity: 0;
+    transition: opacity 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.st-merged-square {
+.st-submit-loader.is-active {
+    opacity: 1;
+}
+
+.st-loader-shard {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    opacity: 0;
+    filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.85));
+    transition: transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease;
+}
+
+.st-loader-shard.shard-tl {
+    transform: translate(-120px, -135px) scale(0.75) rotate(-18deg);
+}
+
+.st-loader-shard.shard-br {
+    transform: translate(120px, 135px) scale(0.75) rotate(18deg);
+}
+
+.st-submit-loader.is-merged .st-loader-shard {
+    opacity: 1;
+    transform: translate(0px, 0px) scale(1) rotate(0deg);
+}
+
+.st-merged-box-56 {
     position: relative;
-    width: 46px;
-    height: 46px;
-    border-radius: 10px;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
     opacity: 0;
-    transform: scale(0.85);
-    filter: drop-shadow(0 0 24px rgba(78, 138, 255, 0.90));
+    transform: scale(0.9);
+    filter: drop-shadow(0 0 26px rgba(59, 130, 246, 0.90));
+    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease;
 }
 
-.st-pulse-ring {
-    position: absolute;
-    border-radius: 9999px;
-    border: 2px solid rgba(147, 175, 237, 0.92);
-    box-shadow: 0 0 26px rgba(56, 127, 245, 0.72), inset 0 0 18px rgba(147, 175, 237, 0.34);
+.st-submit-loader.is-pulsing .st-loader-shard {
     opacity: 0;
-    transform: scale(0.75);
 }
 
-.st-pulse-ring-inner {
-    width: 74px;
-    height: 74px;
+.st-submit-loader.is-pulsing .st-merged-box-56 {
+    opacity: 1;
+    transform: scale(1);
+    animation: stBoxSnapBreath 1.2s ease-in-out infinite;
 }
 
-.st-pulse-ring-outer {
-    width: 126px;
-    height: 126px;
-    border-color: rgba(78, 138, 255, 0.80);
-    filter: blur(0.4px);
+@keyframes stBoxSnapBreath {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.06) rotate(4deg); }
 }
 
-.st-loader-mist {
+.st-ring-wave {
     position: absolute;
-    width: 120px;
-    height: 120px;
+    width: 84px;
+    height: 84px;
     border-radius: 9999px;
-    background: radial-gradient(circle, rgba(78, 138, 255, 0.42) 0%, rgba(37, 99, 235, 0.18) 52%, transparent 74%);
-    filter: blur(18px);
+    border: 2px solid rgba(96, 165, 250, 0.88);
+    box-shadow: 0 0 22px rgba(37, 99, 235, 0.68), inset 0 0 12px rgba(147, 175, 237, 0.28);
+    filter: blur(0.6px);
     opacity: 0;
     transform: scale(0.6);
 }
 
-/* Form Content & Interactive Input Focus / Shine / Validation Shake */
-.st-form-content {
-    position: relative;
-    z-index: 10;
+.st-submit-loader.is-pulsing .st-ring-wave-1 {
+    animation: stRingExpand 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
 }
 
-.st-v3-field-group {
-    position: relative;
+.st-submit-loader.is-pulsing .st-ring-wave-2 {
+    animation: stRingExpand 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s infinite;
 }
 
-.st-v3-input-box {
-    position: relative;
-    height: 44px;
-    border-radius: 11px;
-    background-color: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    overflow: hidden;
-    transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+@keyframes stRingExpand {
+    0% { transform: scale(0.6); opacity: 0.8; }
+    100% { transform: scale(2.2); opacity: 0; }
 }
 
-/* Once-per-focus left-to-right border shine sweep */
-.st-v3-input-box::after {
-    content: "";
+.st-ring-success-fill {
     position: absolute;
-    top: 0;
-    left: -110%;
-    width: 90%;
-    height: 1.5px;
-    background: linear-gradient(90deg, transparent, rgba(147, 175, 237, 0.95), rgba(78, 138, 255, 0.95), transparent);
+    width: 140px;
+    height: 140px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.55) 0%, rgba(37, 99, 235, 0.22) 55%, transparent 75%);
+    filter: blur(18px);
     opacity: 0;
-    pointer-events: none;
+    transform: scale(0.6);
+    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 360ms ease;
 }
 
-.st-v3-input-box.is-shine::after {
-    animation: stBorderShineOnce 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.st-submit-loader.is-success .st-ring-success-fill {
+    opacity: 1;
+    transform: scale(4.2);
 }
 
-@keyframes stBorderShineOnce {
-    0% { left: -90%; opacity: 0.9; }
-    100% { left: 110%; opacity: 0; }
+body.st-redirect-fade {
+    opacity: 0;
+    transition: opacity 280ms ease;
 }
 
-.st-v3-input-box:focus-within {
-    border-color: rgba(78, 138, 255, 0.80);
-    background-color: rgba(20, 35, 58, 0.65);
-    box-shadow: 0 0 0 3px rgba(78, 138, 255, 0.18), 0 0 24px rgba(37, 99, 235, 0.25);
-}
-
-.st-v3-input-box.has-error {
-    border-color: rgba(239, 68, 68, 0.72) !important;
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18) !important;
-}
-
-@keyframes stInputShake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-6px); }
-    40% { transform: translateX(6px); }
-    60% { transform: translateX(-5px); }
-    80% { transform: translateX(4px); }
-}
-
-.st-v3-input-box.is-shaking {
-    animation: stInputShake 300ms ease-in-out;
-}
-
-.st-v3-input-icon {
-    color: rgba(174, 184, 215, 0.72);
-    transition: color 200ms ease;
-}
-
-.st-v3-input-box:focus-within .st-v3-input-icon {
-    color: #4E8AFF;
-}
-
-.st-v3-input {
-    width: 100%;
-    height: 100%;
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    color: #EEEFF2 !important;
-    caret-color: #4E8AFF;
-    font-size: 0.875rem;
-}
-
-.st-v3-input::placeholder {
-    color: rgba(174, 184, 215, 0.42) !important;
-}
-
-.st-v3-input:-webkit-autofill,
-.st-v3-input:-webkit-autofill:hover,
-.st-v3-input:-webkit-autofill:focus,
-.st-v3-input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px #14233A inset !important;
-    -webkit-text-fill-color: #EEEFF2 !important;
-    transition: background-color 9999s ease-in-out 0s;
-}
-
-/* Primary Royal Blue Button with outer glow & diagonal hover shine sweep */
-.st-v3-btn-primary {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(90deg, #387FF5 0%, #2563EB 100%);
-    box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
-}
-
-.st-v3-btn-primary::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -75%;
-    width: 55%;
-    height: 100%;
-    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.26), transparent);
-    transform: skewX(-22deg);
-    transition: left 550ms cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-}
-
-.st-v3-btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 12px 30px -4px rgba(37, 99, 235, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.32);
-}
-
-.st-v3-btn-primary:hover::before {
-    left: 130%;
-}
-
-/* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
-    .st-v3-ribbon-drift-a,
-    .st-v3-ribbon-drift-b,
-    .st-v3-empty-sheen {
+    .st-ribbon-drift-1,
+    .st-ribbon-drift-2,
+    .st-ribbon-drift-3,
+    .st-border-glow-blur,
+    .st-glass-panel::before,
+    .st-card-entrance,
+    .st-stagger-item {
         animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
     }
 }
