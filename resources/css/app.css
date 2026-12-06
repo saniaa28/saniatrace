@@ -246,15 +246,15 @@
 }
 
 .st-login-canvas {
-    background-color: #020612;
+    background-color: #090F24;
     background-image:
-        radial-gradient(ellipse at 50% 45%, rgba(16, 42, 102, 0.28) 0%, rgba(6, 17, 43, 0.92) 55%, #020612 100%),
-        linear-gradient(155deg, #020612 0%, #040B20 50%, #06112B 100%);
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(38, 51, 107, 0.50) 0%, transparent 65%),
+        linear-gradient(160deg, #090F24 0%, #0E1634 48%, #131D45 100%);
     background-attachment: fixed;
 }
 
 .st-login-vignette {
-    background: radial-gradient(ellipse at 50% 48%, transparent 32%, rgba(2, 6, 18, 0.88) 100%);
+    background: radial-gradient(ellipse at 50% 48%, transparent 34%, rgba(9, 15, 36, 0.78) 100%);
 }
 
 /* Isolated GPU Background Layer (Prevents ANGLE D3D11 Readback Flicker) */
@@ -268,7 +268,7 @@
     z-index: 0;
 }
 
-/* Ambient Luminous Aurora Orbs (Upper-Left & Center-Right Behind Card) */
+/* Ambient Luminous Aurora Orbs (Royal Blue #2563EB + Soft Indigo #4F46E5/#6366F1 + Sky Blue #38BDF8) */
 .st-aurora-orbs {
     position: absolute;
     inset: 0;
@@ -288,9 +288,9 @@
     left: 12%;
     background: radial-gradient(
         circle at 50% 50%,
-        rgba(56, 189, 248, 0.18) 0%,
+        rgba(56, 189, 248, 0.16) 0%,
         rgba(37, 99, 235, 0.16) 28%,
-        rgba(29, 78, 216, 0.08) 50%,
+        rgba(99, 102, 241, 0.12) 48%,
         transparent 68%
     );
     animation: stRibbonDrift1 22s ease-in-out infinite alternate;
@@ -303,9 +303,9 @@
     right: 6%;
     background: radial-gradient(
         circle at 50% 50%,
-        rgba(59, 130, 246, 0.18) 0%,
-        rgba(37, 99, 235, 0.13) 32%,
-        rgba(29, 78, 216, 0.05) 54%,
+        rgba(79, 70, 229, 0.14) 0%,
+        rgba(37, 99, 235, 0.16) 30%,
+        rgba(56, 189, 248, 0.10) 52%,
         transparent 70%
     );
     animation: stRibbonDrift2 26s ease-in-out infinite alternate;
@@ -318,8 +318,8 @@
     left: 6%;
     background: radial-gradient(
         circle at 50% 50%,
-        rgba(37, 99, 235, 0.14) 0%,
-        rgba(29, 78, 216, 0.07) 42%,
+        rgba(99, 102, 241, 0.11) 0%,
+        rgba(37, 99, 235, 0.10) 42%,
         transparent 68%
     );
     animation: stRibbonDrift3 30s ease-in-out infinite alternate;
@@ -511,10 +511,10 @@
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: #020612;
+    background-color: #090F24;
     background-image:
-        radial-gradient(ellipse at 50% 45%, rgba(16, 42, 102, 0.28) 0%, rgba(6, 17, 43, 0.92) 55%, #020612 100%),
-        linear-gradient(155deg, #020612 0%, #040B20 50%, #06112B 100%);
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(38, 51, 107, 0.50) 0%, transparent 65%),
+        linear-gradient(160deg, #090F24 0%, #0E1634 48%, #131D45 100%);
     pointer-events: none;
 }
 
@@ -942,11 +942,11 @@
     animation: stValidationShake 320ms ease-in-out;
 }
 
-/* Primary Royal Blue Submit Button (#2563EB -> #3B82F6 -> #60A5FA) */
+/* Primary Royal Blue Submit Button (#2563EB -> #3B82F6) */
 .st-royal-btn {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(90deg, #2563EB 0%, #3B82F6 55%, #60A5FA 100%);
+    background: linear-gradient(90deg, #2563EB 0%, #3B82F6 100%);
     box-shadow: 0 10px 28px -5px rgba(37, 99, 235, 0.56), inset 0 1px 0 rgba(231, 247, 255, 0.28);
     transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
 }
