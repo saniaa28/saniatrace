@@ -370,23 +370,11 @@
     perspective: 950px;
 }
 
-/* Outer Impact Shake Container (Isolated from Card 3D Tilt Transform) */
+/* Stable Card Wrapper (Zero scale/shake distortion during collision) */
 .st-shock-shake-wrap {
     position: relative;
     overflow: visible;
     transform-origin: center;
-}
-
-.st-shock-shake-wrap.is-impact-shaking {
-    animation: impactShake 520ms cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-@keyframes impactShake {
-    0%   { transform: scale(1); }
-    22%  { transform: scale(1.028); }
-    48%  { transform: scale(0.988); }
-    72%  { transform: scale(1.006); }
-    100% { transform: scale(1); }
 }
 
 /* 3D Tilt Wrapper: ONLY element using will-change: transform, GPU-locked */
@@ -713,11 +701,11 @@
     }
 }
 
-/* Center Volumetric Shockwave, Flash & Seam Hub (z-index: 40 Above Smoked Glass, Overflow Visible!) */
+/* Center Soft Liquid Halo, Flash & Seam Hub (z-index: 40, clipped strictly inside chamfered card shape) */
 .st-transition-hub {
     position: absolute;
-    inset: 0;
-    overflow: visible;
+    inset: 1px;
+    overflow: hidden;
     pointer-events: none;
     z-index: 40;
 }
