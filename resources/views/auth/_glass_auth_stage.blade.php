@@ -1,223 +1,407 @@
-<div id="stGlassStage" class="st-glass-stage">
-    <div id="stCard3D" class="st-card-3d st-card-entrance">
-        <!-- Non-clipped outer shadow & blurred rotating border glow that bleeds outside card edges -->
-        <div class="st-card-shadow-wrap" aria-hidden="true">
-            <div class="st-card-outer-shadow"></div>
-        </div>
-        <div class="st-border-glow-wrap" aria-hidden="true">
-            <div class="st-border-glow-blur"></div>
+@php
+    $mode = in_array(($initialMode ?? 'login'), ['login', 'register', 'forgot'], true)
+        ? $initialMode
+        : 'login';
+@endphp
+
+<div id="stGlassStage" class="st-glass-stage" data-initial-mode="{{ $mode }}">
+    <div id="stCard3D" class="st-card-3d">
+        <!-- 2C Layer 2: Unclipped Aura Glass Glow Rotating 360° Around Perimeter -->
+        <div class="st-aura-glow-wrap" aria-hidden="true">
+            <div class="st-aura-glow-ring"></div>
         </div>
 
-        <!-- Separate Glass Corner Tab at Top-Left 44px Diagonal Cut -->
-        <div id="stCornerTab" class="st-tl-corner-tab" aria-hidden="true">
+        <!-- 2E: Two Glowing Glass Corner Shards (TL & BR) -->
+        <div id="stShardTL" class="st-corner-shard tl" aria-hidden="true">
             <svg viewBox="0 0 44 44" class="w-full h-full" fill="none">
-                <path d="M12 2 L41 2 Q42 2 39 5 L5 39 Q2 42 2 41 L2 12 Q2 2 12 2 Z"
-                      fill="rgba(11, 31, 68, 0.58)"
-                      stroke="rgba(96, 165, 250, 0.52)"
-                      stroke-width="1.2"/>
+                <defs>
+                    <linearGradient id="stShardBlueA" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#E7F7FF" stop-opacity="0.95"/>
+                        <stop offset="38%" stop-color="#60A5FA" stop-opacity="0.88"/>
+                        <stop offset="100%" stop-color="#2563EB" stop-opacity="0.92"/>
+                    </linearGradient>
+                </defs>
+                <path d="M12 2 L39 2 Q42 2 39 5 L5 39 Q2 42 2 39 L2 12 Q2 2 12 2 Z"
+                      fill="url(#stShardBlueA)" stroke="rgba(231, 247, 255, 0.72)" stroke-width="1.2"/>
             </svg>
         </div>
 
-        <!-- Bottom-Right Luminous L-Bracket Accent (28px lines) -->
-        <div class="st-br-bracket" aria-hidden="true"></div>
-
-        <!-- Main Frosted Navy Glass Panel -->
-        <div id="stGlassPanel" class="st-glass-panel p-7 sm:p-9">
-            <!-- Subtle 0.04 Noise Grain Layer -->
-            <svg class="st-glass-noise" aria-hidden="true" width="100%" height="100%">
-                <filter id="stGlassGrainFilter">
-                    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>
-                </filter>
-                <rect width="100%" height="100%" filter="url(#stGlassGrainFilter)"/>
+        <div id="stShardBR" class="st-corner-shard br" aria-hidden="true">
+            <svg viewBox="0 0 44 44" class="w-full h-full" fill="none">
+                <defs>
+                    <linearGradient id="stShardBlueB" x1="100%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="#E7F7FF" stop-opacity="0.95"/>
+                        <stop offset="38%" stop-color="#60A5FA" stop-opacity="0.88"/>
+                        <stop offset="100%" stop-color="#2563EB" stop-opacity="0.92"/>
+                    </linearGradient>
+                </defs>
+                <path d="M32 42 L5 42 Q2 42 5 39 L39 5 Q42 2 42 5 L42 32 Q42 42 32 42 Z"
+                      fill="url(#stShardBlueB)" stroke="rgba(231, 247, 255, 0.72)" stroke-width="1.2"/>
             </svg>
+        </div>
 
-            <!-- Penetrating Cursor Blue Light Layer (mix-blend-mode: screen) -->
-            <div class="st-cursor-penetrate" aria-hidden="true"></div>
+        <!-- Center Merged Box & Expanding Glowing Shockwave Rings -->
+        <div class="st-transition-hub" aria-hidden="true">
+            <div id="stShockwaveRing" class="st-shockwave-ring"></div>
+            <div id="stShockwaveRingSecondary" class="st-shockwave-ring"></div>
+            <div id="stCenterGlassBox" class="st-center-glass-box flex items-center justify-center">
+                <div class="w-6 h-[1.5px] bg-[#E7F7FF]/80 -rotate-45 rounded-full"></div>
+            </div>
+        </div>
 
-            <!-- Proximity Intensified Border Glow Layer -->
-            <div class="st-border-cursor-boost" aria-hidden="true"></div>
+        <!-- Main Dark Frosted Glass Card Surface -->
+        <div id="stGlassPanel" class="st-glass-panel p-7 sm:p-9">
+            <!-- 2B-1: Inner Glass Penetration Cursor Spotlight -->
+            <div class="st-cursor-penetration" aria-hidden="true"></div>
+            <!-- 2B-2: Specular Border Proximity Glow -->
+            <div class="st-border-cursor-specular" aria-hidden="true"></div>
 
-            <!-- Login Form Content Layer -->
-            <div id="stFormLayer" class="st-form-layer">
-                <div class="st-parallax-layer st-stagger-item mb-5 text-center" style="--pz: 24px; --p-xy: -5px; --st-delay: 0ms;">
+            <div id="stFormContent" class="st-form-content">
+                <!-- SaniaTrace Header Logo Centered -->
+                <div class="mb-5 text-center">
                     <a href="{{ route('home') }}" class="inline-block transition hover:opacity-90">
                         <x-application-logo variant="full" theme="light" class="h-9 w-auto mx-auto" />
                     </a>
                 </div>
 
-                <div class="st-parallax-layer st-stagger-item mb-6" style="--pz: 22px; --p-xy: -5px; --st-delay: 60ms;">
-                    <h2 class="font-heading font-extrabold text-2xl text-white">
-                        Sign In to SaniaTrace
-                    </h2>
-                    <p class="text-xs text-slate-300 mt-1">
-                        Access your shipments, operations board, or administration portal.
-                    </p>
-                </div>
-
-                <x-auth-session-status class="mb-4" :status="session('status')" />
-
-                <form id="loginForm" method="POST" action="{{ route('login') }}" class="space-y-4" novalidate>
-                    @csrf
-
-                    <!-- Email Address -->
-                    <div class="st-parallax-layer st-stagger-item st-login-field" style="--pz: 16px; --p-xy: -3.5px; --st-delay: 120ms;">
-                        <label for="email" class="st-login-label block text-xs font-semibold mb-1.5">
-                            {{ __('Work Email Address') }}
-                        </label>
-                        <div class="st-login-input-shell @error('email') has-error @enderror">
-                            <span class="st-login-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="2" y="4" width="20" height="16" rx="2"/>
-                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                                </svg>
-                            </span>
-                            <input
-                                id="email"
-                                class="st-login-input pl-10 pr-3.5"
-                                type="email"
-                                name="email"
-                                value="{{ old('email') }}"
-                                required
-                                autofocus
-                                autocomplete="username"
-                                placeholder="name@company.com"
-                            />
-                            <span class="st-input-sweep-line"></span>
-                        </div>
-                        <p id="stEmailError" class="text-[11px] text-coral-red mt-1.5 @unless($errors->has('email')) hidden @endunless" aria-live="polite">
-                            {{ $errors->first('email') }}
+                {{-- ==================== PANEL 1: LOGIN ==================== --}}
+                <div id="stPanelLogin" class="@if ($mode !== 'login') hidden @endif">
+                    <div class="mb-6">
+                        <h2 class="font-heading font-extrabold text-2xl text-[#F8FAFC] tracking-tight">
+                            Sign In to SaniaTrace
+                        </h2>
+                        <p class="text-xs text-[#94A3B8] mt-1">
+                            Access your shipments, operations board, or administration portal.
                         </p>
                     </div>
 
-                    <!-- Password -->
-                    <div class="st-parallax-layer st-stagger-item st-login-field" style="--pz: 16px; --p-xy: -3.5px; --st-delay: 180ms;">
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label for="password" class="st-login-label block text-xs font-semibold">
-                                {{ __('Password') }}
+                    <x-auth-session-status class="mb-4" :status="session('status')" />
+
+                    <form id="stLoginForm" method="POST" action="{{ route('login') }}" class="space-y-4" novalidate>
+                        @csrf
+
+                        <div class="st-field-wrap">
+                            <label for="email" class="st-field-label block text-xs font-semibold mb-1.5">
+                                {{ __('Work Email Address') }}
                             </label>
-                            @if (Route::has('password.request'))
-                                <a class="text-xs text-[#60A5FA] hover:underline font-medium transition" href="{{ route('password.request') }}">
-                                    Forgot password?
-                                </a>
-                            @endif
+                            <div class="st-input-box @if ($mode === 'login' && $errors->has('email')) has-error @endif">
+                                <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                    </svg>
+                                </span>
+                                <input
+                                    id="email"
+                                    class="st-input-control pl-10 pr-3.5"
+                                    type="email"
+                                    name="email"
+                                    value="{{ $mode === 'login' ? old('email') : '' }}"
+                                    required
+                                    autocomplete="username"
+                                    placeholder="name@company.com"
+                                />
+                            </div>
+                            <p id="stLoginEmailErr" class="text-[11px] text-coral-red mt-1.5 @if ($mode !== 'login' || !$errors->has('email')) hidden @endif" aria-live="polite">
+                                @if ($mode === 'login') {{ $errors->first('email') }} @endif
+                            </p>
                         </div>
 
-                        <div class="st-login-input-shell @error('password') has-error @enderror">
-                            <span class="st-login-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                                </svg>
-                            </span>
-                            <input
-                                id="password"
-                                class="st-login-input pl-10 pr-10"
-                                type="password"
-                                name="password"
-                                required
-                                autocomplete="current-password"
-                                placeholder="••••••••"
-                            />
-                            <button
-                                type="button"
-                                id="stTogglePassword"
-                                class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-white transition"
-                                aria-label="Toggle password visibility"
-                            >
-                                <svg id="stEyeOpen" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-                                    <circle cx="12" cy="12" r="3"/>
-                                </svg>
-                                <svg id="stEyeClosed" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
-                                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
-                                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
-                                    <line x1="2" x2="22" y1="2" y2="22"/>
+                        <div class="st-field-wrap">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="password" class="st-field-label block text-xs font-semibold">
+                                    {{ __('Password') }}
+                                </label>
+                                @if (Route::has('password.request'))
+                                    <a class="text-xs text-[#60A5FA] hover:text-[#93C5FD] hover:underline font-medium transition"
+                                       href="{{ route('password.request') }}"
+                                       data-auth-switch="forgot">
+                                        Forgot password?
+                                    </a>
+                                @endif
+                            </div>
+
+                            <div class="st-input-box @if ($mode === 'login' && $errors->has('password')) has-error @endif">
+                                <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                    </svg>
+                                </span>
+                                <input
+                                    id="password"
+                                    class="st-input-control pl-10 pr-10"
+                                    type="password"
+                                    name="password"
+                                    required
+                                    autocomplete="current-password"
+                                    placeholder="••••••••"
+                                />
+                                <button
+                                    type="button"
+                                    data-toggle-pwd="password"
+                                    class="absolute inset-y-0 right-0 z-10 flex items-center pr-3 text-[#94A3B8] hover:text-[#F8FAFC] transition"
+                                    aria-label="Toggle password visibility"
+                                >
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p id="stLoginPasswordErr" class="text-[11px] text-coral-red mt-1.5 @if ($mode !== 'login' || !$errors->has('password')) hidden @endif" aria-live="polite">
+                                @if ($mode === 'login') {{ $errors->first('password') }} @endif
+                            </p>
+                        </div>
+
+                        <div class="block pt-0.5">
+                            <label for="remember_me" class="inline-flex items-center cursor-pointer">
+                                <input id="remember_me" type="checkbox" class="rounded border-[#93C5FD]/35 bg-[#081229]/75 text-[#2563EB] shadow-sm focus:ring-[#3B82F6]" name="remember">
+                                <span class="ms-2 text-xs text-[#CBD5E1]">{{ __('Keep me signed in') }}</span>
+                            </label>
+                        </div>
+
+                        <div id="stLoginBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2.5 text-xs text-red-200" aria-live="polite"></div>
+
+                        <div class="pt-1">
+                            <button type="submit" class="st-royal-btn group w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs text-[#F8FAFC] uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/60">
+                                <span>{{ __('Sign In to Account') }}</span>
+                                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14"/>
+                                    <path d="m12 5 7 7-7 7"/>
                                 </svg>
                             </button>
-                            <span class="st-input-sweep-line"></span>
                         </div>
-                        <p id="stPasswordError" class="text-[11px] text-coral-red mt-1.5 @unless($errors->has('password')) hidden @endunless" aria-live="polite">
-                            {{ $errors->first('password') }}
-                        </p>
+
+                        @if (Route::has('register'))
+                            <p class="text-center text-xs text-[#94A3B8] pt-2">
+                                Don't have an account?
+                                <a href="{{ route('register') }}" data-auth-switch="register" class="text-[#60A5FA] hover:text-[#93C5FD] font-semibold hover:underline transition">
+                                    Register as Customer
+                                </a>
+                            </p>
+                        @endif
+                    </form>
+                </div>
+
+                {{-- ==================== PANEL 2: REGISTER ==================== --}}
+                @if (Route::has('register'))
+                    <div id="stPanelRegister" class="@if ($mode !== 'register') hidden @endif">
+                        <div class="mb-5">
+                            <h2 class="font-heading font-extrabold text-2xl text-[#F8FAFC] tracking-tight">
+                                Create Customer Account
+                            </h2>
+                            <p class="text-xs text-[#94A3B8] mt-1">
+                                Register to manage and track your international cargo consignments.
+                            </p>
+                        </div>
+
+                        <form id="stRegisterForm" method="POST" action="{{ route('register') }}" class="space-y-3.5" novalidate>
+                            @csrf
+
+                            <div class="st-field-wrap">
+                                <label for="reg_name" class="st-field-label block text-xs font-semibold mb-1.5">
+                                    {{ __('Full Name or Company Name') }}
+                                </label>
+                                <div class="st-input-box @if ($mode === 'register' && $errors->has('name')) has-error @endif">
+                                    <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                    </span>
+                                    <input
+                                        id="reg_name"
+                                        class="st-input-control pl-10 pr-3.5"
+                                        type="text"
+                                        name="name"
+                                        value="{{ $mode === 'register' ? old('name') : '' }}"
+                                        required
+                                        autocomplete="name"
+                                        placeholder="PT Nusantara Export Co."
+                                    />
+                                </div>
+                                <p id="stRegNameErr" class="text-[11px] text-coral-red mt-1 @if ($mode !== 'register' || !$errors->has('name')) hidden @endif" aria-live="polite">
+                                    @if ($mode === 'register') {{ $errors->first('name') }} @endif
+                                </p>
+                            </div>
+
+                            <div class="st-field-wrap">
+                                <label for="reg_email" class="st-field-label block text-xs font-semibold mb-1.5">
+                                    {{ __('Work Email Address') }}
+                                </label>
+                                <div class="st-input-box @if ($mode === 'register' && $errors->has('email')) has-error @endif">
+                                    <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                        </svg>
+                                    </span>
+                                    <input
+                                        id="reg_email"
+                                        class="st-input-control pl-10 pr-3.5"
+                                        type="email"
+                                        name="email"
+                                        value="{{ $mode === 'register' ? old('email') : '' }}"
+                                        required
+                                        autocomplete="username"
+                                        placeholder="logistics@company.com"
+                                    />
+                                </div>
+                                <p id="stRegEmailErr" class="text-[11px] text-coral-red mt-1 @if ($mode !== 'register' || !$errors->has('email')) hidden @endif" aria-live="polite">
+                                    @if ($mode === 'register') {{ $errors->first('email') }} @endif
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="st-field-wrap">
+                                    <label for="reg_password" class="st-field-label block text-xs font-semibold mb-1.5">
+                                        {{ __('Password') }}
+                                    </label>
+                                    <div class="st-input-box @if ($mode === 'register' && $errors->has('password')) has-error @endif">
+                                        <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                            </svg>
+                                        </span>
+                                        <input
+                                            id="reg_password"
+                                            class="st-input-control pl-9 pr-8"
+                                            type="password"
+                                            name="password"
+                                            required
+                                            autocomplete="new-password"
+                                            placeholder="Min. 8 chars"
+                                        />
+                                        <button
+                                            type="button"
+                                            data-toggle-pwd="reg_password"
+                                            class="absolute inset-y-0 right-0 z-10 flex items-center pr-2.5 text-[#94A3B8] hover:text-[#F8FAFC]"
+                                            aria-label="Toggle password visibility"
+                                        >
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                                                <circle cx="12" cy="12" r="3"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="st-field-wrap">
+                                    <label for="reg_password_confirmation" class="st-field-label block text-xs font-semibold mb-1.5">
+                                        {{ __('Confirm Password') }}
+                                    </label>
+                                    <div class="st-input-box @if ($mode === 'register' && $errors->has('password_confirmation')) has-error @endif">
+                                        <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                            </svg>
+                                        </span>
+                                        <input
+                                            id="reg_password_confirmation"
+                                            class="st-input-control pl-9 pr-3"
+                                            type="password"
+                                            name="password_confirmation"
+                                            required
+                                            autocomplete="new-password"
+                                            placeholder="Re-type"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p id="stRegPasswordErr" class="text-[11px] text-coral-red mt-1 @if ($mode !== 'register' || !$errors->has('password')) hidden @endif" aria-live="polite">
+                                @if ($mode === 'register') {{ $errors->first('password') }} @endif
+                            </p>
+
+                            <div id="stRegisterBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2.5 text-xs text-red-200" aria-live="polite"></div>
+
+                            <div class="pt-1">
+                                <button type="submit" class="st-royal-btn group w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs text-[#F8FAFC] uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/60">
+                                    <span>{{ __('Create Account') }}</span>
+                                    <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14"/>
+                                        <path d="m12 5 7 7-7 7"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <p class="text-center text-xs text-[#94A3B8] pt-2">
+                                Already have an account?
+                                <a href="{{ route('login') }}" data-auth-switch="login" class="text-[#60A5FA] hover:text-[#93C5FD] font-semibold hover:underline transition">
+                                    Sign In
+                                </a>
+                            </p>
+                        </form>
                     </div>
+                @endif
 
-                    <!-- Remember Me -->
-                    <div class="st-parallax-layer st-stagger-item block pt-0.5" style="--pz: 12px; --p-xy: -2px; --st-delay: 240ms;">
-                        <label for="remember_me" class="inline-flex items-center cursor-pointer">
-                            <input id="remember_me" type="checkbox" class="rounded border-blue-400/40 bg-[#0B1F44]/60 text-[#2563EB] shadow-sm focus:ring-[#3B82F6]" name="remember">
-                            <span class="ms-2 text-xs text-slate-300">{{ __('Keep me signed in') }}</span>
-                        </label>
+                {{-- ==================== PANEL 3: FORGOT PASSWORD ==================== --}}
+                @if (Route::has('password.email'))
+                    <div id="stPanelForgot" class="@if ($mode !== 'forgot') hidden @endif">
+                        <div class="mb-6">
+                            <h2 class="font-heading font-extrabold text-2xl text-[#F8FAFC] tracking-tight">
+                                Reset Password
+                            </h2>
+                            <p class="text-xs text-[#94A3B8] mt-1">
+                                Forgot your password? Enter your email address and we will email you a password reset link.
+                            </p>
+                        </div>
+
+                        <div id="stForgotStatusOk" class="hidden mb-4 rounded-xl bg-emerald-500/15 border border-emerald-400/40 px-3.5 py-2.5 text-xs text-emerald-200" aria-live="polite"></div>
+
+                        <form id="stForgotForm" method="POST" action="{{ route('password.email') }}" class="space-y-4" novalidate>
+                            @csrf
+
+                            <div class="st-field-wrap">
+                                <label for="forgot_email" class="st-field-label block text-xs font-semibold mb-1.5">
+                                    {{ __('Account Email') }}
+                                </label>
+                                <div class="st-input-box @if ($mode === 'forgot' && $errors->has('email')) has-error @endif">
+                                    <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                        </svg>
+                                    </span>
+                                    <input
+                                        id="forgot_email"
+                                        class="st-input-control pl-10 pr-3.5"
+                                        type="email"
+                                        name="email"
+                                        value="{{ $mode === 'forgot' ? old('email') : '' }}"
+                                        required
+                                        placeholder="name@company.com"
+                                    />
+                                </div>
+                                <p id="stForgotEmailErr" class="text-[11px] text-coral-red mt-1.5 @if ($mode !== 'forgot' || !$errors->has('email')) hidden @endif" aria-live="polite">
+                                    @if ($mode === 'forgot') {{ $errors->first('email') }} @endif
+                                </p>
+                            </div>
+
+                            <div id="stForgotBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2.5 text-xs text-red-200" aria-live="polite"></div>
+
+                            <div class="pt-1">
+                                <button type="submit" class="st-royal-btn group w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs text-[#F8FAFC] uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/60">
+                                    <span>{{ __('Email Password Reset Link') }}</span>
+                                    <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12h14"/>
+                                        <path d="m12 5 7 7-7 7"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <p class="text-center text-xs text-[#94A3B8] pt-2">
+                                Remember your credentials?
+                                <a href="{{ route('login') }}" data-auth-switch="login" class="text-[#60A5FA] hover:text-[#93C5FD] font-semibold hover:underline transition">
+                                    Back to Sign In
+                                </a>
+                            </p>
+                        </form>
                     </div>
-
-                    <div id="stLoginErrorBox" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2.5 text-xs text-red-200" aria-live="polite"></div>
-
-                    <div class="st-parallax-layer st-stagger-item pt-1" style="--pz: 28px; --p-xy: -6px; --st-delay: 300ms;">
-                        <button type="submit" id="stSignInBtn" class="st-signin-btn group w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs text-white uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/60">
-                            <span>{{ __('Sign In to Account') }}</span>
-                            <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M5 12h14"/>
-                                <path d="m12 5 7 7-7 7"/>
-                            </svg>
-                        </button>
-                    </div>
-
-                    @if (Route::has('register'))
-                        <p class="st-parallax-layer st-stagger-item text-center text-xs text-slate-300 pt-2" style="--pz: 14px; --p-xy: -3px; --st-delay: 360ms;">
-                            Don't have an account?
-                            <a href="{{ route('register') }}" class="text-[#60A5FA] font-semibold hover:underline">
-                                Register as Customer
-                            </a>
-                        </p>
-                    @endif
-                </form>
-            </div>
-        </div>
-
-        <!-- Loading State Overlay: 2 Merging Shards -> 56px Rounded Glowing Blue Box + Expanding Pulse Rings -->
-        <div id="stSubmitLoader" class="st-submit-loader" aria-hidden="true">
-            <div class="st-ring-success-fill"></div>
-            <div class="st-ring-wave st-ring-wave-1"></div>
-            <div class="st-ring-wave st-ring-wave-2"></div>
-
-            <!-- Two Blue Glass Shards Coming From TL and BR -->
-            <svg class="st-loader-shard shard-tl" viewBox="0 0 56 56" fill="none">
-                <defs>
-                    <linearGradient id="stBlueShardA" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#93AFED"/>
-                        <stop offset="50%" stop-color="#3B82F6"/>
-                        <stop offset="100%" stop-color="#2563EB"/>
-                    </linearGradient>
-                </defs>
-                <path d="M16 4 L46 4 Q50 4 46.5 7.5 L7.5 46.5 Q4 50 4 46 L4 16 Q4 4 16 4 Z"
-                      fill="url(#stBlueShardA)" stroke="rgba(255,255,255,0.75)" stroke-width="1.2"/>
-            </svg>
-
-            <svg class="st-loader-shard shard-br" viewBox="0 0 56 56" fill="none">
-                <defs>
-                    <linearGradient id="stBlueShardB" x1="100%" y1="100%" x2="0%" y2="0%">
-                        <stop offset="0%" stop-color="#93AFED"/>
-                        <stop offset="50%" stop-color="#3B82F6"/>
-                        <stop offset="100%" stop-color="#2563EB"/>
-                    </linearGradient>
-                </defs>
-                <path d="M40 52 L10 52 Q6 52 9.5 48.5 L48.5 9.5 Q52 6 52 10 L52 40 Q52 52 40 52 Z"
-                      fill="url(#stBlueShardB)" stroke="rgba(255,255,255,0.75)" stroke-width="1.2"/>
-            </svg>
-
-            <!-- Merged 56px Rounded Glowing Blue Square with Diagonal Thin White Seam -->
-            <div class="st-merged-box-56">
-                <svg viewBox="0 0 56 56" class="w-full h-full" fill="none">
-                    <defs>
-                        <linearGradient id="stBoxGlowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#60A5FA"/>
-                            <stop offset="50%" stop-color="#3B82F6"/>
-                            <stop offset="100%" stop-color="#2563EB"/>
-                        </linearGradient>
-                    </defs>
-                    <rect x="2" y="2" width="52" height="52" rx="14" fill="url(#stBoxGlowGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
-                    <line x1="11" y1="45" x2="45" y2="11" stroke="rgba(255,255,255,0.88)" stroke-width="1.8" stroke-linecap="round"/>
-                </svg>
+                @endif
             </div>
         </div>
     </div>
@@ -226,178 +410,405 @@
 @once
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+    const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const stage = document.getElementById('stGlassStage');
     const card3D = document.getElementById('stCard3D');
     const glassPanel = document.getElementById('stGlassPanel');
-    const formLayer = document.getElementById('stFormLayer');
-    const cornerTab = document.getElementById('stCornerTab');
-    const loader = document.getElementById('stSubmitLoader');
-    const loginForm = document.getElementById('loginForm');
-    const signInBtn = document.getElementById('stSignInBtn');
+    const formContent = document.getElementById('stFormContent');
+    const shardTL = document.getElementById('stShardTL');
+    const shardBR = document.getElementById('stShardBR');
+    const centerBox = document.getElementById('stCenterGlassBox');
+    const shockwave1 = document.getElementById('stShockwaveRing');
+    const shockwave2 = document.getElementById('stShockwaveRingSecondary');
 
-    if (!card3D || !glassPanel || !formLayer || !loginForm) return;
+    if (!stage || !card3D || !glassPanel || !formContent || !shardTL || !shardBR) return;
+
+    const ROUTES = {
+        login: @json(route('login')),
+        register: @json(Route::has('register') ? route('register') : route('login')),
+        forgot: @json(Route::has('password.request') ? route('password.request') : route('login')),
+    };
+
+    const PANELS = {
+        login: document.getElementById('stPanelLogin'),
+        register: document.getElementById('stPanelRegister'),
+        forgot: document.getElementById('stPanelForgot'),
+    };
 
     const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
     const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let isSubmitting = false;
 
-    // -------------------------------------------------------------------------
-    // 1. Cursor Proximity Physics (Window pointermove + rAF Lerp/Spring 0.08 / 0.85)
-    // -------------------------------------------------------------------------
-    if (!isCoarsePointer && !isReducedMotion) {
-        let targetRotX = 0, targetRotY = 0;
-        let curRotX = 0, curRotY = 0;
-        let velX = 0, velY = 0;
+    let currentMode = stage.dataset.initialMode || 'login';
+    let isBusy = false;
+    let activeInput = null;
+    let pointerInsideProximity = false;
 
-        let targetMx = 220, targetMy = 220;
-        let curMx = 220, curMy = 220;
-        let targetNx = 0, targetNy = 0;
-        let curNx = 0, curNy = 0;
-        let targetBoost = 0.4, curBoost = 0.4;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
 
-        const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+    // =========================================================================
+    // 2B & 2D. Smooth Physics 3D Tilt + Volumetric Cursor Spotlight + Focus Light Attraction
+    // =========================================================================
+    let targetRotX = 0, targetRotY = 0;
+    let curRotX = 0, curRotY = 0;
+    let targetMx = 220, targetMy = 220;
+    let curMx = 220, curMy = 220;
+    let targetBoost = 0.25, curBoost = 0.25;
 
-        window.addEventListener('pointermove', (e) => {
-            if (isSubmitting) {
+    function focusSpotlightAtElement(el) {
+        if (!el) return;
+        const cardRect = glassPanel.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        targetMx = (elRect.left + elRect.width * 0.45) - cardRect.left;
+        targetMy = (elRect.top + elRect.height * 0.5) - cardRect.top;
+        targetBoost = 0.65;
+    }
+
+    if (!isReducedMotion) {
+        if (!isCoarsePointer) {
+            window.addEventListener('pointermove', (e) => {
+                if (isBusy) {
+                    targetRotX = 0;
+                    targetRotY = 0;
+                    targetBoost = 0.25;
+                    return;
+                }
+
+                const rect = card3D.getBoundingClientRect();
+                const proximityRadius = 150;
+                const inProximity =
+                    e.clientX >= rect.left - proximityRadius &&
+                    e.clientX <= rect.right + proximityRadius &&
+                    e.clientY >= rect.top - proximityRadius &&
+                    e.clientY <= rect.bottom + proximityRadius;
+
+                pointerInsideProximity = inProximity;
+
+                if (inProximity) {
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+                    const maxRangeX = rect.width / 2 + proximityRadius;
+                    const maxRangeY = rect.height / 2 + proximityRadius;
+
+                    const nx = clamp((e.clientX - cx) / maxRangeX, -1, 1);
+                    const ny = clamp((e.clientY - cy) / maxRangeY, -1, 1);
+
+                    // Max ±9deg 3D tilt (within 8-10deg spec)
+                    targetRotY = nx * 9;
+                    targetRotX = -ny * 9;
+
+                    targetMx = e.clientX - rect.left;
+                    targetMy = e.clientY - rect.top;
+
+                    const distEdge = Math.max(
+                        0,
+                        rect.left - e.clientX,
+                        e.clientX - rect.right,
+                        rect.top - e.clientY,
+                        e.clientY - rect.bottom
+                    );
+                    const proximityWeight = 1 - Math.min(distEdge / proximityRadius, 1);
+                    targetBoost = 0.25 + 0.75 * proximityWeight;
+                } else {
+                    targetRotX = 0;
+                    targetRotY = 0;
+                    if (activeInput) {
+                        focusSpotlightAtElement(activeInput);
+                    } else {
+                        targetBoost = 0.25;
+                    }
+                }
+            }, { passive: true });
+
+            window.addEventListener('pointerleave', () => {
+                pointerInsideProximity = false;
                 targetRotX = 0;
                 targetRotY = 0;
-                targetNx = 0;
-                targetNy = 0;
-                targetBoost = 0.4;
-                return;
-            }
+                if (activeInput) {
+                    focusSpotlightAtElement(activeInput);
+                } else {
+                    targetBoost = 0.25;
+                }
+            });
+        }
 
-            const rect = card3D.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const dx = e.clientX - cx;
-            const dy = e.clientY - cy;
-            const dist = Math.hypot(dx, dy);
-            const maxRadius = 560;
-            const proximity = 1 - Math.min(dist / maxRadius, 1);
+        function tickPhysicsLoop() {
+            const tiltLerp = 0.085;
+            const lightLerp = 0.14;
 
-            const nx = clamp(dx / (rect.width * 0.75), -1, 1);
-            const ny = clamp(dy / (rect.height * 0.75), -1, 1);
-
-            targetRotY = nx * 8 * proximity;
-            targetRotX = -ny * 8 * proximity;
-            targetNx = nx * proximity;
-            targetNy = ny * proximity;
-
-            targetMx = e.clientX - rect.left;
-            targetMy = e.clientY - rect.top;
-            targetBoost = 0.4 + 0.6 * proximity;
-        }, { passive: true });
-
-        window.addEventListener('pointerleave', () => {
-            targetRotX = 0;
-            targetRotY = 0;
-            targetNx = 0;
-            targetNy = 0;
-            targetBoost = 0.4;
-        });
-
-        function animateTiltFrame() {
-            const stiffness = 0.08;
-            const damping = 0.85;
-
-            velX = (velX + (targetRotX - curRotX) * stiffness) * damping;
-            velY = (velY + (targetRotY - curRotY) * stiffness) * damping;
-            curRotX += velX;
-            curRotY += velY;
-
-            curMx += (targetMx - curMx) * 0.14;
-            curMy += (targetMy - curMy) * 0.14;
-            curNx += (targetNx - curNx) * 0.10;
-            curNy += (targetNy - curNy) * 0.10;
+            curRotX += (targetRotX - curRotX) * tiltLerp;
+            curRotY += (targetRotY - curRotY) * tiltLerp;
+            curMx += (targetMx - curMx) * lightLerp;
+            curMy += (targetMy - curMy) * lightLerp;
             curBoost += (targetBoost - curBoost) * 0.12;
 
-            card3D.style.transform = `perspective(1000px) rotateX(${curRotX.toFixed(3)}deg) rotateY(${curRotY.toFixed(3)}deg)`;
-            card3D.style.setProperty('--mx', `${curMx.toFixed(1)}px`);
-            card3D.style.setProperty('--my', `${curMy.toFixed(1)}px`);
-            card3D.style.setProperty('--nx', curNx.toFixed(3));
-            card3D.style.setProperty('--ny', curNy.toFixed(3));
+            card3D.style.transform = `perspective(1200px) rotateX(${curRotX.toFixed(3)}deg) rotateY(${curRotY.toFixed(3)}deg)`;
+            card3D.style.setProperty('--mouse-x', `${curMx.toFixed(1)}px`);
+            card3D.style.setProperty('--mouse-y', `${curMy.toFixed(1)}px`);
             card3D.style.setProperty('--border-boost', curBoost.toFixed(3));
 
-            requestAnimationFrame(animateTiltFrame);
+            requestAnimationFrame(tickPhysicsLoop);
         }
 
-        requestAnimationFrame(animateTiltFrame);
+        requestAnimationFrame(tickPhysicsLoop);
     }
 
-    // -------------------------------------------------------------------------
-    // 2. Password Visibility Toggle
-    // -------------------------------------------------------------------------
-    const toggleBtn = document.getElementById('stTogglePassword');
-    const pwdInput = document.getElementById('password');
-    const eyeOpen = document.getElementById('stEyeOpen');
-    const eyeClosed = document.getElementById('stEyeClosed');
-    if (toggleBtn && pwdInput) {
-        toggleBtn.addEventListener('click', () => {
-            const show = pwdInput.type === 'password';
-            pwdInput.type = show ? 'text' : 'password';
-            eyeOpen?.classList.toggle('hidden', show);
-            eyeClosed?.classList.toggle('hidden', !show);
-        });
-    }
-
-    // -------------------------------------------------------------------------
-    // 3. Submit / Loading Morph Transition (Section 6) + Real Laravel Auth Fetch
-    // -------------------------------------------------------------------------
-    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-    function shakeInput(inputEl) {
-        const shell = inputEl?.closest('.st-login-input-shell');
-        if (!shell) return;
-        shell.classList.add('has-error');
-        shell.classList.remove('is-shaking');
-        void shell.offsetWidth;
-        shell.classList.add('is-shaking');
-        setTimeout(() => shell.classList.remove('is-shaking'), 340);
-    }
-
-    function clearErrors() {
-        loginForm.querySelectorAll('.st-login-input-shell').forEach((el) => el.classList.remove('has-error', 'is-shaking'));
-        ['stEmailError', 'stPasswordError', 'stLoginErrorBox'].forEach((id) => {
-            const el = document.getElementById(id);
-            if (el) {
-                el.textContent = '';
-                el.classList.add('hidden');
+    // Input focus: attract spotlight if cursor idle + sweep light across border
+    formContent.querySelectorAll('.st-input-control').forEach((input) => {
+        input.addEventListener('focus', () => {
+            activeInput = input;
+            const box = input.closest('.st-input-box');
+            if (box) {
+                box.classList.remove('is-sweeping');
+                void box.offsetWidth;
+                box.classList.add('is-sweeping');
+            }
+            if (!pointerInsideProximity) {
+                focusSpotlightAtElement(input);
             }
         });
+
+        input.addEventListener('blur', () => {
+            if (activeInput === input) activeInput = null;
+            setTimeout(() => {
+                if (!activeInput && !pointerInsideProximity) {
+                    targetBoost = 0.25;
+                }
+            }, 60);
+        });
+    });
+
+    // =========================================================================
+    // 2E. Iconic Shard Merge + Shockwave Transition Helpers
+    // =========================================================================
+    function computeShardTravel() {
+        const panelRect = glassPanel.getBoundingClientRect();
+        const cx = panelRect.left + panelRect.width / 2;
+        const cy = panelRect.top + panelRect.height / 2;
+        const tlRect = shardTL.getBoundingClientRect();
+        const brRect = shardBR.getBoundingClientRect();
+        return {
+            tlX: cx - (tlRect.left + tlRect.width / 2),
+            tlY: cy - (tlRect.top + tlRect.height / 2),
+            brX: cx - (brRect.left + brRect.width / 2),
+            brY: cy - (brRect.top + brRect.height / 2),
+        };
     }
 
-    loginForm.addEventListener('submit', async (e) => {
-        if (isSubmitting) {
-            e.preventDefault();
+    function triggerShockwaveBurst() {
+        if (shockwave1) {
+            shockwave1.animate(
+                [
+                    { transform: 'scale(0.35)', opacity: 0.95 },
+                    { transform: 'scale(3.4)', opacity: 0 },
+                ],
+                { duration: 640, easing: EASE, fill: 'forwards' }
+            );
+        }
+        if (shockwave2) {
+            shockwave2.animate(
+                [
+                    { transform: 'scale(0.25)', opacity: 0.80 },
+                    { transform: 'scale(2.6)', opacity: 0 },
+                ],
+                { duration: 540, delay: 90, easing: EASE, fill: 'forwards' }
+            );
+        }
+    }
+
+    async function shardsMergeToCenter() {
+        glassPanel.style.height = `${glassPanel.offsetHeight}px`;
+        formContent.classList.add('is-leaving');
+        card3D.classList.add('is-octagon');
+
+        await wait(160);
+
+        const d = computeShardTravel();
+        shardTL.classList.add('is-merged-bright');
+        shardBR.classList.add('is-merged-bright');
+
+        const tlIn = shardTL.animate(
+            [
+                { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(-18deg) scale(1.06)` },
+            ],
+            { duration: 320, easing: EASE, fill: 'forwards' }
+        );
+        const brIn = shardBR.animate(
+            [
+                { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(18deg) scale(1.06)` },
+            ],
+            { duration: 320, easing: EASE, fill: 'forwards' }
+        );
+
+        await Promise.all([tlIn.finished.catch(() => {}), brIn.finished.catch(() => {})]);
+
+        shardTL.style.opacity = '0';
+        shardBR.style.opacity = '0';
+        centerBox.animate(
+            [
+                { opacity: 0.95, transform: 'scale(0.85)' },
+                { opacity: 1, transform: 'scale(1.12)' },
+                { opacity: 1, transform: 'scale(1)' },
+            ],
+            { duration: 220, easing: EASE, fill: 'forwards' }
+        );
+        triggerShockwaveBurst();
+        return d;
+    }
+
+    async function shardsReturnAndReveal(deltas, nextMode) {
+        if (nextMode && nextMode !== currentMode) {
+            currentMode = nextMode;
+            Object.entries(PANELS).forEach(([key, panel]) => {
+                if (panel) panel.classList.toggle('hidden', key !== nextMode);
+            });
+            if (window.history?.replaceState && ROUTES[nextMode]) {
+                window.history.replaceState({}, '', ROUTES[nextMode]);
+            }
+        }
+
+        // Measure target height cleanly while hidden
+        const prevH = glassPanel.offsetHeight;
+        glassPanel.style.height = 'auto';
+        const targetH = glassPanel.offsetHeight;
+        glassPanel.style.height = `${prevH}px`;
+        void glassPanel.offsetWidth;
+        glassPanel.style.height = `${targetH}px`;
+
+        centerBox.getAnimations().forEach((a) => a.cancel());
+        centerBox.style.opacity = '0';
+        shardTL.style.opacity = '1';
+        shardBR.style.opacity = '1';
+
+        card3D.classList.remove('is-octagon');
+        const tlOut = shardTL.animate(
+            [
+                { transform: `translate(${deltas.tlX}px, ${deltas.tlY}px) rotate(-18deg) scale(1.06)` },
+                { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
+            ],
+            { duration: 340, easing: EASE, fill: 'forwards' }
+        );
+        const brOut = shardBR.animate(
+            [
+                { transform: `translate(${deltas.brX}px, ${deltas.brY}px) rotate(18deg) scale(1.06)` },
+                { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
+            ],
+            { duration: 340, easing: EASE, fill: 'forwards' }
+        );
+
+        await wait(120);
+        formContent.classList.remove('is-leaving');
+
+        await Promise.all([tlOut.finished.catch(() => {}), brOut.finished.catch(() => {})]);
+        [shardTL, shardBR, centerBox, shockwave1, shockwave2].forEach((el) => el?.getAnimations().forEach((a) => a.cancel()));
+        shardTL.classList.remove('is-merged-bright');
+        shardBR.classList.remove('is-merged-bright');
+        shardTL.style.opacity = '';
+        shardBR.style.opacity = '';
+        glassPanel.style.height = 'auto';
+    }
+
+    async function switchMode(targetMode, e) {
+        if (e) e.preventDefault();
+        if (isBusy || targetMode === currentMode || !PANELS[targetMode]) return;
+
+        isBusy = true;
+        targetRotX = 0;
+        targetRotY = 0;
+
+        if (isReducedMotion) {
+            formContent.classList.add('is-leaving');
+            await wait(140);
+            currentMode = targetMode;
+            Object.entries(PANELS).forEach(([key, panel]) => panel?.classList.toggle('hidden', key !== targetMode));
+            if (window.history?.replaceState && ROUTES[targetMode]) window.history.replaceState({}, '', ROUTES[targetMode]);
+            formContent.classList.remove('is-leaving');
+            isBusy = false;
             return;
         }
-        e.preventDefault();
-        clearErrors();
 
-        const emailEl = document.getElementById('email');
-        const passwordEl = document.getElementById('password');
-        const invalidEl = [emailEl, passwordEl].find((el) => el && !el.checkValidity());
-        if (invalidEl) {
-            shakeInput(invalidEl);
-            invalidEl.focus();
-            const errTarget = document.getElementById(invalidEl.id === 'password' ? 'stPasswordError' : 'stEmailError');
-            if (errTarget) {
-                errTarget.textContent = invalidEl.validationMessage || 'This field is required.';
-                errTarget.classList.remove('hidden');
+        const deltas = await shardsMergeToCenter();
+        await wait(240);
+        await shardsReturnAndReveal(deltas, targetMode);
+        isBusy = false;
+    }
+
+    document.querySelectorAll('[data-auth-switch]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            switchMode(link.getAttribute('data-auth-switch'), e);
+        });
+    });
+
+    // =========================================================================
+    // Toggle Password Visibility
+    // =========================================================================
+    document.querySelectorAll('[data-toggle-pwd]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const target = document.getElementById(btn.getAttribute('data-toggle-pwd'));
+            if (!target) return;
+            target.type = target.type === 'password' ? 'text' : 'password';
+        });
+    });
+
+    // =========================================================================
+    // Submit Transition + Real Laravel Backend Integration (@csrf + AJAX Fetch)
+    // =========================================================================
+    function shakeBox(inputEl) {
+        const box = inputEl?.closest('.st-input-box');
+        if (!box) return;
+        box.classList.add('has-error');
+        box.classList.remove('is-shaking');
+        void box.offsetWidth;
+        box.classList.add('is-shaking');
+        setTimeout(() => box.classList.remove('is-shaking'), 340);
+    }
+
+    function resetErrors(panelEl) {
+        panelEl?.querySelectorAll('.st-input-box').forEach((el) => el.classList.remove('has-error', 'is-shaking'));
+        panelEl?.querySelectorAll('p[id$="Err"]').forEach((p) => { p.textContent = ''; p.classList.add('hidden'); });
+        panelEl?.querySelectorAll('[id$="BannerErr"]').forEach((b) => { b.textContent = ''; b.classList.add('hidden'); });
+        const okBox = document.getElementById('stForgotStatusOk');
+        if (okBox) { okBox.textContent = ''; okBox.classList.add('hidden'); }
+    }
+
+    async function handleFormSubmit(form, modeKey) {
+        if (isBusy) return;
+        const panel = PANELS[modeKey];
+        resetErrors(panel);
+
+        const firstBad = Array.from(form.elements).find((el) => el.willValidate && !el.checkValidity());
+        if (firstBad) {
+            shakeBox(firstBad);
+            firstBad.focus();
+            const map = {
+                email: 'stLoginEmailErr',
+                password: 'stLoginPasswordErr',
+                reg_name: 'stRegNameErr',
+                reg_email: 'stRegEmailErr',
+                reg_password: 'stRegPasswordErr',
+                forgot_email: 'stForgotEmailErr',
+            };
+            const p = document.getElementById(map[firstBad.id]);
+            if (p) {
+                p.textContent = firstBad.validationMessage || 'Please complete this field.';
+                p.classList.remove('hidden');
             }
             return;
         }
 
         if (isReducedMotion) {
-            loginForm.submit();
+            form.submit();
             return;
         }
 
-        isSubmitting = true;
-        if (signInBtn) signInBtn.disabled = true;
+        isBusy = true;
+        targetRotX = 0;
+        targetRotY = 0;
 
-        const formData = new FormData(loginForm);
-        const authFetch = fetch(loginForm.action, {
+        const formData = new FormData(form);
+        const reqPromise = fetch(form.action, {
             method: 'POST',
             body: formData,
             credentials: 'same-origin',
@@ -407,70 +818,99 @@ document.addEventListener('DOMContentLoaded', () => {
             },
         }).catch(() => null);
 
-        // 1) Form blur(10px) -> fade out (350ms)
-        formLayer.classList.add('is-fading-out');
-        await wait(220);
+        const deltas = await shardsMergeToCenter();
+        const pulseInterval = setInterval(triggerShockwaveBurst, 700);
 
-        // 2) Card morphs to full Octagon (500ms) + Top-Left glass tab detaches toward center
-        card3D.classList.add('is-octagon');
-        cornerTab?.classList.add('is-detached');
-
-        // 3) Two blue shards enter from TL & BR and glide together to form glowing 56px rounded square
-        loader?.classList.add('is-active');
-        await wait(60);
-        loader?.classList.add('is-merged');
-        await wait(440);
-
-        // 4) Switch to pulsing 56px merged box + infinite expanding blue pulse rings during API response
-        loader?.classList.add('is-pulsing');
-
-        const [, res] = await Promise.all([wait(950), authFetch]);
+        const [, res] = await Promise.all([wait(520), reqPromise]);
+        clearInterval(pulseInterval);
 
         if (!res || res.status === 419) {
-            loginForm.submit();
+            form.submit();
             return;
         }
 
-        // 5a) Auth success: expand ring to fill card, fade page, redirect to /dashboard
         if (res.ok) {
-            loader?.classList.add('is-success');
-            await wait(340);
-            document.body.classList.add('st-redirect-fade');
-            await wait(280);
+            if (modeKey === 'forgot') {
+                let data = {};
+                try { data = await res.json(); } catch (_) {}
+                await shardsReturnAndReveal(deltas, null);
+                const okBox = document.getElementById('stForgotStatusOk');
+                if (okBox) {
+                    okBox.textContent = data.status || 'We have emailed your password reset link.';
+                    okBox.classList.remove('hidden');
+                }
+                isBusy = false;
+                return;
+            }
+
+            triggerShockwaveBurst();
+            await wait(320);
             window.location.assign(res.redirected && res.url ? res.url : '/dashboard');
             return;
         }
 
-        // 5b) Auth failed: reverse octagon morph, return TL tab, fade form in from blur, shake & show error
+        // Validation Failed (422)
         let payload = {};
         try { payload = await res.json(); } catch (_) {}
         const errors = payload.errors || {};
+        let focusTarget = null;
 
-        if (errors.email?.length) {
-            const el = document.getElementById('stEmailError');
-            if (el) { el.textContent = errors.email[0]; el.classList.remove('hidden'); }
+        if (modeKey === 'login') {
+            if (errors.email?.length) {
+                const el = document.getElementById('stLoginEmailErr');
+                if (el) { el.textContent = errors.email[0]; el.classList.remove('hidden'); }
+                focusTarget = document.getElementById('email');
+            }
+            if (errors.password?.length) {
+                const el = document.getElementById('stLoginPasswordErr');
+                if (el) { el.textContent = errors.password[0]; el.classList.remove('hidden'); }
+                focusTarget = focusTarget || document.getElementById('password');
+            }
+            const b = document.getElementById('stLoginBannerErr');
+            if (b) {
+                b.textContent = errors.email?.[0] || errors.password?.[0] || payload.message || 'These credentials do not match our records.';
+                b.classList.remove('hidden');
+            }
+        } else if (modeKey === 'register') {
+            if (errors.name?.length) {
+                const el = document.getElementById('stRegNameErr');
+                if (el) { el.textContent = errors.name[0]; el.classList.remove('hidden'); }
+                focusTarget = document.getElementById('reg_name');
+            }
+            if (errors.email?.length) {
+                const el = document.getElementById('stRegEmailErr');
+                if (el) { el.textContent = errors.email[0]; el.classList.remove('hidden'); }
+                focusTarget = focusTarget || document.getElementById('reg_email');
+            }
+            if (errors.password?.length) {
+                const el = document.getElementById('stRegPasswordErr');
+                if (el) { el.textContent = errors.password[0]; el.classList.remove('hidden'); }
+                focusTarget = focusTarget || document.getElementById('reg_password');
+            }
+            const b = document.getElementById('stRegisterBannerErr');
+            if (b && payload.message) { b.textContent = payload.message; b.classList.remove('hidden'); }
+        } else if (modeKey === 'forgot') {
+            const el = document.getElementById('stForgotEmailErr');
+            if (el) { el.textContent = errors.email?.[0] || payload.message || 'Unable to send reset link.'; el.classList.remove('hidden'); }
+            focusTarget = document.getElementById('forgot_email');
         }
-        if (errors.password?.length) {
-            const el = document.getElementById('stPasswordError');
-            if (el) { el.textContent = errors.password[0]; el.classList.remove('hidden'); }
-        }
-        const errorBox = document.getElementById('stLoginErrorBox');
-        if (errorBox) {
-            errorBox.textContent = errors.email?.[0] || errors.password?.[0] || payload.message || 'These credentials do not match our records.';
-            errorBox.classList.remove('hidden');
-        }
 
-        loader?.classList.remove('is-pulsing', 'is-merged', 'is-active');
-        card3D.classList.remove('is-octagon');
-        cornerTab?.classList.remove('is-detached');
-        await wait(240);
+        await shardsReturnAndReveal(deltas, null);
+        if (focusTarget) shakeBox(focusTarget);
+        isBusy = false;
+    }
 
-        formLayer.classList.remove('is-fading-out');
-        await wait(260);
-
-        shakeInput(errors.password?.length && !errors.email?.length ? passwordEl : emailEl);
-        if (signInBtn) signInBtn.disabled = false;
-        isSubmitting = false;
+    document.getElementById('stLoginForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleFormSubmit(e.currentTarget, 'login');
+    });
+    document.getElementById('stRegisterForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleFormSubmit(e.currentTarget, 'register');
+    });
+    document.getElementById('stForgotForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleFormSubmit(e.currentTarget, 'forgot');
     });
 });
 </script>

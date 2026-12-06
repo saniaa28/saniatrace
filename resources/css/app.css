@@ -237,33 +237,33 @@
 }
 
 /* ==========================================================================
-   SaniaTrace Glassy Login (Brand Navy #0B1F44 + Brand Blue #2563EB / #3B82F6)
+   SaniaTrace Glassy Login / Auth V3 (Exact Midnight Navy & Royal Blue Palette)
    ========================================================================== */
 
-@property --angle {
+@property --border-angle {
     syntax: '<angle>';
     initial-value: 0deg;
     inherits: false;
 }
 
-@keyframes stAngleRotate {
-    0% { --angle: 0deg; }
-    100% { --angle: 360deg; }
+@keyframes stBorderSpin {
+    0% { --border-angle: 0deg; }
+    100% { --border-angle: 360deg; }
 }
 
 .st-login-canvas {
-    background-color: #070A25;
+    background-color: #081229;
     background-image:
-        radial-gradient(ellipse at 28% 20%, rgba(17, 41, 84, 0.78) 0%, rgba(7, 21, 46, 0.94) 55%, #05091B 100%),
-        linear-gradient(160deg, #07152E 0%, #070A25 100%);
+        radial-gradient(ellipse at 25% 18%, rgba(40, 75, 159, 0.42) 0%, rgba(17, 35, 73, 0.55) 42%, rgba(11, 31, 68, 0.88) 74%, #081229 100%),
+        linear-gradient(155deg, #081229 0%, #0B1F44 52%, #112349 100%);
     background-attachment: fixed;
 }
 
 .st-login-vignette {
-    background: radial-gradient(ellipse at 50% 48%, transparent 38%, rgba(5, 8, 24, 0.85) 100%);
+    background: radial-gradient(ellipse at 50% 48%, transparent 36%, rgba(8, 18, 41, 0.88) 100%);
 }
 
-/* 3-4 Blurred Curved Diagonal Blue Ribbons (20-30s ease-in-out infinite alternate) */
+/* 2A. Flowing Curved Abstract Light Ribbons Behind Card */
 .st-ribbon-backdrop {
     position: fixed;
     inset: 0;
@@ -273,57 +273,55 @@
 }
 
 .st-ribbon-drift-1 {
-    animation: stDriftSlow1 22s ease-in-out infinite alternate;
+    animation: stRibbonDrift1 22s ease-in-out infinite alternate;
     transform-origin: center;
 }
 
 .st-ribbon-drift-2 {
-    animation: stDriftSlow2 26s ease-in-out infinite alternate;
+    animation: stRibbonDrift2 27s ease-in-out infinite alternate;
     transform-origin: center;
 }
 
 .st-ribbon-drift-3 {
-    animation: stDriftSlow3 30s ease-in-out infinite alternate;
+    animation: stRibbonDrift3 31s ease-in-out infinite alternate;
     transform-origin: center;
 }
 
-@keyframes stDriftSlow1 {
-    0% { transform: translate3d(-18px, 12px, 0) rotate(-1.4deg); }
-    100% { transform: translate3d(22px, -16px, 0) rotate(1.6deg); }
+@keyframes stRibbonDrift1 {
+    0% { transform: translate3d(-22px, 14px, 0) rotate(-1.5deg); }
+    100% { transform: translate3d(26px, -18px, 0) rotate(1.8deg); }
 }
 
-@keyframes stDriftSlow2 {
-    0% { transform: translate3d(16px, -14px, 0) rotate(1.2deg); }
-    100% { transform: translate3d(-20px, 18px, 0) rotate(-1.5deg); }
+@keyframes stRibbonDrift2 {
+    0% { transform: translate3d(18px, -16px, 0) rotate(1.4deg); }
+    100% { transform: translate3d(-24px, 20px, 0) rotate(-1.6deg); }
 }
 
-@keyframes stDriftSlow3 {
-    0% { transform: translate3d(-12px, -10px, 0) rotate(-0.8deg); }
-    100% { transform: translate3d(18px, 14px, 0) rotate(1.2deg); }
+@keyframes stRibbonDrift3 {
+    0% { transform: translate3d(-14px, -12px, 0) rotate(-1deg); }
+    100% { transform: translate3d(20px, 16px, 0) rotate(1.3deg); }
 }
 
-/* Stage & Card 3D Perspective Wrapper */
+/* 2B. Perspective 1200px Stage & Preserve-3D Wrapper */
 .st-glass-stage {
     position: relative;
-    width: min(92vw, 440px);
-    perspective: 1000px;
+    width: min(92vw, 444px);
+    perspective: 1200px;
 }
 
 .st-card-3d {
-    --mx: 50%;
-    --my: 50%;
-    --nx: 0;
-    --ny: 0;
-    --border-boost: 0.4;
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+    --border-boost: 0.25;
     --card-clip: polygon(
-        44px 0px,
-        100% 0px,
-        100% 0px,
-        100% 100%,
-        100% 100%,
-        0px 100%,
-        0px 100%,
-        0px 44px
+        40px 0px,
+        calc(100% - 16px) 0px,
+        100% 16px,
+        100% calc(100% - 40px),
+        calc(100% - 40px) 100%,
+        16px 100%,
+        0px calc(100% - 16px),
+        0px 40px
     );
     position: relative;
     width: 100%;
@@ -344,68 +342,28 @@
     );
 }
 
-/* Entrance Animation: opacity 0->1, scale 0.96->1, blur(12px)->0 over 700ms */
-.st-card-entrance {
-    animation: stCardEnter 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-@keyframes stCardEnter {
-    0% { opacity: 0; transform: scale(0.96); filter: blur(12px); }
-    100% { opacity: 1; transform: scale(1); filter: blur(0px); }
-}
-
-.st-stagger-item {
-    opacity: 0;
-    transform: translateY(8px);
-    animation: stItemEnter 520ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-    animation-delay: var(--st-delay, 0ms);
-}
-
-@keyframes stItemEnter {
-    0% { opacity: 0; transform: translateY(8px); }
-    100% { opacity: 1; transform: translateY(0); }
-}
-
-/* Layer Behind Card: Outer Drop Shadow + Unclipped Wrapper for Blurred Rotating Border Glow */
-.st-card-shadow-wrap {
+/* Unclipped Outer Glow Wrap for 2C Continuous 360 Rotating Border Light Aura (Glass Glow) */
+.st-aura-glow-wrap {
     position: absolute;
-    inset: 0;
+    inset: -14px;
+    filter: blur(10px);
+    opacity: 0.75;
     pointer-events: none;
     z-index: 1;
-    filter:
-        drop-shadow(0 28px 40px rgba(0, 0, 0, 0.55))
-        drop-shadow(0 0 42px rgba(37, 99, 235, 0.18));
 }
 
-.st-card-outer-shadow {
-    width: 100%;
-    height: 100%;
-    border-radius: 24px;
-    background: rgba(7, 16, 40, 0.45);
-    clip-path: var(--card-clip);
-    transition: clip-path 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.st-border-glow-wrap {
+.st-aura-glow-ring {
     position: absolute;
-    inset: -16px;
-    filter: blur(10px);
-    opacity: 0.7;
-    pointer-events: none;
-    z-index: 2;
-}
-
-.st-border-glow-blur {
-    position: absolute;
-    inset: 16px;
-    border-radius: 24px;
+    inset: 14px;
+    border-radius: 22px;
     padding: 3px;
     background: conic-gradient(
-        from var(--angle),
+        from var(--border-angle),
         transparent 0deg,
-        transparent 250deg,
-        #60A5FA 300deg,
-        #FFFFFF 330deg,
+        transparent 215deg,
+        #2563EB 275deg,
+        #60A5FA 316deg,
+        #E7F7FF 342deg,
         transparent 360deg
     );
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -413,40 +371,47 @@
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     mask-composite: exclude;
     clip-path: var(--card-clip);
-    animation: stAngleRotate 4.5s linear infinite;
-    transition: clip-path 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: stBorderSpin 4.2s linear infinite;
+    transition: clip-path 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Main Frosted Navy Glass Body */
+/* Card Frosted Glass Surface + Multi-layer Glass Shadows */
 .st-glass-panel {
     position: relative;
     width: 100%;
-    border-radius: 24px;
-    background: rgba(11, 31, 68, 0.35);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+    background: linear-gradient(155deg, rgba(11, 31, 68, 0.48) 0%, rgba(17, 35, 73, 0.58) 100%);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(147, 197, 253, 0.16);
+    box-shadow:
+        inset 0 1px 1px rgba(231, 247, 255, 0.28),
+        inset 0 0 36px rgba(37, 99, 235, 0.18),
+        0 25px 60px rgba(0, 0, 0, 0.55),
+        0 0 40px rgba(37, 99, 235, 0.18);
     clip-path: var(--card-clip);
     transform-style: preserve-3d;
-    transition: clip-path 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition:
+        clip-path 380ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 360ms cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 10;
     overflow: hidden;
 }
 
-/* Rotating Sharp 1.5px Conic Border Light Following Exact Clip-Path */
+/* 2C Layer 1: Sharp Rotating Conic 2px Perimeter Light Core */
 .st-glass-panel::before {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    padding: 1.5px;
+    padding: 1.75px;
     background: conic-gradient(
-        from var(--angle),
+        from var(--border-angle),
         transparent 0deg,
-        transparent 250deg,
-        #60A5FA 300deg,
-        #FFFFFF 330deg,
+        transparent 225deg,
+        #2563EB 282deg,
+        #60A5FA 320deg,
+        #E7F7FF 344deg,
         transparent 360deg
     );
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -455,19 +420,34 @@
     mask-composite: exclude;
     pointer-events: none;
     z-index: 25;
-    animation: stAngleRotate 4.5s linear infinite;
+    animation: stBorderSpin 4.2s linear infinite;
 }
 
-/* Cursor Proximity Intensified Border Glow (opacity 0.4 -> 1) */
-.st-border-cursor-boost {
+/* 2B-1: Inner Glass Penetration Cursor Spotlight (420px screen blend) */
+.st-cursor-penetration {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle 420px at var(--mouse-x) var(--mouse-y),
+        rgba(59, 130, 246, 0.24) 0%,
+        rgba(147, 197, 253, 0.10) 42%,
+        transparent 72%
+    );
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 16;
+}
+
+/* 2B-2: Specular Border Proximity Glow (220px masked cleanly on 1.5px perimeter) */
+.st-border-cursor-specular {
     position: absolute;
     inset: 0;
     border-radius: inherit;
     padding: 1.5px;
     background: radial-gradient(
-        circle 220px at var(--mx) var(--my),
-        rgba(147, 175, 237, 0.95),
-        rgba(59, 130, 246, 0.55) 45%,
+        circle 220px at var(--mouse-x) var(--mouse-y),
+        rgba(231, 247, 255, 0.90) 0%,
+        rgba(147, 197, 253, 0.60) 42%,
         transparent 74%
     );
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -480,348 +460,233 @@
     transition: opacity 180ms ease;
 }
 
-/* Blue Light Penetrating Through Card Glass Following Cursor (--mx, --my) */
-.st-cursor-penetrate {
+/* 2E: Two Glowing Glass Corner Shards (TL & BR) */
+.st-corner-shard {
     position: absolute;
-    inset: 0;
-    background: radial-gradient(
-        circle 220px at var(--mx) var(--my),
-        rgba(96, 165, 250, 0.35),
-        transparent 70%
-    );
-    mix-blend-mode: screen;
-    pointer-events: none;
-    z-index: 5;
-}
-
-/* Subtle 0.04 Noise Grain Inside Glass */
-.st-glass-noise {
-    position: absolute;
-    inset: 0;
-    opacity: 0.04;
-    pointer-events: none;
-    z-index: 4;
-}
-
-/* Detached Top-Left Chamfer Corner Glass Tab */
-.st-tl-corner-tab {
-    position: absolute;
-    top: -6px;
-    left: -6px;
     width: 44px;
     height: 44px;
     pointer-events: none;
-    z-index: 32;
-    filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.40));
-    transition: transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 340ms ease;
+    z-index: 35;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.55));
+    transition: filter 250ms ease;
 }
 
-.st-tl-corner-tab.is-detached {
-    transform: translate(160px, 195px) scale(0.8);
-    opacity: 0;
+.st-corner-shard.tl {
+    top: -8px;
+    left: -8px;
 }
 
-/* Bottom-Right Illuminated L-Bracket Accent (28px lines) */
-.st-br-bracket {
-    position: absolute;
-    bottom: 8px;
-    right: 8px;
-    width: 28px;
-    height: 28px;
-    border-right: 1.5px solid rgba(96, 165, 250, 0.72);
-    border-bottom: 1.5px solid rgba(96, 165, 250, 0.72);
-    border-bottom-right-radius: 16px;
-    filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.65));
-    pointer-events: none;
-    z-index: 28;
-    transition: opacity 300ms ease;
+.st-corner-shard.br {
+    bottom: -8px;
+    right: -8px;
 }
 
-.st-card-3d.is-octagon .st-br-bracket {
-    opacity: 0;
+.st-corner-shard.is-merged-bright {
+    filter: drop-shadow(0 0 26px rgba(96, 165, 250, 0.95));
 }
 
-/* Multi-depth Parallax Layers Inside Card (translateZ 10..30px + counter shift max 6px) */
-.st-parallax-layer {
-    transform: translate3d(
-        calc(var(--nx) * var(--p-xy, -4px)),
-        calc(var(--ny) * var(--p-xy, -4px)),
-        var(--pz, 14px)
-    );
-    transform-style: preserve-3d;
-}
-
-/* Form Blur-Out / Blur-In During Loading Transition */
-.st-form-layer {
-    position: relative;
-    z-index: 15;
-    transform-style: preserve-3d;
-    transition: opacity 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
-                filter 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
-                transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.st-form-layer.is-fading-out {
-    opacity: 0;
-    filter: blur(10px);
-    transform: scale(0.97);
-    pointer-events: none;
-}
-
-/* Input Controls (Height 48px, Radius 12px, Sweep Underline & Glow) */
-.st-login-label {
-    color: #CBD5E1;
-    transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1), color 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.st-login-field:focus-within .st-login-label {
-    transform: translateY(-2px);
-    color: #FFFFFF;
-}
-
-.st-login-input-shell {
-    position: relative;
-    height: 48px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    overflow: hidden;
-    transition: border-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
-                box-shadow 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
-                background-color 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.st-login-input-shell:focus-within {
-    border-color: #3B82F6;
-    background: rgba(17, 41, 84, 0.55);
-    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18), 0 0 24px rgba(37, 99, 235, 0.35);
-}
-
-.st-login-input-shell.has-error {
-    border-color: rgba(239, 68, 68, 0.80) !important;
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.20) !important;
-}
-
-.st-login-input-icon {
-    color: #94A3B8;
-    transition: color 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.st-login-input-shell:focus-within .st-login-input-icon {
-    color: #3B82F6;
-}
-
-.st-input-sweep-line {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 2px;
-    width: 0%;
-    background: linear-gradient(90deg, #2563EB, #60A5FA, #DBEAFE);
-    box-shadow: 0 0 10px rgba(59, 130, 246, 0.75);
-    transition: width 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
-    pointer-events: none;
-}
-
-.st-login-input-shell:focus-within .st-input-sweep-line {
-    width: 100%;
-}
-
-.st-login-input {
-    width: 100%;
-    height: 100%;
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    color: #FFFFFF !important;
-    caret-color: #60A5FA;
-    font-size: 0.875rem;
-}
-
-.st-login-input::placeholder {
-    color: rgba(148, 163, 184, 0.65) !important;
-}
-
-.st-login-input::-ms-reveal,
-.st-login-input::-ms-clear {
-    display: none !important;
-}
-
-.st-login-input:-webkit-autofill,
-.st-login-input:-webkit-autofill:hover,
-.st-login-input:-webkit-autofill:focus,
-.st-login-input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px #0d1d42 inset !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    transition: background-color 9999s ease-in-out 0s;
-}
-
-@keyframes stShakeError {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-6px); }
-    40% { transform: translateX(6px); }
-    60% { transform: translateX(-5px); }
-    80% { transform: translateX(5px); }
-}
-
-.st-login-input-shell.is-shaking {
-    animation: stShakeError 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-/* Sign In Primary Button */
-.st-signin-btn {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(90deg, #3B82F6 0%, #2563EB 100%);
-    box-shadow: 0 10px 26px -6px rgba(37, 99, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-    transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 250ms ease;
-}
-
-.st-signin-btn::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -80%;
-    width: 55%;
-    height: 100%;
-    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.30), transparent);
-    transform: skewX(-24deg);
-    transition: left 550ms cubic-bezier(0.2, 0.8, 0.2, 1);
-    pointer-events: none;
-}
-
-.st-signin-btn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 14px 32px -4px rgba(37, 99, 235, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.32);
-}
-
-.st-signin-btn:hover::after {
-    left: 135%;
-}
-
-/* Loading Transition: 2 Flying Blue Shards -> Merged 56px Rounded Box + Expanding Pulse Rings */
-.st-submit-loader {
+/* Center Merged Box + Expanding Shockwave Rings During Transition */
+.st-transition-hub {
     position: absolute;
     inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
-    z-index: 40;
+    z-index: 38;
+}
+
+.st-center-glass-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(96, 165, 250, 0.90) 0%, rgba(37, 99, 235, 0.95) 100%);
+    border: 1.5px solid rgba(231, 247, 255, 0.78);
+    box-shadow: 0 0 32px rgba(59, 130, 246, 0.85), inset 0 1px 1px rgba(231, 247, 255, 0.65);
     opacity: 0;
-    transition: opacity 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform: scale(0.75);
 }
 
-.st-submit-loader.is-active {
-    opacity: 1;
-}
-
-.st-loader-shard {
+.st-shockwave-ring {
     position: absolute;
-    width: 56px;
-    height: 56px;
+    width: 72px;
+    height: 72px;
+    border-radius: 9999px;
+    border: 2.5px solid rgba(96, 165, 250, 0.95);
+    box-shadow:
+        0 0 28px rgba(37, 99, 235, 0.85),
+        inset 0 0 16px rgba(231, 247, 255, 0.45);
+    filter: blur(1px);
     opacity: 0;
-    filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.85));
-    transition: transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease;
+    transform: scale(0.35);
 }
 
-.st-loader-shard.shard-tl {
-    transform: translate(-120px, -135px) scale(0.75) rotate(-18deg);
-}
-
-.st-loader-shard.shard-br {
-    transform: translate(120px, 135px) scale(0.75) rotate(18deg);
-}
-
-.st-submit-loader.is-merged .st-loader-shard {
-    opacity: 1;
-    transform: translate(0px, 0px) scale(1) rotate(0deg);
-}
-
-.st-merged-box-56 {
+/* 2D: Dark Frosted Inset Inputs with Light Sweep Shimmer & Icon Glow */
+.st-form-content {
     position: relative;
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
+    z-index: 15;
+    transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+                filter 260ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.st-form-content.is-leaving {
     opacity: 0;
-    transform: scale(0.9);
-    filter: drop-shadow(0 0 26px rgba(59, 130, 246, 0.90));
-    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease;
+    filter: blur(6px);
+    transform: scale(0.96);
+    pointer-events: none;
 }
 
-.st-submit-loader.is-pulsing .st-loader-shard {
-    opacity: 0;
+.st-field-wrap {
+    position: relative;
 }
 
-.st-submit-loader.is-pulsing .st-merged-box-56 {
-    opacity: 1;
-    transform: scale(1);
-    animation: stBoxSnapBreath 1.2s ease-in-out infinite;
+.st-field-label {
+    color: #CBD5E1;
+    transition: color 220ms ease;
 }
 
-@keyframes stBoxSnapBreath {
-    0%, 100% { transform: scale(1) rotate(0deg); }
-    50% { transform: scale(1.06) rotate(4deg); }
+.st-field-wrap:focus-within .st-field-label {
+    color: #F8FAFC;
 }
 
-.st-ring-wave {
+.st-input-box {
+    position: relative;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(8, 18, 41, 0.55);
+    border: 1px solid rgba(147, 197, 253, 0.18);
+    overflow: hidden;
+    transition: border-color 240ms ease, box-shadow 240ms ease, background-color 240ms ease;
+}
+
+/* Sweeping Horizontal Light Shimmer Across Border On Focus */
+.st-input-box::after {
+    content: "";
     position: absolute;
-    width: 84px;
-    height: 84px;
-    border-radius: 9999px;
-    border: 2px solid rgba(96, 165, 250, 0.88);
-    box-shadow: 0 0 22px rgba(37, 99, 235, 0.68), inset 0 0 12px rgba(147, 175, 237, 0.28);
-    filter: blur(0.6px);
+    inset: 0;
+    width: 55%;
+    background: linear-gradient(110deg, transparent 0%, rgba(147, 197, 253, 0.38) 50%, rgba(231, 247, 255, 0.55) 60%, transparent 100%);
+    transform: translateX(-140%);
     opacity: 0;
-    transform: scale(0.6);
+    pointer-events: none;
 }
 
-.st-submit-loader.is-pulsing .st-ring-wave-1 {
-    animation: stRingExpand 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+.st-input-box.is-sweeping::after {
+    animation: stInputShimmerSweep 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.st-submit-loader.is-pulsing .st-ring-wave-2 {
-    animation: stRingExpand 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s infinite;
+@keyframes stInputShimmerSweep {
+    0% { transform: translateX(-120%); opacity: 0.9; }
+    100% { transform: translateX(220%); opacity: 0; }
 }
 
-@keyframes stRingExpand {
-    0% { transform: scale(0.6); opacity: 0.8; }
-    100% { transform: scale(2.2); opacity: 0; }
+.st-input-box:focus-within {
+    border-color: #3B82F6;
+    background: rgba(11, 31, 68, 0.72);
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.22),
+        0 0 22px rgba(59, 130, 246, 0.32),
+        inset 0 0 12px rgba(59, 130, 246, 0.16);
 }
 
-.st-ring-success-fill {
+.st-input-box.has-error {
+    border-color: rgba(239, 68, 68, 0.80) !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.20) !important;
+}
+
+.st-input-icon {
+    color: #94A3B8;
+    transition: color 240ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.st-input-box:focus-within .st-input-icon {
+    color: #60A5FA;
+    transform: scale(1.08) translateY(-1px);
+}
+
+.st-input-control {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #F8FAFC !important;
+    caret-color: #60A5FA;
+    font-size: 0.875rem;
+}
+
+.st-input-control::placeholder {
+    color: #94A3B8 !important;
+    opacity: 0.72;
+}
+
+.st-input-control::-ms-reveal,
+.st-input-control::-ms-clear {
+    display: none !important;
+}
+
+.st-input-control:-webkit-autofill,
+.st-input-control:-webkit-autofill:hover,
+.st-input-control:-webkit-autofill:focus,
+.st-input-control:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #081229 inset !important;
+    -webkit-text-fill-color: #F8FAFC !important;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+@keyframes stValidationShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+.st-input-box.is-shaking {
+    animation: stValidationShake 320ms ease-in-out;
+}
+
+/* Primary Royal Blue Submit Button + Glass Sheen */
+.st-royal-btn {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #2563EB 0%, #2969ED 45%, #3B82F6 100%);
+    box-shadow: 0 10px 28px -5px rgba(37, 99, 235, 0.56), inset 0 1px 0 rgba(231, 247, 255, 0.28);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.st-royal-btn::after {
+    content: "";
     position: absolute;
-    width: 140px;
-    height: 140px;
-    border-radius: 9999px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.55) 0%, rgba(37, 99, 235, 0.22) 55%, transparent 75%);
-    filter: blur(18px);
-    opacity: 0;
-    transform: scale(0.6);
-    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 360ms ease;
+    top: 0;
+    left: -80%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(231, 247, 255, 0.35), transparent);
+    transform: skewX(-22deg);
+    transition: left 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
 }
 
-.st-submit-loader.is-success .st-ring-success-fill {
-    opacity: 1;
-    transform: scale(4.2);
+.st-royal-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 34px -4px rgba(37, 99, 235, 0.72), inset 0 1px 0 rgba(231, 247, 255, 0.36);
 }
 
-body.st-redirect-fade {
-    opacity: 0;
-    transition: opacity 280ms ease;
+.st-royal-btn:hover::after {
+    left: 135%;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .st-ribbon-drift-1,
     .st-ribbon-drift-2,
     .st-ribbon-drift-3,
-    .st-border-glow-blur,
-    .st-glass-panel::before,
-    .st-card-entrance,
-    .st-stagger-item {
+    .st-aura-glow-ring,
+    .st-glass-panel::before {
         animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-        filter: none !important;
     }
 }
