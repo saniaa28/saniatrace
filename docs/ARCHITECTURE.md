@@ -41,12 +41,12 @@ flowchart TD
     end
 
     subgraph Adapters["External Integration Adapters"]
-        GeocodingAdapter["GeocodingService\n- Open-Meteo Geocoding API\n- Coordinate Resolution (5s Timeout)"]
-        WeatherAdapter["WeatherService\n- Open-Meteo Marine Forecast API\n- WMO Weather Mapping (5s Timeout)"]
+        GeocodingAdapter["GeocodingService\n- Open-Meteo Geocoding API\n- Coordinate Resolution (2s Timeout + 15m Cache)"]
+        WeatherAdapter["WeatherService\n- Open-Meteo Marine Forecast API\n- WMO Weather Mapping (2s Timeout + 15m Cache)"]
     end
 
     subgraph Persistence["Persistence & Database Layer"]
-        EloquentModels["Eloquent Models & Relations\n(Shipment, TrackingEvent, ShipmentException, Carrier, Location, etc.)"]
+        EloquentModels["Eloquent Models & Relations\n(Ocean-Only Shipments, Ports, Bonded Warehouses, etc.)"]
         Database[("MySQL 8.0 Relational Database\n- 9 Normalized Relational Tables\n- ACID Transaction Guarantees")]
     end
 
@@ -170,18 +170,19 @@ SaniaTrace integrates with open-access meteorological and geocoding services wit
 
 ### 1. `GeocodingService` (`app/Services/External/GeocodingService.php`)
 - Calls `https://geocoding-api.open-meteo.com/v1/search`.
-- Standardizes city and seaport search queries into coordinates (`latitude`, `longitude`, `country`, `timezone`).
-- Wrapped in a strict 5-second HTTP timeout (`Http::timeout(5)`) and `try-catch` exception handling, safely returning empty coordinate arrays if the network is unreachable.
+- Standardizes maritime port and bonded warehouse location queries into coordinates (`latitude`, `longitude`, `country`, `admin1`).
+- Wrapped in a strict 2-second HTTP timeout (`Http::connectTimeout(2)->timeout(2)`) with 15-minute response caching (`Cache::put`) and `try-catch` fallback.
 
 ### 2. `WeatherService` (`app/Services/External/WeatherService.php`)
-- Calls `https://api.open-meteo.com/v1/forecast` passing the shipment's current coordinates.
-- Retrieves live air temperature ($^\circ\text{C}$), wind speed ($\text{km/h}$), and WMO weather condition codes (mapping WMO codes 0–99 to readable maritime conditions like "Clear", "Overcast", "Dense Fog", "Heavy Rain", "Thunderstorm").
-- Gracefully returns `null` on network timeouts or connectivity failures without crashing shipment show views or JSON APIs.
+- Calls `https://api.open-meteo.com/v1/forecast` passing the vessel's current coordinates.
+- Retrieves live air temperature ($^\circ\text{C}$), wind speed ($\text{km/h}$), and WMO weather condition codes (mapping WMO codes 0–99 to readable maritime conditions like "Clear sky", "Overcast", "Foggy", "Moderate rain", "Thunderstorm").
+- Caches successful weather telemetry for 15 minutes (`Cache::put`) with a strict 2-second timeout (`Http::connectTimeout(2)->timeout(2)`), returning `null` gracefully on network failures.
 
 ---
 
 ## 5. Performance, Caching & Data Integrity
 
-1. **Eager Loading Optimization:** Controllers use targeted Eloquent eager loading (`with(['customer', 'carrier', 'originLocation', 'destinationLocation', 'trackingEvents', 'items'])`) to eliminate N+1 database queries.
-2. **Chunked & Streaming CSV Export:** The operational SLA export endpoint streams CSV rows dynamically via `Symfony\Component\HttpFoundation\StreamedResponse`, maintaining low memory footprint regardless of database record volume.
-3. **Database Transactions:** Every service mutation touches the database within atomic `DB::transaction()` boundaries, guaranteeing that failed milestone creations or exception updates never leave partial database records.
+1. **SQL Aggregations & Versioned Dashboard Caching:** `DashboardController` computes KPIs, corridor splits (International vs. Nusantara), and carrier breakdowns via SQL aggregate queries with role/customer-scoped 60-second caching (`Cache::remember`), automatically invalidated via model hooks (`Shipment`, `ShipmentException`, `Carrier`).
+2. **Eager Loading Optimization:** Controllers use targeted Eloquent eager loading (`with(['customer', 'carrier', 'originLocation', 'destinationLocation', 'trackingEvents', 'items'])`) to eliminate N+1 database queries.
+3. **Chunked & Streaming CSV Export:** The operational SLA export endpoint streams CSV rows dynamically via `Symfony\Component\HttpFoundation\StreamedResponse`, maintaining low memory footprint regardless of database record volume.
+4. **Database Transactions:** Every service mutation touches the database within atomic `DB::transaction()` boundaries, guaranteeing that failed milestone creations or exception updates never leave partial database records.

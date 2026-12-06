@@ -32,7 +32,7 @@ class LocationApiController extends Controller
     }
 
     /**
-     * Register a new port, airport, warehouse, or city hub (Admin only).
+     * Register a new maritime port or bonded port warehouse (Admin only).
      */
     public function store(StoreLocationRequest $request): JsonResponse
     {

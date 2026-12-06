@@ -50,7 +50,7 @@ erDiagram
         bigint id PK
         string name
         string code UK "UN/LOCODE e.g. IDJKT"
-        string type "PORT, AIRPORT, WAREHOUSE, CUSTOMS_CHECKPOINT"
+        string type "Active: PORT, WAREHOUSE (Ocean Freight Only)"
         string city
         string country
         decimal latitude "10,7"
@@ -212,14 +212,14 @@ Stores shipping lines and freight operators responsible for consignment transit.
 ---
 
 ### Table 3: `locations`
-Stores international seaports, airports, transshipment hubs, and inland customs warehouses.
+Stores international/domestic maritime seaports (`PORT`) and bonded port warehouses (`WAREHOUSE`). *(While the initial migration retains legacy SQL `ENUM('PORT','AIRPORT','WAREHOUSE','CITY')` for schema backwards compatibility, the Ocean-only application domain strictly validates and displays `PORT` and `WAREHOUSE` via `Location::TYPES`).*
 
 | Column | Type | Nullable | Default | Constraints | Description |
 |---|---|---|---|---|---|
 | `id` | `BIGINT UNSIGNED` | No | Auto-inc | PK | Primary identifier. |
-| `name` | `VARCHAR(255)` | No | None | None | Hub / Port name (e.g., Port of Tanjung Priok). |
+| `name` | `VARCHAR(255)` | No | None | None | Port / Bonded Warehouse name (e.g., Port of Tanjung Priok). |
 | `code` | `VARCHAR(10)` | No | None | UNIQUE | UN/LOCODE standard code (e.g., IDJKT, NLRTM). |
-| `type` | `ENUM` | No | None | `'PORT','AIRPORT','WAREHOUSE','CUSTOMS_CHECKPOINT'` | Facility functional classification. |
+| `type` | `ENUM` | No | None | Active: `'PORT','WAREHOUSE'` | Maritime facility functional classification. |
 | `city` | `VARCHAR(255)` | No | None | None | City name. |
 | `country` | `VARCHAR(255)` | No | None | None | Country name. |
 | `latitude` | `DECIMAL(10, 7)`| No | None | Range: -90 to +90 | Geographic latitude in decimal degrees. |

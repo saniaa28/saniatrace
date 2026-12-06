@@ -145,4 +145,4 @@ Alur CI telah diotomatisasi melalui [`.github/workflows/ci.yml`](../.github/work
   1. Setup PHP 8.3 dan Node.js 20.
   2. Install dependencies Composer & NPM.
   3. Compile assets Vite (`npm run build`).
-  4. Jalankan automated test suite `php artisan test` (78 tests, 787 assertions) dengan database in-memory.
+  4. Jalankan automated test suite `php artisan test` (82 tests, 842 assertions) dengan database in-memory.

@@ -22,7 +22,7 @@ Peran Gemini difokuskan pada tahap konseptual awal:
 
 #### 🔹 2. Google Antigravity (Pengerjaan Teknis Seluruh Projek)
 Google Antigravity saya gunakan untuk hampir semua aspek teknis pengembangan sistem, antara lain:
-* **Membuat Kode Projek:** Membantu pembuatan struktur backend Laravel 11, tabel-tabel migrasi database relasional, Controller, Service classes, dan tampilan antarmuka (UI) menggunakan Tailwind CSS dan Leaflet.js.
+* **Membuat Kode Projek:** Membantu pembuatan struktur backend Laravel 12, tabel-tabel migrasi database relasional khusus pelayaran laut (Ocean Freight), Controller, Service classes, dan tampilan antarmuka (UI) menggunakan Tailwind CSS, Dark Smoked Liquid Glass, dan Leaflet.js.
 * **Memperbaiki Eror (*Troubleshooting*):** Memperbaiki berbagai kendala teknis saat proses koding dan deploy, seperti menyelesaikan eror *502 Bad Gateway* di Railway, memperbaiki tampilan CSS yang sempat tidak terbaca akibat masalah SSL HTTPS, dan sinkronisasi notifikasi.
 * **Konfigurasi Lingkungan & Cloud Deployment:** Membantu penulisan file *Dockerfile*, setup variabel *environment* di Railway, menghubungkan repositori GitHub, hingga aplikasi bisa diakses secara publik.
 * **Menjalankan Pengujian (*Testing*):** Membantu menjalankan pengujian otomatis (*automated tests*) untuk memastikan tidak ada fitur atau logika yang patah.

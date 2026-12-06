@@ -5,19 +5,22 @@
 ![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![PHPUnit](https://img.shields.io/badge/Tests-78%20Passed%20(787%20Assertions)-10B981?style=for-the-badge)
+![PHPUnit](https://img.shields.io/badge/Tests-82%20Passed%20(842%20Assertions)-10B981?style=for-the-badge)
+![Transport Mode](https://img.shields.io/badge/Mode-Ocean%20Freight%20Only-1D4ED8?style=for-the-badge)
+
+🌐 **Live Production Demo:** [https://saniatrace-production.up.railway.app](https://saniatrace-production.up.railway.app)
 
 ---
 
 ## 1. Executive Summary & Problem Statement
 
 Global ocean freight supply chains are plagued by fragmented communication, opaque milestone tracking, unstandardized ETA calculation, and lack of real-time environmental context. Consignees and logistics operators routinely suffer from:
-1. **Unpredictable Delays:** Congestion at major transshipment hubs (e.g., Singapore, Rotterdam) and strict destination customs holds frequently delay vessels without deterministic impact calculations.
+1. **Unpredictable Delays:** Congestion at major transshipment seaports (e.g., Singapore, Rotterdam) and strict destination customs holds frequently delay vessels without deterministic impact calculations.
 2. **Data Isolation & Security Risks:** Weak role-based access control (RBAC) often leads to unauthorized access between competing customers or dangerous manual database overwrites.
 3. **Auditability & Integrity Gaps:** Milestone updates frequently suffer from retroactive timestamp tampering, and critical terminal state changes are executed without an immutable audit trail.
 
-### The Solution: SaniaTrace
-**SaniaTrace** is an enterprise-grade international logistics and shipment visibility platform engineered with a strict layered architecture in Laravel 12. It provides end-to-end consignment tracking, deterministic delay and ETA classification engines, interactive geographical mapping with live marine weather telemetry, role-aware analytics dashboards, and an automated Laravel Sanctum REST API.
+### The Solution: SaniaTrace (Ocean Freight Edition)
+**SaniaTrace** is an enterprise-grade international **Ocean Freight (Sea Vessel Cargo)** visibility and shipment tracking platform engineered with a strict layered architecture in Laravel 12. Previously supporting multimodal air/land/sea freight, the platform has been refactored to focus exclusively on **maritime container shipping** across **International (`Southeast Asia -> Europe`)** and **Domestic Nusantara (`Indonesia`)** sea corridors — delivering end-to-end vessel tracking, deterministic delay and ETA classification engines, interactive marine mapping with cached Open-Meteo weather telemetry, a Dark Smoked Liquid Glass authentication portal, role-aware analytics dashboards, and a Laravel Sanctum REST API.
 
 ---
 
@@ -44,8 +47,8 @@ CARGOTRACE_PRIMARY_KPI="On-Time Delivery Rate"
 - **Deterministic ETA & Delay Engine:** Automatically calculates variance between `expected_arrival` and `estimated_arrival`, categorizing severity (`LOW` 0–6h, `MEDIUM` >6–24h, `HIGH` >24h) and evaluating platform tolerance thresholds.
 - **Exception Lifecycle Management:** Formal incident reporting (`OPEN -> INVESTIGATING -> RESOLVED`) with resolution tracking, customer notifications, and automated milestone logging.
 - **Interactive Geospatial Visualization:** High-performance Leaflet.js interactive maps for individual shipments and global fleet overview with OpenStreetMap ocean styling and coordinate bounding.
-- **External API Integrations:** Zero-failure client adapters for Open-Meteo Geocoding (resolving ports to coordinates) and Open-Meteo Live Marine Weather (air temperature, wind speed, weather conditions).
-- **Executive Analytics & Operational Reports:** Chart.js doughnut and bar charts for consignment metrics, SLA compliance reporting, and streaming UTF-8 BOM CSV exports.
+- **External API Integrations:** Fault-tolerant client adapters (`2s` timeout + 15-minute response cache) for Open-Meteo Geocoding (resolving seaports to coordinates) and Open-Meteo Live Marine Weather (air temperature, wind speed, weather conditions).
+- **Executive Analytics & Operational Reports:** SQL-aggregated & cached Deep Indigo-Navy Glass dashboard metrics (Ocean Freight Total, International Export/Import, Domestic Nusantara corridors), Chart.js doughnut/bar charts, SLA compliance reporting, and streaming UTF-8 BOM CSV exports.
 - **Headless REST API:** Complete Laravel Sanctum token-authenticated RESTful API with automated Postman Collection v2.1.
 
 ---
@@ -62,7 +65,7 @@ CARGOTRACE_PRIMARY_KPI="On-Time Delivery Rate"
 | **External Geocoding API** | Open-Meteo Geocoding API |
 | **Database & ORM** | MySQL 8.0 with Eloquent ORM |
 | **Build & Asset Bundler** | Vite 7.3 |
-| **Testing & Quality** | PHPUnit 11 (78 Feature & Unit Tests, 787 Assertions) |
+| **Testing & Quality** | PHPUnit 11 (82 Feature & Unit Tests, 842 Assertions) |
 
 ---
 
@@ -120,8 +123,8 @@ Detailed architectural blueprints and sequence flowcharts are available in [`doc
 
 1. **Clone the repository and enter directory:**
    ```bash
-   git clone https://github.com/your-username/cargotrace.git
-   cd cargotrace
+   git clone https://github.com/saniaa28/saniatrace.git
+   cd saniatrace
    ```
 
 2. **Install PHP dependencies:**
@@ -155,7 +158,7 @@ Detailed architectural blueprints and sequence flowcharts are available in [`doc
    ```bash
    php artisan migrate:fresh --seed
    ```
-   *This populates the 9-table schema with realistic carriers (Maersk, MSC, CMA CGM, Hapag-Lloyd, Evergreen), international sea hubs (Jakarta, Singapore, Rotterdam, Hamburg, Antwerp), 6 intercontinental consignments, chronological tracking milestones, and operational exceptions.*
+   *This populates the 9-table schema with global maritime shipping lines (Maersk Line, MSC, CMA CGM, Evergreen Marine, Hapag-Lloyd, ONE, etc.), international & Nusantara sea ports plus bonded port warehouses (`IDJKT`, `SGSIN`, `NLRTM`, `DEHAM`, `BEANR`, `IDSRG`, etc.), **22 ocean vessel consignments**, chronological voyage milestones, and operational exceptions.*
 
 7. **Compile Frontend Assets:**
    ```bash
@@ -215,8 +218,8 @@ php artisan test
    PASS  Tests\Feature\PhaseTwoServiceAndPoliciesTest (6)
    PASS  Tests\Feature\ProfileTest (5)
 
-  Tests:    78 passed (787 assertions)
-  Duration: ~7.5 seconds
+  Tests:    82 passed (842 assertions)
+  Duration: ~8 seconds
 ```
 
 ---
@@ -238,12 +241,14 @@ SaniaTrace provides a complete Sanctum token-authenticated REST API. A ready-to-
 
 | Interface | Description | Preview |
 |---|---|---|
-| **Public Landing Page** | Public portal with instant tracking lookup and enterprise value proposition. | ![Landing Page](docs/screenshots/01_landing_page.png) |
-| **Public Tracking Result** | Real-time milestone stepper, transit checkpoints, and carrier details without leaking customer privacy. | ![Public Tracking](docs/screenshots/02_public_tracking.png) |
-| **Operations Analytics Dashboard** | Real-time operational KPI cards, Chart.js status distribution, and monthly trend visualization. | ![Dashboard](docs/screenshots/04_dashboard.png) |
-| **Shipment Show & Leaflet Map** | High-performance interactive geospatial routing, live Open-Meteo weather telemetry, and chronological audit timeline. | ![Shipment Show](docs/screenshots/06_shipment_detail.png) |
-| **Global Fleet Ocean Map** | Multi-vessel visibility across international trade corridors with status-based filtering. | ![Global Fleet Map](docs/screenshots/07_global_fleet_map.png) |
-| **Operational & SLA Reports** | Consignment exception breakdown, delivery performance rates, and streaming CSV export. | ![Reports](docs/screenshots/08_reports.png) |
+| **Public Landing Page** | Global Maritime Vessel Visibility portal with instant live container tracking lookup. | ![Landing Page](docs/screenshots/01_landing_page.png) |
+| **Public Tracking Result** | Real-time voyage milestone stepper, transshipment checkpoints, and ocean carrier details without leaking customer privacy. | ![Public Tracking](docs/screenshots/02_public_tracking.png) |
+| **Dark Smoked Liquid Glass Login** | Interactive 3D tilt chamfered glass authentication card with parallel `800ms` feathered light-ripple transition. | ![Login Page](docs/screenshots/03_login_page.png) |
+| **Operations Analytics Dashboard** | Deep Indigo-Navy glass dashboard featuring Ocean Freight, International, and Nusantara corridor breakdowns plus Chart.js metrics. | ![Dashboard](docs/screenshots/04_dashboard.png) |
+| **Ocean Shipments Portal** | Filterable active container vessel manifests across maritime corridors and shipping lines. | ![Shipments Index](docs/screenshots/05_shipments_index.png) |
+| **Shipment Show & Leaflet Map** | Interactive geospatial sea-route plotting, cached Open-Meteo marine weather telemetry, and chronological audit timeline. | ![Shipment Show](docs/screenshots/06_shipment_detail.png) |
+| **Global Ocean Fleet Map** | Multi-vessel visibility across all 22 seeded international and Nusantara maritime routes with live filtering. | ![Global Fleet Map](docs/screenshots/07_global_fleet_map.png) |
+| **Operational & SLA Reports** | Carrier reliability benchmarks, exception breakdown, and streaming UTF-8 BOM CSV export. | ![Reports](docs/screenshots/08_reports.png) |
 
 ---
 

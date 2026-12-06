@@ -11,7 +11,7 @@ class InternalLookupController extends Controller
     public function __construct(protected GeocodingService $geocodingService) {}
 
     /**
-     * Geocode a port/city name for form coordinate autocompletion.
+     * Geocode a maritime port or bonded warehouse location for form coordinate autocompletion.
      */
     public function geocode(Request $request): JsonResponse
     {

@@ -217,7 +217,7 @@
             {
                 id: 'carriers',
                 menuIndex: 5,
-                menuTitle: 'Carriers (Perusahaan Pengangkut / Maskapai)',
+                menuTitle: 'Carriers (Perusahaan Pelayaran)',
                 duration: 13,
                 subtitle: "Menu 6: Perusahaan Pengangkut. Mengelola data rekanan resmi perusahaan pelayaran kapal laut (Maersk, Samudera, MSC, Evergreen, Hapag-Lloyd) beserta status operasionalnya.",
                 narration: "Menu keenam adalah Data Perusahaan Pengangkut. Administrator mengelola mitra resmi pelayaran kapal laut seperti Maersk Line, Samudera Shipping, dan Hapag-Lloyd.",
