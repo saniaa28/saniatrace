@@ -237,290 +237,420 @@
 }
 
 /* ==========================================================================
-   SaniaTrace Exact Glassy Auth (Rounded SVG Chamfers + 2 Triangles + Ribbons)
+   SaniaTrace Glassy Login & Register V3 (Exact App Palette + Morph & Shards)
+   Tokens:
+     Canvas: #0A0B2B -> #070A25 | Navy Gradient: #23306E -> #151C4B
+     Panel Glass: #3C4885 | Dark Input: #14233A / #151E38
+     Royal Blue: #2563EB -> #387FF5 / #3B82F6 | Accent: #4E8AFF | Border: #93AFED
    ========================================================================== */
 
-.sania-auth-canvas {
-    background-color: #091022;
+.st-v3-canvas {
+    background-color: #070A25;
     background-image:
-        radial-gradient(840px circle at 50% 42%, rgba(30, 58, 138, 0.34), transparent 62%),
-        radial-gradient(560px circle at 82% 82%, rgba(37, 99, 235, 0.20), transparent 58%),
-        linear-gradient(155deg, #091022 0%, #0F172A 50%, #162042 100%);
+        radial-gradient(ellipse at 30% 20%, rgba(35, 48, 110, 0.72) 0%, rgba(10, 11, 43, 0.94) 55%, #070A25 100%),
+        linear-gradient(160deg, #0A0B2B 0%, #070A25 100%);
     background-attachment: fixed;
 }
 
-/* 1. Glossy 3D Curved Background Ribbons (Navy / Royal Blue) */
-.st-ribbon-layer {
+/* Dark metallic/carbon diagonal micro-weave + curved glowing navy-blue ribbons */
+.st-v3-carbon-texture {
+    background-image:
+        repeating-linear-gradient(
+            135deg,
+            rgba(35, 48, 110, 0.10) 0px,
+            rgba(35, 48, 110, 0.10) 2px,
+            rgba(7, 10, 37, 0.25) 2px,
+            rgba(7, 10, 37, 0.25) 7px
+        );
+    opacity: 0.42;
+}
+
+.st-v3-vignette {
+    background: radial-gradient(ellipse at 50% 48%, transparent 42%, rgba(7, 10, 37, 0.76) 100%);
+}
+
+.st-v3-ribbon-layer {
     position: fixed;
     inset: 0;
     pointer-events: none;
     overflow: hidden;
     z-index: 0;
-    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
 }
 
-.st-ribbon-layer.is-ribbon-focused {
-    transform: translate3d(0, -12px, 0) scale(1.03);
-    filter: brightness(1.20) saturate(1.16);
+.st-v3-ribbon-layer.is-focused {
+    transform: translate3d(0, -6px, 0) scale(1.015);
+    filter: brightness(1.12);
 }
 
-.st-ribbon-layer.is-ribbon-typing {
-    filter: brightness(1.30) saturate(1.24);
-}
-
-.st-ribbon-svg {
-    position: absolute;
-    inset: -14%;
-    width: 128%;
-    height: 128%;
-}
-
-.st-ribbon-soft {
-    filter: blur(26px);
-    opacity: 0.85;
-}
-
-.st-ribbon-gloss {
-    filter: blur(6px);
-    opacity: 0.55;
-}
-
-.st-ribbon-wave-a {
-    animation: stWaveRibbonA 18s ease-in-out infinite alternate;
+.st-v3-ribbon-drift-a {
+    animation: stV3DriftA 22s ease-in-out infinite alternate;
     transform-origin: center;
 }
 
-.st-ribbon-wave-b {
-    animation: stWaveRibbonB 21s ease-in-out infinite alternate;
+.st-v3-ribbon-drift-b {
+    animation: stV3DriftB 26s ease-in-out infinite alternate;
     transform-origin: center;
 }
 
-.st-ribbon-wave-c {
-    animation: stWaveRibbonC 24s ease-in-out infinite alternate;
-    transform-origin: center;
+@keyframes stV3DriftA {
+    0% { transform: translate3d(-14px, 8px, 0) scale(1); }
+    100% { transform: translate3d(16px, -10px, 0) scale(1.025); }
 }
 
-@keyframes stWaveRibbonA {
-    0% { transform: translate3d(-26px, 16px, 0) rotate(-1.5deg) scale(1); }
-    100% { transform: translate3d(30px, -20px, 0) rotate(2deg) scale(1.05); }
+@keyframes stV3DriftB {
+    0% { transform: translate3d(14px, -8px, 0) scale(1.01); }
+    100% { transform: translate3d(-16px, 12px, 0) scale(0.99); }
 }
 
-@keyframes stWaveRibbonB {
-    0% { transform: translate3d(24px, -18px, 0) rotate(1.5deg) scale(1.02); }
-    100% { transform: translate3d(-28px, 22px, 0) rotate(-2deg) scale(0.98); }
-}
-
-@keyframes stWaveRibbonC {
-    0% { transform: translate3d(-18px, -12px, 0) scale(0.99); }
-    100% { transform: translate3d(22px, 18px, 0) scale(1.04); }
-}
-
-/* 2. Exact Slow & Cinematic Auth Stage + 2 Cards + 2 Rounded Triangles CSS */
-.st-auth-stage {
-    position: relative;
-    width: 100%;
-    max-width: 460px;
-    min-height: 495px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Layer 1: Card Besar */
-.st-big-card {
-    position: relative;
-    width: 100%;
-    z-index: 10;
-    opacity: 1;
-    transform: scale(1);
-    filter: blur(0px);
-    transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-                filter 0.62s ease;
-}
-
-.st-big-card.is-hidden {
+/* Page fade-out on successful authentication */
+body.st-page-fadeout {
     opacity: 0;
-    transform: scale(0.95);
-    filter: blur(6px);
-    pointer-events: none;
+    transition: opacity 300ms ease;
 }
 
-.st-glass-body {
+/* Auth Card Stage & Wrapper */
+.st-v3-card-wrap {
+    position: relative;
+    width: min(92vw, 412px);
+    filter: drop-shadow(0 0 40px rgba(37, 99, 235, 0.18));
+    transition: filter 0.35s ease;
+}
+
+.st-v3-card-wrap.is-animating {
+    will-change: transform, opacity, filter;
+}
+
+/* Outer Chamfered 1px Border Shell + Inner Frosted Glass Body (Fixed 8-vertex polygon for 60fps morph) */
+.st-v3-card-border {
+    --cp-idle: polygon(
+        24px 0px,
+        calc(100% - 15px) 0px,
+        100% 15px,
+        100% calc(100% - 24px),
+        calc(100% - 24px) 100%,
+        15px 100%,
+        0px calc(100% - 15px),
+        0px 24px
+    );
+    --cp-oct: polygon(
+        48px 0px,
+        calc(100% - 20px) 0px,
+        100% 20px,
+        100% calc(100% - 48px),
+        calc(100% - 48px) 100%,
+        20px 100%,
+        0px calc(100% - 20px),
+        0px 48px
+    );
     position: relative;
     width: 100%;
-    padding: 36px 34px;
-    background: linear-gradient(155deg, rgba(22, 34, 68, 0.62) 0%, rgba(11, 18, 38, 0.74) 100%);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    box-shadow: inset 0 1px 0 rgba(147, 197, 253, 0.16);
+    padding: 1px;
+    background: linear-gradient(
+        135deg,
+        rgba(147, 175, 237, 0.44) 0%,
+        rgba(147, 175, 237, 0.24) 48%,
+        rgba(78, 138, 255, 0.14) 100%
+    );
+    clip-path: var(--cp-idle);
+    transition:
+        clip-path 0.30s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.st-card-border-svg {
-    position: absolute;
-    inset: 0;
+.st-v3-card-border.is-octagon {
+    clip-path: var(--cp-oct);
+}
+
+.st-v3-card-glass {
+    position: relative;
     width: 100%;
     height: 100%;
-    pointer-events: none;
-    z-index: 5;
-    overflow: visible;
+    padding: 28px 28px 24px;
+    background: linear-gradient(155deg, rgba(60, 72, 133, 0.36) 0%, rgba(35, 48, 110, 0.42) 52%, rgba(21, 28, 75, 0.50) 100%);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    clip-path: var(--cp-idle);
+    box-shadow: inset 0 1px 0 rgba(147, 175, 237, 0.22);
+    overflow: hidden;
+    transition: clip-path 0.30s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Layer 2: Card Shield Tengah + 2 Segitiga */
-.st-shield-wrap {
-    --tri-offset: 134px;
+.st-v3-card-border.is-octagon .st-v3-card-glass {
+    clip-path: var(--cp-oct);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .st-v3-card-glass {
+        background: rgba(12, 22, 38, 0.85);
+    }
+}
+
+/* Subtle slow interior blue sheen visible when card empties during morph */
+.st-v3-empty-sheen {
     position: absolute;
-    width: 390px;
-    height: 390px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    inset: -30%;
+    background: radial-gradient(circle at 42% 38%, rgba(37, 99, 235, 0.24) 0%, rgba(21, 28, 75, 0.14) 48%, transparent 74%);
+    opacity: 0;
     pointer-events: none;
+    transition: opacity 0.25s ease;
+    animation: stEmptySheenMove 4s ease-in-out infinite alternate;
+}
+
+.st-v3-card-border.is-octagon .st-v3-empty-sheen {
+    opacity: 1;
+}
+
+@keyframes stEmptySheenMove {
+    0% { transform: translate(-8%, -6%) rotate(0deg); }
+    100% { transform: translate(8%, 6%) rotate(12deg); }
+}
+
+/* Corner Shards (Idle Glass Tabs <-> Detach Into Solid Glowing Blue Shards -> Merge at Center) */
+.st-corner-shard {
+    position: absolute;
+    width: 46px;
+    height: 46px;
     z-index: 30;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.st-corner-shard.tl {
+    top: -11px;
+    left: -11px;
+}
+
+.st-corner-shard.br {
+    bottom: -11px;
+    right: -11px;
 }
 
 @media (max-width: 480px) {
-    .st-shield-wrap { width: 320px; height: 320px; --tri-offset: 108px; }
+    .st-corner-shard {
+        width: 38px;
+        height: 38px;
+    }
+    .st-corner-shard.tl { top: -8px; left: -8px; }
+    .st-corner-shard.br { bottom: -8px; right: -8px; }
 }
 
-.st-shield-card {
+.st-shard-glass,
+.st-shard-solid {
     position: absolute;
     inset: 0;
-    opacity: 0;
-    transform: scale(0.93);
-    transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-    filter: drop-shadow(0 0 34px rgba(37, 99, 235, 0.35));
+    transition: opacity 0.22s ease;
 }
 
-.st-shield-glass {
-    height: 100%;
-    padding: 0;
-    background: linear-gradient(145deg, rgba(26, 42, 84, 0.56) 0%, rgba(12, 20, 44, 0.68) 100%);
-    backdrop-filter: blur(26px);
-    -webkit-backdrop-filter: blur(26px);
-}
-
-/* 2 Segitiga Sudut — Durasi Slow 0.85s */
-.st-tri {
-    position: absolute;
-    width: 76px;
-    height: 76px;
-    opacity: 0;
-    z-index: 35;
-    filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.78));
-    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.52s ease,
-                filter 0.55s ease;
-}
-
-/* Posisi Awal/Terbuka: Menempel di Celah Pojok Kiri-Atas & Kanan-Bawah Shield */
-.st-tri-tl { transform: translate(calc(var(--tri-offset) * -1), calc(var(--tri-offset) * -1)) scale(0.94); }
-.st-tri-br { transform: translate(var(--tri-offset), var(--tri-offset)) scale(0.94); }
-
-/* Phase 1: Shield & 2 Segitiga Muncul di Pojok */
-.st-shield-wrap.phase-enter .st-shield-card { opacity: 1; transform: scale(1); }
-.st-shield-wrap.phase-enter .st-tri { opacity: 1; }
-
-/* Phase 2: Meluncur Slow Diagonal Menyatu di Tengah Membentuk Kotak Terbelah '/' */
-.st-shield-wrap.phase-merge .st-shield-card { opacity: 1; transform: scale(1); }
-.st-shield-wrap.phase-merge .st-tri-tl,
-.st-shield-wrap.phase-merge .st-tri-br {
+.st-shard-glass {
     opacity: 1;
-    transform: translate(0px, 0px) scale(1.02);
-    filter: drop-shadow(0 0 28px rgba(96, 165, 250, 0.95));
+    filter: drop-shadow(0 0 10px rgba(147, 175, 237, 0.24));
 }
 
-/* Phase 3: Meluncur Slow Kembali ke Pojok (Shield Tetap Terlihat Agar 2 Bingkai Card Bersilangan) */
-.st-shield-wrap.phase-split .st-shield-card { opacity: 1; transform: scale(1); }
-.st-shield-wrap.phase-split .st-tri-tl {
-    opacity: 0.92;
-    transform: translate(calc(var(--tri-offset) * -1), calc(var(--tri-offset) * -1)) scale(0.94);
-}
-.st-shield-wrap.phase-split .st-tri-br {
-    opacity: 0.92;
-    transform: translate(var(--tri-offset), var(--tri-offset)) scale(0.94);
+.st-corner-shard.br .st-shard-glass {
+    filter: drop-shadow(0 0 14px rgba(78, 138, 255, 0.36));
 }
 
-/* Phase 4: Shield & Segitiga Memudar Halus Setelah Membuka */
-.st-shield-wrap.phase-fadeout .st-shield-card { opacity: 0; transform: scale(0.96); }
-.st-shield-wrap.phase-fadeout .st-tri-tl {
+.st-shard-solid {
     opacity: 0;
-    transform: translate(calc(var(--tri-offset) * -1), calc(var(--tri-offset) * -1)) scale(0.88);
-}
-.st-shield-wrap.phase-fadeout .st-tri-br {
-    opacity: 0;
-    transform: translate(var(--tri-offset), var(--tri-offset)) scale(0.88);
+    filter: drop-shadow(0 0 16px rgba(37, 99, 235, 0.72));
 }
 
-/* Input Glass Styling & Focus Glow */
-.st-input-wrap {
+.st-corner-shard.is-solid .st-shard-glass {
+    opacity: 0;
+}
+
+.st-corner-shard.is-solid .st-shard-solid {
+    opacity: 1;
+}
+
+/* Center Merged Square Loader Icon + Concentric Pulse Rings */
+.st-loader-hub {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 35;
+}
+
+.st-merged-square {
     position: relative;
-    transition: transform 0.25s ease;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    opacity: 0;
+    transform: scale(0.85);
+    filter: drop-shadow(0 0 24px rgba(78, 138, 255, 0.90));
 }
 
-.st-input-wrap:focus-within {
-    transform: translateY(-1px);
+.st-pulse-ring {
+    position: absolute;
+    border-radius: 9999px;
+    border: 2px solid rgba(147, 175, 237, 0.92);
+    box-shadow: 0 0 26px rgba(56, 127, 245, 0.72), inset 0 0 18px rgba(147, 175, 237, 0.34);
+    opacity: 0;
+    transform: scale(0.75);
 }
 
-.st-input-wrap input[type="email"],
-.st-input-wrap input[type="password"],
-.st-input-wrap input[type="text"],
-.st-glass-body input[type="email"],
-.st-glass-body input[type="password"],
-.st-glass-body input[type="text"] {
-    background-color: rgba(11, 18, 38, 0.72) !important;
-    border: 1px solid rgba(59, 130, 246, 0.34) !important;
-    color: #FFFFFF !important;
-    border-radius: 0.75rem;
-    caret-color: #60A5FA;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+.st-pulse-ring-inner {
+    width: 74px;
+    height: 74px;
 }
 
-.st-glass-body input::placeholder {
-    color: rgba(148, 163, 184, 0.72) !important;
+.st-pulse-ring-outer {
+    width: 126px;
+    height: 126px;
+    border-color: rgba(78, 138, 255, 0.80);
+    filter: blur(0.4px);
 }
 
-.st-input-wrap:focus-within input,
-.st-glass-body input:focus {
-    border-color: #3B82F6 !important;
-    background-color: rgba(15, 26, 54, 0.92) !important;
-    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22), 0 0 22px rgba(37, 99, 235, 0.35) !important;
+.st-loader-mist {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(78, 138, 255, 0.42) 0%, rgba(37, 99, 235, 0.18) 52%, transparent 74%);
+    filter: blur(18px);
+    opacity: 0;
+    transform: scale(0.6);
 }
 
-.st-input-icon {
-    transition: color 0.22s ease, transform 0.22s ease;
+/* Form Content & Interactive Input Focus / Shine / Validation Shake */
+.st-form-content {
+    position: relative;
+    z-index: 10;
 }
 
-.st-input-wrap:focus-within .st-input-icon {
-    color: #60A5FA;
-    transform: scale(1.12);
+.st-v3-field-group {
+    position: relative;
 }
 
-.st-glass-body input:-webkit-autofill,
-.st-glass-body input:-webkit-autofill:hover,
-.st-glass-body input:-webkit-autofill:focus,
-.st-glass-body input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px #0d1630 inset !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    border: 1px solid rgba(59, 130, 246, 0.48) !important;
+.st-v3-input-box {
+    position: relative;
+    height: 44px;
+    border-radius: 11px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+    transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+
+/* Once-per-focus left-to-right border shine sweep */
+.st-v3-input-box::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -110%;
+    width: 90%;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, rgba(147, 175, 237, 0.95), rgba(78, 138, 255, 0.95), transparent);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.st-v3-input-box.is-shine::after {
+    animation: stBorderShineOnce 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stBorderShineOnce {
+    0% { left: -90%; opacity: 0.9; }
+    100% { left: 110%; opacity: 0; }
+}
+
+.st-v3-input-box:focus-within {
+    border-color: rgba(78, 138, 255, 0.80);
+    background-color: rgba(20, 35, 58, 0.65);
+    box-shadow: 0 0 0 3px rgba(78, 138, 255, 0.18), 0 0 24px rgba(37, 99, 235, 0.25);
+}
+
+.st-v3-input-box.has-error {
+    border-color: rgba(239, 68, 68, 0.72) !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18) !important;
+}
+
+@keyframes stInputShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(4px); }
+}
+
+.st-v3-input-box.is-shaking {
+    animation: stInputShake 300ms ease-in-out;
+}
+
+.st-v3-input-icon {
+    color: rgba(174, 184, 215, 0.72);
+    transition: color 200ms ease;
+}
+
+.st-v3-input-box:focus-within .st-v3-input-icon {
+    color: #4E8AFF;
+}
+
+.st-v3-input {
+    width: 100%;
+    height: 100%;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #EEEFF2 !important;
+    caret-color: #4E8AFF;
+    font-size: 0.875rem;
+}
+
+.st-v3-input::placeholder {
+    color: rgba(174, 184, 215, 0.42) !important;
+}
+
+.st-v3-input:-webkit-autofill,
+.st-v3-input:-webkit-autofill:hover,
+.st-v3-input:-webkit-autofill:focus,
+.st-v3-input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #14233A inset !important;
+    -webkit-text-fill-color: #EEEFF2 !important;
     transition: background-color 9999s ease-in-out 0s;
 }
 
-.st-glass-body input[type="checkbox"] {
-    background-color: rgba(15, 23, 42, 0.78) !important;
-    border-color: rgba(59, 130, 246, 0.45) !important;
+/* Primary Royal Blue Button with outer glow & diagonal hover shine sweep */
+.st-v3-btn-primary {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, #387FF5 0%, #2563EB 100%);
+    box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
 }
 
-.st-glass-body label,
-.st-glass-body .text-slate-600 {
-    color: #CBD5E1 !important;
+.st-v3-btn-primary::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+    transform: skewX(-22deg);
+    transition: left 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
 }
 
-.st-glass-body .text-slate-500 {
-    color: #94A3B8 !important;
+.st-v3-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 30px -4px rgba(37, 99, 235, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
-.st-glass-body a.text-royal {
-    color: #3B82F6 !important;
+.st-v3-btn-primary:hover::before {
+    left: 130%;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+    .st-v3-ribbon-drift-a,
+    .st-v3-ribbon-drift-b,
+    .st-v3-empty-sheen {
+        animation: none !important;
+    }
 }
