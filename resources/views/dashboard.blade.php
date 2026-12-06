@@ -23,10 +23,10 @@
 
     <div class="space-y-6">
 
-        <!-- Top Metric KPI Cards (V20 Frosted Periwinkle Glass + Mini Sparkline Waves) -->
+        <!-- Top Metric KPI Cards (V20 Frosted Periwinkle Glass + Mini Sparkline Waves, Clickable) -->
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
             <!-- Total Shipments -->
-            <div class="bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+            <a href="{{ route('shipments.index') }}" class="block cursor-pointer bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 overflow-hidden">
                 <div class="flex items-center justify-between gap-1">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Total Volume</span>
                     <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-indigo-500/15 text-indigo-800">Fleet</span>
@@ -35,13 +35,13 @@
                     <span class="text-2xl font-extrabold font-mono text-midnight tabular-nums">{{ $totalShipments }}</span>
                     <span class="text-[10px] text-slate-600 font-medium">Vessels</span>
                 </div>
-                <svg class="w-full h-5 mt-2 -mb-1 text-indigo-600/35" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
+                <svg class="w-full h-5 mt-2 -mb-1 text-indigo-600/35 pointer-events-none" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
                     <path d="M0 18 Q 18 8, 36 14 T 72 10 T 108 6 L 120 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-            </div>
+            </a>
 
             <!-- In Transit -->
-            <div class="bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+            <a href="{{ route('shipments.index', ['status' => 'IN_TRANSIT']) }}" class="block cursor-pointer bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 overflow-hidden">
                 <div class="flex items-center justify-between gap-1">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-royal">In Transit</span>
                     <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-blue-500/15 text-blue-800">At Sea</span>
@@ -50,13 +50,13 @@
                     <span class="text-2xl font-extrabold font-mono text-royal tabular-nums">{{ $inTransitCount }}</span>
                     <span class="text-[10px] text-slate-600 font-medium">Sailing</span>
                 </div>
-                <svg class="w-full h-5 mt-2 -mb-1 text-blue-600/40" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
+                <svg class="w-full h-5 mt-2 -mb-1 text-blue-600/40 pointer-events-none" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
                     <path d="M0 16 Q 22 20, 42 12 T 84 14 T 120 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-            </div>
+            </a>
 
             <!-- Delivered -->
-            <div class="bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+            <a href="{{ route('shipments.index', ['status' => 'DELIVERED']) }}" class="block cursor-pointer bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 overflow-hidden">
                 <div class="flex items-center justify-between gap-1">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Delivered</span>
                     <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/15 text-emerald-800">POD</span>
@@ -65,13 +65,13 @@
                     <span class="text-2xl font-extrabold font-mono text-emerald-700 tabular-nums">{{ $deliveredCount }}</span>
                     <span class="text-[10px] text-slate-600 font-medium">Arrived</span>
                 </div>
-                <svg class="w-full h-5 mt-2 -mb-1 text-emerald-600/45" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
+                <svg class="w-full h-5 mt-2 -mb-1 text-emerald-600/45 pointer-events-none" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
                     <path d="M0 20 Q 25 16, 48 11 T 90 9 T 120 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-            </div>
+            </a>
 
             <!-- Delayed Alerts -->
-            <div class="bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+            <a href="{{ route('shipments.index', ['delay_status' => 'delayed']) }}" class="block cursor-pointer bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 overflow-hidden">
                 <div class="flex items-center justify-between gap-1">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700">Delayed</span>
                     <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/20 text-amber-800 font-mono">{{ $delayRate }}%</span>
@@ -80,13 +80,13 @@
                     <span class="text-2xl font-extrabold font-mono text-amber-700 tabular-nums">{{ $delayedCount }}</span>
                     <span class="text-[10px] text-amber-800 font-medium">&gt;12h SLA</span>
                 </div>
-                <svg class="w-full h-5 mt-2 -mb-1 text-amber-600/45" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
+                <svg class="w-full h-5 mt-2 -mb-1 text-amber-600/45 pointer-events-none" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
                     <path d="M0 10 Q 24 18, 48 9 T 92 15 T 120 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-            </div>
+            </a>
 
             <!-- Open Exceptions -->
-            <div class="bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+            <a href="{{ route('shipments.index', ['exception' => 'open']) }}" class="block cursor-pointer bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 overflow-hidden">
                 <div class="flex items-center justify-between gap-1">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-red-700">Incidents</span>
                     <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-red-500/15 text-red-800">Holds</span>
@@ -95,13 +95,13 @@
                     <span class="text-2xl font-extrabold font-mono text-red-700 tabular-nums">{{ $openExceptionsCount }}</span>
                     <span class="text-[10px] text-red-700 font-medium">Open</span>
                 </div>
-                <svg class="w-full h-5 mt-2 -mb-1 text-red-600/40" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
+                <svg class="w-full h-5 mt-2 -mb-1 text-red-600/40 pointer-events-none" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
                     <path d="M0 14 Q 20 6, 46 16 T 88 10 T 120 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-            </div>
+            </a>
 
             <!-- Group Scenario Primary KPI -->
-            <div class="bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 transition-all duration-200 overflow-hidden">
+            <a href="{{ route('reports.index') }}" class="block cursor-pointer bg-white p-4 pb-2 rounded-2xl border border-slate-200 shadow-card hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 overflow-hidden">
                 <div class="flex items-center justify-between gap-1">
                     <span class="text-[10px] font-bold uppercase tracking-wider text-royal">On-Time SLA</span>
                     <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/15 text-emerald-800">Target 95%</span>
@@ -110,10 +110,10 @@
                     <span class="text-2xl font-extrabold font-mono text-midnight tabular-nums">{{ $onTimeRate }}%</span>
                     <span class="text-[10px] text-slate-600 font-medium">Rate</span>
                 </div>
-                <svg class="w-full h-5 mt-2 -mb-1 text-blue-600/45" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
+                <svg class="w-full h-5 mt-2 -mb-1 text-blue-600/45 pointer-events-none" viewBox="0 0 120 24" fill="none" preserveAspectRatio="none">
                     <path d="M0 17 Q 25 11, 52 13 T 92 7 T 120 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-            </div>
+            </a>
         </div>
 
         <!-- Scenario Information Banner (V20 Deep Sapphire Dark Glass) -->

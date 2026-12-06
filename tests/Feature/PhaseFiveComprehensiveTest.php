@@ -409,4 +409,32 @@ class PhaseFiveComprehensiveTest extends TestCase
             ->postJson('/api/carriers', ['name' => 'Fake Carrier', 'code' => 'FAKE'])
             ->assertStatus(403);
     }
+
+    public function test_dashboard_kpi_cards_are_clickable_and_shipments_exception_filter_works(): void
+    {
+        $admin = User::where('email', 'admin@saniatrace.test')->firstOrFail();
+
+        $dashboard = $this->actingAs($admin)->get('/dashboard');
+        $dashboard->assertOk()
+            ->assertSee(route('shipments.index'), false)
+            ->assertSee(route('shipments.index', ['status' => 'IN_TRANSIT']), false)
+            ->assertSee(route('shipments.index', ['status' => 'DELIVERED']), false)
+            ->assertSee(route('shipments.index', ['delay_status' => 'delayed']), false)
+            ->assertSee(route('shipments.index', ['exception' => 'open']), false)
+            ->assertSee(route('reports.index'), false);
+
+        // Verify ?exception=open filters only shipments with OPEN or INVESTIGATING exceptions
+        $openExcResponse = $this->actingAs($admin)->get('/shipments?exception=open');
+        $openExcResponse->assertOk()
+            ->assertSee('CT-2026-0001')
+            ->assertSee('CT-2026-0002')
+            ->assertDontSee('CT-2026-0004')
+            ->assertDontSee('CT-2026-0005');
+
+        // Verify ?delay_status=delayed filters delayed shipments
+        $delayedResponse = $this->actingAs($admin)->get('/shipments?delay_status=delayed');
+        $delayedResponse->assertOk()
+            ->assertSee('CT-2026-0001')
+            ->assertDontSee('CT-2026-0005');
+    }
 }

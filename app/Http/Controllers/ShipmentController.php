@@ -67,6 +67,11 @@ class ShipmentController extends Controller
             $query->where('is_delayed', false);
         }
 
+        // 5b. Active Exception / Incident Holds Filter
+        if ($request->input('exception') === 'open') {
+            $query->whereHas('exceptions', fn ($eq) => $eq->whereIn('status', ['OPEN', 'INVESTIGATING']));
+        }
+
         // 6. Date Range on Expected Departure
         if ($dateFrom = $request->input('date_from')) {
             $query->whereDate('expected_departure', '>=', $dateFrom);

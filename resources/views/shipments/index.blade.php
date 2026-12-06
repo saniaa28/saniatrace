@@ -177,7 +177,7 @@
                     </span>
 
                     <div class="flex items-center gap-2">
-                        @if (request()->hasAny(['search', 'status', 'carrier_id', 'delay_status', 'origin_location_id', 'destination_location_id', 'date_from', 'date_to', 'sort', 'corridor']))
+                        @if (request()->hasAny(['search', 'status', 'carrier_id', 'delay_status', 'exception', 'origin_location_id', 'destination_location_id', 'date_from', 'date_to', 'sort', 'corridor']))
                             <a href="{{ route('shipments.index') }}"
                                class="px-3 py-1.5 text-slate-500 hover:text-slate-800 border border-slate-300 rounded-lg font-semibold hover:bg-slate-50 transition">
                                 Clear Filters
