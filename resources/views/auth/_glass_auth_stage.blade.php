@@ -7,6 +7,9 @@
 <div id="stGlassStage" class="login-wrap" data-initial-mode="{{ $mode }}">
     <div id="stShockShakeWrap" class="st-shock-shake-wrap">
         <div id="stCard3D" class="login-tilt">
+        <!-- Outer Elevation Shadow Layer -->
+        <div class="shape-shadow" aria-hidden="true"></div>
+
         <!-- Layer A: Static 1px Glass Rim Base -->
         <div id="stRimBase" class="rim-base" aria-hidden="true"></div>
 
@@ -15,7 +18,7 @@
             <div id="stRimLight" class="rim-light"></div>
         </div>
 
-        <!-- Continuous 360° Running SVG Path Beam (Lapis 1 Core + Lapis 2 feGaussianBlur stdDeviation="5" Aura) -->
+        <!-- Continuous 360° Running SVG Path Beam (2 Pure Strokes Without feGaussianBlur = Zero ANGLE Readback) -->
         <svg id="mainCardSvg" class="st-card-outline-svg" fill="none" aria-hidden="true">
             <defs>
                 <linearGradient id="stOrbitBeamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -25,15 +28,12 @@
                     <stop offset="94%" stop-color="#E7F7FF" stop-opacity="1"/>
                     <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.35"/>
                 </linearGradient>
-                <filter id="stOrbitAuraBlur" x="-25%" y="-25%" width="150%" height="150%">
-                    <feGaussianBlur stdDeviation="5" />
-                </filter>
             </defs>
-            <path id="mainBeamGlow" class="st-beam-orbit-glow" pathLength="100" stroke="#60A5FA" stroke-width="4.5" stroke-opacity="0.75" stroke-linecap="round" filter="url(#stOrbitAuraBlur)"/>
-            <path id="mainBeamCore" class="st-beam-orbit-core" pathLength="100" stroke="url(#stOrbitBeamGrad)" stroke-width="1.8" stroke-linecap="round"/>
+            <path id="mainBeamGlow" class="st-beam-orbit-glow" pathLength="100" stroke="#60A5FA" stroke-width="6" stroke-opacity="0.28" stroke-linecap="round"/>
+            <path id="mainBeamCore" class="st-beam-orbit-core" pathLength="100" stroke="url(#stOrbitBeamGrad)" stroke-width="1.8" stroke-opacity="1" stroke-linecap="round"/>
         </svg>
 
-        <!-- iOS Frosted Dark Glass Surface (Subpixel 28px Creamy Blurred Refraction + iPhone Specular Rim) -->
+        <!-- 100% iPhone Liquid Glass Surface (Optical Clarity blur(26px) saturate(210%) brightness(1.12) + Dynamic Specular Sheen) -->
         <div id="stGlassPanel" class="shape-glass" aria-hidden="true">
             <div class="glass-refract-layer">
                 <div class="glass-refract-stage" data-refract-stage="card">
@@ -43,6 +43,7 @@
                 </div>
             </div>
             <div class="glass-tint-surface"></div>
+            <div class="glass-tilt-sheen"></div>
         </div>
         <div id="stGlassNoise" class="glass-noise" aria-hidden="true"></div>
 
@@ -716,6 +717,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 stage.style.setProperty('--ry', `${ryStr}deg`);
                 stage.style.setProperty('--tx', `${txStr}px`);
                 stage.style.setProperty('--ty', `${tyStr}px`);
+                stage.style.setProperty('--sheen-x', `${(50 - cy * 3.2).toFixed(2)}%`);
+                stage.style.setProperty('--sheen-y', `${(50 + cx * 3.2).toFixed(2)}%`);
                 stage.style.setProperty('--parallax-x', `${(cy * -0.42).toFixed(2)}px`);
                 stage.style.setProperty('--parallax-y', `${(cx * 0.42).toFixed(2)}px`);
             }

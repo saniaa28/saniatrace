@@ -246,24 +246,83 @@
 }
 
 .st-login-canvas {
-    background-color: #030712;
+    background-color: #020612;
     background-image:
-        radial-gradient(ellipse at 50% 48%, rgba(15, 36, 77, 0.24) 0%, rgba(7, 16, 34, 0.90) 54%, #030712 100%),
-        linear-gradient(155deg, #030712 0%, #050C1B 50%, #071022 100%);
+        radial-gradient(ellipse at 50% 45%, rgba(16, 42, 102, 0.28) 0%, rgba(6, 17, 43, 0.92) 55%, #020612 100%),
+        linear-gradient(155deg, #020612 0%, #040B20 50%, #06112B 100%);
     background-attachment: fixed;
 }
 
 .st-login-vignette {
-    background: radial-gradient(ellipse at 50% 48%, transparent 32%, rgba(3, 7, 18, 0.92) 100%);
+    background: radial-gradient(ellipse at 50% 48%, transparent 32%, rgba(2, 6, 18, 0.88) 100%);
 }
 
-/* Curved Glossy Ribbons Behind Card */
+/* Isolated GPU Background Layer (Prevents ANGLE D3D11 Readback Flicker) */
 .st-ribbon-backdrop {
     position: fixed;
     inset: 0;
     pointer-events: none;
     overflow: hidden;
+    transform: translate3d(0, 0, 0);
+    contain: strict;
     z-index: 0;
+}
+
+/* Ambient Luminous Aurora Orbs (Upper-Left & Center-Right Behind Card) */
+.st-aurora-orbs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.st-orb {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+}
+
+.st-orb--tl {
+    width: 760px;
+    height: 760px;
+    top: -12%;
+    left: 12%;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(56, 189, 248, 0.18) 0%,
+        rgba(37, 99, 235, 0.16) 28%,
+        rgba(29, 78, 216, 0.08) 50%,
+        transparent 68%
+    );
+    animation: stRibbonDrift1 22s ease-in-out infinite alternate;
+}
+
+.st-orb--cr {
+    width: 820px;
+    height: 820px;
+    top: 10%;
+    right: 6%;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(59, 130, 246, 0.18) 0%,
+        rgba(37, 99, 235, 0.13) 32%,
+        rgba(29, 78, 216, 0.05) 54%,
+        transparent 70%
+    );
+    animation: stRibbonDrift2 26s ease-in-out infinite alternate;
+}
+
+.st-orb--bl {
+    width: 680px;
+    height: 680px;
+    bottom: -16%;
+    left: 6%;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgba(37, 99, 235, 0.14) 0%,
+        rgba(29, 78, 216, 0.07) 42%,
+        transparent 68%
+    );
+    animation: stRibbonDrift3 30s ease-in-out infinite alternate;
 }
 
 .st-ribbons-viewport {
@@ -318,6 +377,8 @@
     --ry: 0deg;
     --tx: 0px;
     --ty: 0px;
+    --sheen-x: 50%;
+    --sheen-y: 50%;
     --parallax-x: 0px;
     --parallax-y: 0px;
     position: relative;
@@ -345,13 +406,14 @@
     100% { transform: translate(0, 0) scale(1); }
 }
 
-/* 3D Tilt Wrapper: GPU-locked (backface-visibility: hidden), NO CSS transition on transform */
+/* 3D Tilt Wrapper: ONLY element using will-change: transform, GPU-locked */
 .login-tilt {
     position: relative;
     overflow: visible;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     transform: translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg);
+    will-change: transform;
 }
 
 /* Static 1px Glass Rim Base (z-index: 3, Hollow chamfer ring) */
@@ -392,7 +454,7 @@
     );
 }
 
-/* Continuous 360° Running SVG Path Beam (z-index: 4 Above Glass & Spotlight) */
+/* Continuous 360° Running SVG Path Beam (2 pure strokes WITHOUT feGaussianBlur, CSS drop-shadow GPU glow) */
 .st-card-outline-svg {
     position: absolute;
     inset: 0;
@@ -401,6 +463,7 @@
     pointer-events: none;
     z-index: 4;
     overflow: visible;
+    filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.85));
 }
 
 .st-beam-orbit-glow {
@@ -413,14 +476,25 @@
     animation: stPathOrbit 4.5s linear infinite;
 }
 
-/* iOS Frosted Dark Glass Surface (z-index: 1, clipped cleanly with clip-path, GPU-locked) */
+/* Ambient Outer Elevation + Soft Royal Blue Shadow Behind Liquid Glass Card */
+.shape-shadow {
+    position: absolute;
+    inset: 2px;
+    border-radius: 22px;
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(37, 99, 235, 0.14);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* iPhone Liquid Glass Surface (iOS 26 Optical Clarity + High Saturation + Dynamic Tilt Sheen) */
 .shape-glass {
     position: absolute;
     inset: 1px;
     overflow: hidden;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     z-index: 1;
 }
 
@@ -437,10 +511,10 @@
     left: 0;
     width: 100vw;
     height: 100vh;
-    background-color: #030712;
+    background-color: #020612;
     background-image:
-        radial-gradient(ellipse at 50% 48%, rgba(15, 36, 77, 0.24) 0%, rgba(7, 16, 34, 0.90) 54%, #030712 100%),
-        linear-gradient(155deg, #030712 0%, #050C1B 50%, #071022 100%);
+        radial-gradient(ellipse at 50% 45%, rgba(16, 42, 102, 0.28) 0%, rgba(6, 17, 43, 0.92) 55%, #020612 100%),
+        linear-gradient(155deg, #020612 0%, #040B20 50%, #06112B 100%);
     pointer-events: none;
 }
 
@@ -449,8 +523,8 @@
     inset: -12%;
     width: 124%;
     height: 124%;
-    filter: blur(26px) saturate(120%) brightness(0.88);
-    -webkit-filter: blur(26px) saturate(120%) brightness(0.88);
+    filter: blur(26px) saturate(115%) brightness(0.85);
+    -webkit-filter: blur(26px) saturate(115%) brightness(0.85);
 }
 
 .glass-tint-surface {
@@ -460,18 +534,34 @@
     -webkit-backface-visibility: hidden;
     background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.08) 0%,
-        rgba(12, 15, 24, 0.56) 35%,
-        rgba(6, 9, 16, 0.66) 75%,
-        rgba(255, 255, 255, 0.04) 100%
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.04) 26%,
+        rgba(8, 13, 26, 0.54) 60%,
+        rgba(147, 197, 253, 0.08) 100%
     );
-    backdrop-filter: blur(28px) saturate(180%) brightness(1.06);
-    -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.06);
+    backdrop-filter: blur(26px) saturate(210%) brightness(1.12);
+    -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.12);
     box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.28),
-        inset 1px 0 1px rgba(255, 255, 255, 0.12),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.06);
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+        inset 1.5px 0 1px rgba(255, 255, 255, 0.18),
+        inset 0 -1.5px 2px rgba(96, 165, 250, 0.25);
     pointer-events: none;
+}
+
+/* Dynamic Specular Tilt Sheen Shifting Smoothly With 3D Card Rotation */
+.glass-tilt-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.14) 50%,
+        transparent 70%
+    );
+    background-size: 220% 220%;
+    background-position: var(--sheen-x, 50%) var(--sheen-y, 50%);
+    pointer-events: none;
+    z-index: 2;
 }
 
 /* Ultra-Fine Frosted Matte Grain Layer (z-index: 1) */
@@ -759,6 +849,7 @@
     border-radius: 12px;
     background: rgba(10, 16, 30, 0.45);
     border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
     overflow: hidden;
     transition: border-color 240ms ease, box-shadow 240ms ease, background-color 240ms ease;
 }
