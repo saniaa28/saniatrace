@@ -605,7 +605,7 @@
     filter: blur(4px);
     transform: scale(0.97);
     pointer-events: none;
-    transition: opacity 110ms ease-out, filter 110ms ease-out, transform 110ms ease-out;
+    transition: opacity 150ms ease-out, filter 150ms ease-out, transform 150ms ease-out;
 }
 
 /* Bounding-Box Aligned Smoked-Glass Corner Triangles (z-index: 20, clip-path instead of mask-image, GPU-locked) */

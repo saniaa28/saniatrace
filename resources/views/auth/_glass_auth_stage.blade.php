@@ -884,6 +884,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (shockwave1) shockwave1.animate(ring1Keyframes, ring1Timing);
         if (shockwaveCore) shockwaveCore.animate(ring1Keyframes, ring1Timing);
         if (shockwave2) {
+            const ring2Delay = Math.round(shockwaveDuration * 0.14);
             shockwave2.animate(
                 [
                     { transform: 'translate(-50%, -50%) scale(0.7)', opacity: 0 },
@@ -891,7 +892,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     { transform: 'translate(-50%, -50%) scale(2.55)', opacity: 0.78, offset: 0.50 },
                     { transform: 'translate(-50%, -50%) scale(4.2)', opacity: 0 },
                 ],
-                { duration: shockwaveDuration, delay: Math.round(shockwaveDuration * 0.15), easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+                { duration: Math.max(260, shockwaveDuration - ring2Delay), delay: ring2Delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
             );
         }
 
@@ -1060,17 +1061,84 @@ document.addEventListener('DOMContentLoaded', () => {
         if (okBox) { okBox.textContent = ''; okBox.classList.add('hidden'); }
     }
 
-    function handleFormSubmit(e, form, modeKey) {
-        if (isBusy) {
-            e.preventDefault();
-            return;
+    async function recoverFromAuthError(deltas, modeKey, submitBtn, errors) {
+        if (deltas) {
+            shardTL.classList.remove('is-energized');
+            shardBR.classList.remove('is-energized');
+
+            const returnOpts = { duration: 240, easing: EASE, fill: 'forwards' };
+            const tlOut = shardTL.animate(
+                [
+                    { transform: `translate(${deltas.tlX}px, ${deltas.tlY}px) rotate(0deg) scale(1.375)` },
+                    { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
+                ],
+                returnOpts
+            );
+            const brOut = shardBR.animate(
+                [
+                    { transform: `translate(${deltas.brX}px, ${deltas.brY}px) rotate(0deg) scale(1.375)` },
+                    { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
+                ],
+                returnOpts
+            );
+
+            await wait(80);
+            formContent.classList.remove('is-leaving--fast');
+            await Promise.all([tlOut.finished.catch(() => {}), brOut.finished.catch(() => {})]);
+        } else {
+            formContent.classList.remove('is-leaving--fast');
         }
+
+        cancelTransitionAnimations();
+        unlockCardDimensions();
+        syncCardShapeGeometry();
+
+        if (submitBtn) submitBtn.disabled = false;
+        isBusy = false;
+
+        if (!errors || typeof errors !== 'object') return;
+
+        const fieldMap = modeKey === 'register'
+            ? { name: ['reg_name', 'stRegNameErr'], email: ['reg_email', 'stRegEmailErr'], password: ['reg_password', 'stRegPasswordErr'] }
+            : { email: ['email', 'stLoginEmailErr'], password: ['password', 'stLoginPasswordErr'] };
+
+        let focused = false;
+        Object.entries(errors).forEach(([field, messages]) => {
+            const msg = Array.isArray(messages) ? messages[0] : String(messages);
+            const mapped = fieldMap[field];
+            if (mapped) {
+                const inputEl = document.getElementById(mapped[0]);
+                const errEl = document.getElementById(mapped[1]);
+                if (inputEl) {
+                    shakeBox(inputEl);
+                    if (!focused) {
+                        inputEl.focus();
+                        focused = true;
+                    }
+                }
+                if (errEl && msg) {
+                    errEl.textContent = msg;
+                    errEl.classList.remove('hidden');
+                }
+            } else if (modeKey === 'login') {
+                const banner = document.getElementById('stLoginBannerErr');
+                if (banner && msg) {
+                    banner.textContent = msg;
+                    banner.classList.remove('hidden');
+                }
+            }
+        });
+    }
+
+    async function handleFormSubmit(e, form, modeKey) {
+        e.preventDefault();
+        if (isBusy) return;
+
         const panel = PANELS[modeKey];
         resetErrors(panel);
 
         const firstBad = Array.from(form.elements).find((el) => el.willValidate && !el.checkValidity());
         if (firstBad) {
-            e.preventDefault();
             shakeBox(firstBad);
             firstBad.focus();
             const map = {
@@ -1089,14 +1157,12 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // 0ms Instant Native Submit: DO NOT call e.preventDefault() on valid forms!
-        isBusy = true;
         const submitBtn = form.querySelector('button[type="submit"]');
-        queueMicrotask(() => {
-            if (submitBtn) submitBtn.disabled = true;
-        });
+        if (submitBtn) submitBtn.disabled = true;
+        isBusy = true;
 
         if (isReducedMotion) {
+            HTMLFormElement.prototype.submit.call(form);
             return;
         }
 
@@ -1106,31 +1172,108 @@ document.addEventListener('DOMContentLoaded', () => {
         tShiftY = 0;
         near = 0.25;
 
-        // Synchronous visual collision + shockwave runs parallel with 0ms POST navigation
-        cancelTransitionAnimations();
-        lockCardDimensions();
-        formContent.classList.add('is-leaving--fast');
+        // Forgot-password uses status flash redirect back to same view -> animate 800ms then submit once
+        if (modeKey === 'forgot') {
+            cancelTransitionAnimations();
+            lockCardDimensions();
+            formContent.classList.add('is-leaving--fast');
+            await wait(120);
+            const d = computeShardTravel();
+            shardTL.classList.add('is-energized');
+            shardBR.classList.add('is-energized');
+            const glideOpts = { duration: 260, easing: EASE, fill: 'forwards' };
+            const tlIn = shardTL.animate([{ transform: 'translate(0px, 0px) rotate(0deg) scale(1)' }, { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.375)` }], glideOpts);
+            const brIn = shardBR.animate([{ transform: 'translate(0px, 0px) rotate(0deg) scale(1)' }, { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.375)` }], glideOpts);
+            await Promise.all([tlIn.finished.catch(() => {}), brIn.finished.catch(() => {})]);
+            triggerCollisionImpact(d, 420);
+            await wait(420);
+            HTMLFormElement.prototype.submit.call(form);
+            return;
+        }
 
-        const d = computeShardTravel();
-        shardTL.classList.add('is-energized');
-        shardBR.classList.add('is-energized');
+        // Parallel Execution at 0ms: Process B (POST Login/Register fetch) + Process A (Exact 800ms Collision & Shockwave Animation)
+        const fetchPromise = fetch(form.action, {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+            },
+            body: new FormData(form),
+            credentials: 'same-origin',
+            redirect: 'follow',
+        }).then(async (res) => {
+            let data = null;
+            const ct = res.headers.get('content-type') || '';
+            if (ct.includes('application/json')) {
+                data = await res.json().catch(() => null);
+            }
+            return { ok: true, res, data };
+        }).catch((err) => ({ ok: false, err }));
 
-        const fastGlideOpts = { duration: 160, easing: EASE, fill: 'forwards' };
-        shardTL.animate(
-            [
-                { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
-                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.375)` },
-            ],
-            fastGlideOpts
-        );
-        shardBR.animate(
-            [
-                { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.375)` },
-            ],
-            fastGlideOpts
-        );
-        triggerCollisionImpact(d, 480);
+        let deltas = null;
+        const animPromise = (async () => {
+            cancelTransitionAnimations();
+            lockCardDimensions();
+            formContent.classList.add('is-leaving--fast');
+
+            // 0ms -> 120ms (fade completes smoothly over 0ms-150ms while card height remains locked)
+            await wait(120);
+
+            // 120ms -> 380ms (260ms glide): both corner shards turn bright Royal Blue & unify at card center
+            deltas = computeShardTravel();
+            shardTL.classList.add('is-energized');
+            shardBR.classList.add('is-energized');
+
+            const glideOpts = { duration: 260, easing: EASE, fill: 'forwards' };
+            const tlIn = shardTL.animate(
+                [
+                    { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
+                    { transform: `translate(${deltas.tlX}px, ${deltas.tlY}px) rotate(0deg) scale(1.375)` },
+                ],
+                glideOpts
+            );
+            const brIn = shardBR.animate(
+                [
+                    { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
+                    { transform: `translate(${deltas.brX}px, ${deltas.brY}px) rotate(0deg) scale(1.375)` },
+                ],
+                glideOpts
+            );
+
+            await Promise.all([tlIn.finished.catch(() => {}), brIn.finished.catch(() => {})]);
+
+            // 380ms: IMPACT! Fire shake + center pulse + 420ms Thick Shockwave Ring (380ms -> 800ms)
+            triggerCollisionImpact(deltas, 420);
+            await wait(420);
+        })();
+
+        const [, fetchResult] = await Promise.all([animPromise, fetchPromise]);
+
+        if (fetchResult.ok) {
+            const { res, data } = fetchResult;
+            const authUrls = ['/login', '/register', '/forgot-password'];
+            const onAuthUrl = res.url && authUrls.some((u) => res.url.includes(u));
+
+            if ((res.redirected && !onAuthUrl) || (res.ok && res.url && !onAuthUrl)) {
+                window.location.replace(res.url);
+                return;
+            }
+
+            if (res.status === 422 && data && data.errors) {
+                await recoverFromAuthError(deltas, modeKey, submitBtn, data.errors);
+                return;
+            }
+
+            if (onAuthUrl) {
+                await recoverFromAuthError(deltas, modeKey, submitBtn, {
+                    email: ['These credentials do not match our records.'],
+                });
+                return;
+            }
+        }
+
+        // Fallback (e.g. expired CSRF 419 or transient network anomaly): submit natively cleanly
+        HTMLFormElement.prototype.submit.call(form);
     }
 
     document.getElementById('stLoginForm')?.addEventListener('submit', (e) => {
