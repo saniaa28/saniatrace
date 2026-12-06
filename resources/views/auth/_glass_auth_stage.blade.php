@@ -4,43 +4,21 @@
         : 'login';
 @endphp
 
-<div id="stGlassStage" class="st-glass-stage" data-initial-mode="{{ $mode }}">
-    <div id="stCard3D" class="st-card-3d">
-        <!-- 2C Layer 2: Unclipped Aura Glass Glow Rotating 360° Around Perimeter -->
-        <div class="st-aura-glow-wrap" aria-hidden="true">
-            <div class="st-aura-glow-ring"></div>
+<div id="stGlassStage" class="login-wrap" data-initial-mode="{{ $mode }}">
+    <div id="stCard3D" class="login-tilt">
+        <!-- Unclipped Edge-Masked Rotating Glow Behind Card -->
+        <div class="shape-border-glow-host" aria-hidden="true">
+            <div class="shape-border-glow"></div>
         </div>
 
-        <!-- 2E: Two Glowing Glass Corner Shards (TL & BR) -->
-        <div id="stShardTL" class="st-corner-shard tl" aria-hidden="true">
-            <svg viewBox="0 0 44 44" class="w-full h-full" fill="none">
-                <defs>
-                    <linearGradient id="stShardBlueA" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#E7F7FF" stop-opacity="0.95"/>
-                        <stop offset="38%" stop-color="#60A5FA" stop-opacity="0.88"/>
-                        <stop offset="100%" stop-color="#2563EB" stop-opacity="0.92"/>
-                    </linearGradient>
-                </defs>
-                <path d="M12 2 L39 2 Q42 2 39 5 L5 39 Q2 42 2 39 L2 12 Q2 2 12 2 Z"
-                      fill="url(#stShardBlueA)" stroke="rgba(231, 247, 255, 0.72)" stroke-width="1.2"/>
-            </svg>
-        </div>
+        <!-- Layer Luar: Garis Tepi 1px Chamfer (80px TL/BR, 18px TR/BL) + Cahaya Berputar -->
+        <div class="shape-border" aria-hidden="true"></div>
+        <div class="shape-border-cursor" aria-hidden="true"></div>
 
-        <div id="stShardBR" class="st-corner-shard br" aria-hidden="true">
-            <svg viewBox="0 0 44 44" class="w-full h-full" fill="none">
-                <defs>
-                    <linearGradient id="stShardBlueB" x1="100%" y1="100%" x2="0%" y2="0%">
-                        <stop offset="0%" stop-color="#E7F7FF" stop-opacity="0.95"/>
-                        <stop offset="38%" stop-color="#60A5FA" stop-opacity="0.88"/>
-                        <stop offset="100%" stop-color="#2563EB" stop-opacity="0.92"/>
-                    </linearGradient>
-                </defs>
-                <path d="M32 42 L5 42 Q2 42 5 39 L39 5 Q42 2 42 5 L42 32 Q42 42 32 42 Z"
-                      fill="url(#stShardBlueB)" stroke="rgba(231, 247, 255, 0.72)" stroke-width="1.2"/>
-            </svg>
-        </div>
+        <!-- Layer Dalam: Kaca Frosted Inset 1px (Menampakkan Border 1px Termasuk Di Sisi Miring) -->
+        <div id="stGlassPanel" class="shape-glass" aria-hidden="true"></div>
 
-        <!-- Center Merged Box & Expanding Glowing Shockwave Rings -->
+        <!-- Center Merged Box & Expanding Glowing Shockwave Rings During Transition -->
         <div class="st-transition-hub" aria-hidden="true">
             <div id="stShockwaveRing" class="st-shockwave-ring"></div>
             <div id="stShockwaveRingSecondary" class="st-shockwave-ring"></div>
@@ -49,42 +27,181 @@
             </div>
         </div>
 
-        <!-- Main Dark Frosted Glass Card Surface -->
-        <div id="stGlassPanel" class="st-glass-panel p-7 sm:p-9">
-            <!-- 2B-1: Inner Glass Penetration Cursor Spotlight -->
-            <div class="st-cursor-penetration" aria-hidden="true"></div>
-            <!-- 2B-2: Specular Border Proximity Glow -->
-            <div class="st-border-cursor-specular" aria-hidden="true"></div>
+        <!-- Konten Form (Padding 44px 40px 36px agar judul aman dari potongan 80px) -->
+        <div id="stFormContent" class="login-content">
+            <div class="mb-5 text-center">
+                <a href="{{ route('home') }}" class="inline-block transition hover:opacity-90">
+                    <x-application-logo variant="full" theme="light" class="h-9 w-auto mx-auto" />
+                </a>
+            </div>
 
-            <div id="stFormContent" class="st-form-content">
-                <!-- SaniaTrace Header Logo Centered -->
-                <div class="mb-5 text-center">
-                    <a href="{{ route('home') }}" class="inline-block transition hover:opacity-90">
-                        <x-application-logo variant="full" theme="light" class="h-9 w-auto mx-auto" />
-                    </a>
+            {{-- ==================== PANEL 1: LOGIN ==================== --}}
+            <div id="stPanelLogin" class="@if ($mode !== 'login') hidden @endif">
+                <div class="mb-6">
+                    <h2 class="font-heading font-extrabold text-2xl text-[#F8FAFC] tracking-tight">
+                        Sign In to SaniaTrace
+                    </h2>
+                    <p class="text-xs text-[#94A3B8] mt-1">
+                        Access your shipments, operations board, or administration portal.
+                    </p>
                 </div>
 
-                {{-- ==================== PANEL 1: LOGIN ==================== --}}
-                <div id="stPanelLogin" class="@if ($mode !== 'login') hidden @endif">
-                    <div class="mb-6">
-                        <h2 class="font-heading font-extrabold text-2xl text-[#F8FAFC] tracking-tight">
-                            Sign In to SaniaTrace
-                        </h2>
-                        <p class="text-xs text-[#94A3B8] mt-1">
-                            Access your shipments, operations board, or administration portal.
+                <x-auth-session-status class="mb-4" :status="session('status')" />
+
+                <form id="stLoginForm" method="POST" action="{{ route('login') }}" class="space-y-4" novalidate>
+                    @csrf
+
+                    <div class="st-field-wrap">
+                        <label for="email" class="st-field-label block text-xs font-semibold mb-1.5">
+                            {{ __('Work Email Address') }}
+                        </label>
+                        <div class="st-input-box @if ($mode === 'login' && $errors->has('email')) has-error @endif">
+                            <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                </svg>
+                            </span>
+                            <input
+                                id="email"
+                                class="st-input-control pl-10 pr-3.5"
+                                type="email"
+                                name="email"
+                                value="{{ $mode === 'login' ? old('email') : '' }}"
+                                required
+                                autocomplete="username"
+                                placeholder="name@company.com"
+                            />
+                        </div>
+                        <p id="stLoginEmailErr" class="text-[11px] text-coral-red mt-1.5 @if ($mode !== 'login' || !$errors->has('email')) hidden @endif" aria-live="polite">
+                            @if ($mode === 'login') {{ $errors->first('email') }} @endif
                         </p>
                     </div>
 
-                    <x-auth-session-status class="mb-4" :status="session('status')" />
+                    <div class="st-field-wrap">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="password" class="st-field-label block text-xs font-semibold">
+                                {{ __('Password') }}
+                            </label>
+                            @if (Route::has('password.request'))
+                                <a class="text-xs text-[#60A5FA] hover:text-[#93C5FD] hover:underline font-medium transition"
+                                   href="{{ route('password.request') }}"
+                                   data-auth-switch="forgot">
+                                    Forgot password?
+                                </a>
+                            @endif
+                        </div>
 
-                    <form id="stLoginForm" method="POST" action="{{ route('login') }}" class="space-y-4" novalidate>
+                        <div class="st-input-box @if ($mode === 'login' && $errors->has('password')) has-error @endif">
+                            <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                            </span>
+                            <input
+                                id="password"
+                                class="st-input-control pl-10 pr-10"
+                                type="password"
+                                name="password"
+                                required
+                                autocomplete="current-password"
+                                placeholder="••••••••"
+                            />
+                            <button
+                                type="button"
+                                data-toggle-pwd="password"
+                                class="absolute inset-y-0 right-0 z-10 flex items-center pr-3 text-[#94A3B8] hover:text-[#F8FAFC] transition"
+                                aria-label="Toggle password visibility"
+                            >
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="stLoginPasswordErr" class="text-[11px] text-coral-red mt-1.5 @if ($mode !== 'login' || !$errors->has('password')) hidden @endif" aria-live="polite">
+                            @if ($mode === 'login') {{ $errors->first('password') }} @endif
+                        </p>
+                    </div>
+
+                    <div class="block pt-0.5">
+                        <label for="remember_me" class="inline-flex items-center cursor-pointer">
+                            <input id="remember_me" type="checkbox" class="rounded border-[#93C5FD]/35 bg-[#081229]/75 text-[#2563EB] shadow-sm focus:ring-[#3B82F6]" name="remember">
+                            <span class="ms-2 text-xs text-[#CBD5E1]">{{ __('Keep me signed in') }}</span>
+                        </label>
+                    </div>
+
+                    <div id="stLoginBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2.5 text-xs text-red-200" aria-live="polite"></div>
+
+                    <div class="pt-1">
+                        <button type="submit" class="st-royal-btn group w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs text-[#F8FAFC] uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/60">
+                            <span>{{ __('Sign In to Account') }}</span>
+                            <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14"/>
+                                <path d="m12 5 7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    @if (Route::has('register'))
+                        <p class="text-center text-xs text-[#94A3B8] pt-2">
+                            Don't have an account?
+                            <a href="{{ route('register') }}" data-auth-switch="register" class="text-[#60A5FA] hover:text-[#93C5FD] font-semibold hover:underline transition">
+                                Register as Customer
+                            </a>
+                        </p>
+                    @endif
+                </form>
+            </div>
+
+            {{-- ==================== PANEL 2: REGISTER ==================== --}}
+            @if (Route::has('register'))
+                <div id="stPanelRegister" class="@if ($mode !== 'register') hidden @endif">
+                    <div class="mb-5">
+                        <h2 class="font-heading font-extrabold text-2xl text-[#F8FAFC] tracking-tight">
+                            Create Customer Account
+                        </h2>
+                        <p class="text-xs text-[#94A3B8] mt-1">
+                            Register to manage and track your international cargo consignments.
+                        </p>
+                    </div>
+
+                    <form id="stRegisterForm" method="POST" action="{{ route('register') }}" class="space-y-3.5" novalidate>
                         @csrf
 
                         <div class="st-field-wrap">
-                            <label for="email" class="st-field-label block text-xs font-semibold mb-1.5">
+                            <label for="reg_name" class="st-field-label block text-xs font-semibold mb-1.5">
+                                {{ __('Full Name or Company Name') }}
+                            </label>
+                            <div class="st-input-box @if ($mode === 'register' && $errors->has('name')) has-error @endif">
+                                <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                </span>
+                                <input
+                                    id="reg_name"
+                                    class="st-input-control pl-10 pr-3.5"
+                                    type="text"
+                                    name="name"
+                                    value="{{ $mode === 'register' ? old('name') : '' }}"
+                                    required
+                                    autocomplete="name"
+                                    placeholder="PT Nusantara Export Co."
+                                />
+                            </div>
+                            <p id="stRegNameErr" class="text-[11px] text-coral-red mt-1 @if ($mode !== 'register' || !$errors->has('name')) hidden @endif" aria-live="polite">
+                                @if ($mode === 'register') {{ $errors->first('name') }} @endif
+                            </p>
+                        </div>
+
+                        <div class="st-field-wrap">
+                            <label for="reg_email" class="st-field-label block text-xs font-semibold mb-1.5">
                                 {{ __('Work Email Address') }}
                             </label>
-                            <div class="st-input-box @if ($mode === 'login' && $errors->has('email')) has-error @endif">
+                            <div class="st-input-box @if ($mode === 'register' && $errors->has('email')) has-error @endif">
                                 <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
                                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="2" y="4" width="20" height="16" rx="2"/>
@@ -92,80 +209,89 @@
                                     </svg>
                                 </span>
                                 <input
-                                    id="email"
+                                    id="reg_email"
                                     class="st-input-control pl-10 pr-3.5"
                                     type="email"
                                     name="email"
-                                    value="{{ $mode === 'login' ? old('email') : '' }}"
+                                    value="{{ $mode === 'register' ? old('email') : '' }}"
                                     required
                                     autocomplete="username"
-                                    placeholder="name@company.com"
+                                    placeholder="logistics@company.com"
                                 />
                             </div>
-                            <p id="stLoginEmailErr" class="text-[11px] text-coral-red mt-1.5 @if ($mode !== 'login' || !$errors->has('email')) hidden @endif" aria-live="polite">
-                                @if ($mode === 'login') {{ $errors->first('email') }} @endif
+                            <p id="stRegEmailErr" class="text-[11px] text-coral-red mt-1 @if ($mode !== 'register' || !$errors->has('email')) hidden @endif" aria-live="polite">
+                                @if ($mode === 'register') {{ $errors->first('email') }} @endif
                             </p>
                         </div>
 
-                        <div class="st-field-wrap">
-                            <div class="flex items-center justify-between mb-1.5">
-                                <label for="password" class="st-field-label block text-xs font-semibold">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="st-field-wrap">
+                                <label for="reg_password" class="st-field-label block text-xs font-semibold mb-1.5">
                                     {{ __('Password') }}
                                 </label>
-                                @if (Route::has('password.request'))
-                                    <a class="text-xs text-[#60A5FA] hover:text-[#93C5FD] hover:underline font-medium transition"
-                                       href="{{ route('password.request') }}"
-                                       data-auth-switch="forgot">
-                                        Forgot password?
-                                    </a>
-                                @endif
+                                <div class="st-input-box @if ($mode === 'register' && $errors->has('password')) has-error @endif">
+                                    <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                        </svg>
+                                    </span>
+                                    <input
+                                        id="reg_password"
+                                        class="st-input-control pl-9 pr-8"
+                                        type="password"
+                                        name="password"
+                                        required
+                                        autocomplete="new-password"
+                                        placeholder="Min. 8 chars"
+                                    />
+                                    <button
+                                        type="button"
+                                        data-toggle-pwd="reg_password"
+                                        class="absolute inset-y-0 right-0 z-10 flex items-center pr-2.5 text-[#94A3B8] hover:text-[#F8FAFC]"
+                                        aria-label="Toggle password visibility"
+                                    >
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                </div>
                             </div>
 
-                            <div class="st-input-box @if ($mode === 'login' && $errors->has('password')) has-error @endif">
-                                <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                                    </svg>
-                                </span>
-                                <input
-                                    id="password"
-                                    class="st-input-control pl-10 pr-10"
-                                    type="password"
-                                    name="password"
-                                    required
-                                    autocomplete="current-password"
-                                    placeholder="••••••••"
-                                />
-                                <button
-                                    type="button"
-                                    data-toggle-pwd="password"
-                                    class="absolute inset-y-0 right-0 z-10 flex items-center pr-3 text-[#94A3B8] hover:text-[#F8FAFC] transition"
-                                    aria-label="Toggle password visibility"
-                                >
-                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-                                        <circle cx="12" cy="12" r="3"/>
-                                    </svg>
-                                </button>
+                            <div class="st-field-wrap">
+                                <label for="reg_password_confirmation" class="st-field-label block text-xs font-semibold mb-1.5">
+                                    {{ __('Confirm Password') }}
+                                </label>
+                                <div class="st-input-box @if ($mode === 'register' && $errors->has('password_confirmation')) has-error @endif">
+                                    <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                        </svg>
+                                    </span>
+                                    <input
+                                        id="reg_password_confirmation"
+                                        class="st-input-control pl-9 pr-3"
+                                        type="password"
+                                        name="password_confirmation"
+                                        required
+                                        autocomplete="new-password"
+                                        placeholder="Re-type"
+                                    />
+                                </div>
                             </div>
-                            <p id="stLoginPasswordErr" class="text-[11px] text-coral-red mt-1.5 @if ($mode !== 'login' || !$errors->has('password')) hidden @endif" aria-live="polite">
-                                @if ($mode === 'login') {{ $errors->first('password') }} @endif
-                            </p>
                         </div>
 
-                        <div class="block pt-0.5">
-                            <label for="remember_me" class="inline-flex items-center cursor-pointer">
-                                <input id="remember_me" type="checkbox" class="rounded border-[#93C5FD]/35 bg-[#081229]/75 text-[#2563EB] shadow-sm focus:ring-[#3B82F6]" name="remember">
-                                <span class="ms-2 text-xs text-[#CBD5E1]">{{ __('Keep me signed in') }}</span>
-                            </label>
-                        </div>
+                        <p id="stRegPasswordErr" class="text-[11px] text-coral-red mt-1 @if ($mode !== 'register' || !$errors->has('password')) hidden @endif" aria-live="polite">
+                            @if ($mode === 'register') {{ $errors->first('password') }} @endif
+                        </p>
 
-                        <div id="stLoginBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2.5 text-xs text-red-200" aria-live="polite"></div>
+                        <div id="stRegisterBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2.5 text-xs text-red-200" aria-live="polite"></div>
 
                         <div class="pt-1">
                             <button type="submit" class="st-royal-btn group w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs text-[#F8FAFC] uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/60">
-                                <span>{{ __('Sign In to Account') }}</span>
+                                <span>{{ __('Create Account') }}</span>
                                 <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M5 12h14"/>
                                     <path d="m12 5 7 7-7 7"/>
@@ -173,236 +299,103 @@
                             </button>
                         </div>
 
-                        @if (Route::has('register'))
-                            <p class="text-center text-xs text-[#94A3B8] pt-2">
-                                Don't have an account?
-                                <a href="{{ route('register') }}" data-auth-switch="register" class="text-[#60A5FA] hover:text-[#93C5FD] font-semibold hover:underline transition">
-                                    Register as Customer
-                                </a>
-                            </p>
-                        @endif
+                        <p class="text-center text-xs text-[#94A3B8] pt-2">
+                            Already have an account?
+                            <a href="{{ route('login') }}" data-auth-switch="login" class="text-[#60A5FA] hover:text-[#93C5FD] font-semibold hover:underline transition">
+                                Sign In
+                            </a>
+                        </p>
                     </form>
                 </div>
+            @endif
 
-                {{-- ==================== PANEL 2: REGISTER ==================== --}}
-                @if (Route::has('register'))
-                    <div id="stPanelRegister" class="@if ($mode !== 'register') hidden @endif">
-                        <div class="mb-5">
-                            <h2 class="font-heading font-extrabold text-2xl text-[#F8FAFC] tracking-tight">
-                                Create Customer Account
-                            </h2>
-                            <p class="text-xs text-[#94A3B8] mt-1">
-                                Register to manage and track your international cargo consignments.
+            {{-- ==================== PANEL 3: FORGOT PASSWORD ==================== --}}
+            @if (Route::has('password.email'))
+                <div id="stPanelForgot" class="@if ($mode !== 'forgot') hidden @endif">
+                    <div class="mb-6">
+                        <h2 class="font-heading font-extrabold text-2xl text-[#F8FAFC] tracking-tight">
+                            Reset Password
+                        </h2>
+                        <p class="text-xs text-[#94A3B8] mt-1">
+                            Forgot your password? Enter your email address and we will email you a password reset link.
+                        </p>
+                    </div>
+
+                    <div id="stForgotStatusOk" class="hidden mb-4 rounded-xl bg-emerald-500/15 border border-emerald-400/40 px-3.5 py-2.5 text-xs text-emerald-200" aria-live="polite"></div>
+
+                    <form id="stForgotForm" method="POST" action="{{ route('password.email') }}" class="space-y-4" novalidate>
+                        @csrf
+
+                        <div class="st-field-wrap">
+                            <label for="forgot_email" class="st-field-label block text-xs font-semibold mb-1.5">
+                                {{ __('Account Email') }}
+                            </label>
+                            <div class="st-input-box @if ($mode === 'forgot' && $errors->has('email')) has-error @endif">
+                                <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                    </svg>
+                                </span>
+                                <input
+                                    id="forgot_email"
+                                    class="st-input-control pl-10 pr-3.5"
+                                    type="email"
+                                    name="email"
+                                    value="{{ $mode === 'forgot' ? old('email') : '' }}"
+                                    required
+                                    placeholder="name@company.com"
+                                />
+                            </div>
+                            <p id="stForgotEmailErr" class="text-[11px] text-coral-red mt-1.5 @if ($mode !== 'forgot' || !$errors->has('email')) hidden @endif" aria-live="polite">
+                                @if ($mode === 'forgot') {{ $errors->first('email') }} @endif
                             </p>
                         </div>
 
-                        <form id="stRegisterForm" method="POST" action="{{ route('register') }}" class="space-y-3.5" novalidate>
-                            @csrf
+                        <div id="stForgotBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2.5 text-xs text-red-200" aria-live="polite"></div>
 
-                            <div class="st-field-wrap">
-                                <label for="reg_name" class="st-field-label block text-xs font-semibold mb-1.5">
-                                    {{ __('Full Name or Company Name') }}
-                                </label>
-                                <div class="st-input-box @if ($mode === 'register' && $errors->has('name')) has-error @endif">
-                                    <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
-                                            <circle cx="12" cy="7" r="4"/>
-                                        </svg>
-                                    </span>
-                                    <input
-                                        id="reg_name"
-                                        class="st-input-control pl-10 pr-3.5"
-                                        type="text"
-                                        name="name"
-                                        value="{{ $mode === 'register' ? old('name') : '' }}"
-                                        required
-                                        autocomplete="name"
-                                        placeholder="PT Nusantara Export Co."
-                                    />
-                                </div>
-                                <p id="stRegNameErr" class="text-[11px] text-coral-red mt-1 @if ($mode !== 'register' || !$errors->has('name')) hidden @endif" aria-live="polite">
-                                    @if ($mode === 'register') {{ $errors->first('name') }} @endif
-                                </p>
-                            </div>
-
-                            <div class="st-field-wrap">
-                                <label for="reg_email" class="st-field-label block text-xs font-semibold mb-1.5">
-                                    {{ __('Work Email Address') }}
-                                </label>
-                                <div class="st-input-box @if ($mode === 'register' && $errors->has('email')) has-error @endif">
-                                    <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                            <rect x="2" y="4" width="20" height="16" rx="2"/>
-                                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                                        </svg>
-                                    </span>
-                                    <input
-                                        id="reg_email"
-                                        class="st-input-control pl-10 pr-3.5"
-                                        type="email"
-                                        name="email"
-                                        value="{{ $mode === 'register' ? old('email') : '' }}"
-                                        required
-                                        autocomplete="username"
-                                        placeholder="logistics@company.com"
-                                    />
-                                </div>
-                                <p id="stRegEmailErr" class="text-[11px] text-coral-red mt-1 @if ($mode !== 'register' || !$errors->has('email')) hidden @endif" aria-live="polite">
-                                    @if ($mode === 'register') {{ $errors->first('email') }} @endif
-                                </p>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div class="st-field-wrap">
-                                    <label for="reg_password" class="st-field-label block text-xs font-semibold mb-1.5">
-                                        {{ __('Password') }}
-                                    </label>
-                                    <div class="st-input-box @if ($mode === 'register' && $errors->has('password')) has-error @endif">
-                                        <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                                            </svg>
-                                        </span>
-                                        <input
-                                            id="reg_password"
-                                            class="st-input-control pl-9 pr-8"
-                                            type="password"
-                                            name="password"
-                                            required
-                                            autocomplete="new-password"
-                                            placeholder="Min. 8 chars"
-                                        />
-                                        <button
-                                            type="button"
-                                            data-toggle-pwd="reg_password"
-                                            class="absolute inset-y-0 right-0 z-10 flex items-center pr-2.5 text-[#94A3B8] hover:text-[#F8FAFC]"
-                                            aria-label="Toggle password visibility"
-                                        >
-                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-                                                <circle cx="12" cy="12" r="3"/>
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div class="st-field-wrap">
-                                    <label for="reg_password_confirmation" class="st-field-label block text-xs font-semibold mb-1.5">
-                                        {{ __('Confirm Password') }}
-                                    </label>
-                                    <div class="st-input-box @if ($mode === 'register' && $errors->has('password_confirmation')) has-error @endif">
-                                        <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                                            </svg>
-                                        </span>
-                                        <input
-                                            id="reg_password_confirmation"
-                                            class="st-input-control pl-9 pr-3"
-                                            type="password"
-                                            name="password_confirmation"
-                                            required
-                                            autocomplete="new-password"
-                                            placeholder="Re-type"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-
-                            <p id="stRegPasswordErr" class="text-[11px] text-coral-red mt-1 @if ($mode !== 'register' || !$errors->has('password')) hidden @endif" aria-live="polite">
-                                @if ($mode === 'register') {{ $errors->first('password') }} @endif
-                            </p>
-
-                            <div id="stRegisterBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2.5 text-xs text-red-200" aria-live="polite"></div>
-
-                            <div class="pt-1">
-                                <button type="submit" class="st-royal-btn group w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs text-[#F8FAFC] uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/60">
-                                    <span>{{ __('Create Account') }}</span>
-                                    <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M5 12h14"/>
-                                        <path d="m12 5 7 7-7 7"/>
-                                    </svg>
-                                </button>
-                            </div>
-
-                            <p class="text-center text-xs text-[#94A3B8] pt-2">
-                                Already have an account?
-                                <a href="{{ route('login') }}" data-auth-switch="login" class="text-[#60A5FA] hover:text-[#93C5FD] font-semibold hover:underline transition">
-                                    Sign In
-                                </a>
-                            </p>
-                        </form>
-                    </div>
-                @endif
-
-                {{-- ==================== PANEL 3: FORGOT PASSWORD ==================== --}}
-                @if (Route::has('password.email'))
-                    <div id="stPanelForgot" class="@if ($mode !== 'forgot') hidden @endif">
-                        <div class="mb-6">
-                            <h2 class="font-heading font-extrabold text-2xl text-[#F8FAFC] tracking-tight">
-                                Reset Password
-                            </h2>
-                            <p class="text-xs text-[#94A3B8] mt-1">
-                                Forgot your password? Enter your email address and we will email you a password reset link.
-                            </p>
+                        <div class="pt-1">
+                            <button type="submit" class="st-royal-btn group w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs text-[#F8FAFC] uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/60">
+                                <span>{{ __('Email Password Reset Link') }}</span>
+                                <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14"/>
+                                    <path d="m12 5 7 7-7 7"/>
+                                </svg>
+                            </button>
                         </div>
 
-                        <div id="stForgotStatusOk" class="hidden mb-4 rounded-xl bg-emerald-500/15 border border-emerald-400/40 px-3.5 py-2.5 text-xs text-emerald-200" aria-live="polite"></div>
+                        <p class="text-center text-xs text-[#94A3B8] pt-2">
+                            Remember your credentials?
+                            <a href="{{ route('login') }}" data-auth-switch="login" class="text-[#60A5FA] hover:text-[#93C5FD] font-semibold hover:underline transition">
+                                Back to Sign In
+                            </a>
+                        </p>
+                    </form>
+                </div>
+            @endif
+        </div>
 
-                        <form id="stForgotForm" method="POST" action="{{ route('password.email') }}" class="space-y-4" novalidate>
-                            @csrf
+        <!-- Panel Kaca Terpisah Berbentuk Segitiga Siku-Siku Sudut Membulat (SIBLING di luar card!) -->
+        <div id="stShardTL" class="tab tab-tl" aria-hidden="true">
+            <div class="tab-backdrop"></div>
+            <svg viewBox="0 0 66 66" fill="none">
+                <defs>
+                    <linearGradient id="tabFillTL" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="rgba(255,255,255,.12)"/>
+                        <stop offset="100%" stop-color="rgba(255,255,255,.02)"/>
+                    </linearGradient>
+                </defs>
+                <path d="M11 3 L51 3 Q63 3 54.5 11.5 L11.5 54.5 Q3 63 3 51 L3 11 Q3 3 11 3 Z"
+                      fill="url(#tabFillTL)" stroke="rgba(215,228,245,.40)" stroke-width="1.2"/>
+            </svg>
+        </div>
 
-                            <div class="st-field-wrap">
-                                <label for="forgot_email" class="st-field-label block text-xs font-semibold mb-1.5">
-                                    {{ __('Account Email') }}
-                                </label>
-                                <div class="st-input-box @if ($mode === 'forgot' && $errors->has('email')) has-error @endif">
-                                    <span class="st-input-icon pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                            <rect x="2" y="4" width="20" height="16" rx="2"/>
-                                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                                        </svg>
-                                    </span>
-                                    <input
-                                        id="forgot_email"
-                                        class="st-input-control pl-10 pr-3.5"
-                                        type="email"
-                                        name="email"
-                                        value="{{ $mode === 'forgot' ? old('email') : '' }}"
-                                        required
-                                        placeholder="name@company.com"
-                                    />
-                                </div>
-                                <p id="stForgotEmailErr" class="text-[11px] text-coral-red mt-1.5 @if ($mode !== 'forgot' || !$errors->has('email')) hidden @endif" aria-live="polite">
-                                    @if ($mode === 'forgot') {{ $errors->first('email') }} @endif
-                                </p>
-                            </div>
-
-                            <div id="stForgotBannerErr" class="hidden rounded-xl bg-coral-red/15 border border-coral-red/50 px-3.5 py-2.5 text-xs text-red-200" aria-live="polite"></div>
-
-                            <div class="pt-1">
-                                <button type="submit" class="st-royal-btn group w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-xs text-[#F8FAFC] uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-[#60A5FA]/60">
-                                    <span>{{ __('Email Password Reset Link') }}</span>
-                                    <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M5 12h14"/>
-                                        <path d="m12 5 7 7-7 7"/>
-                                    </svg>
-                                </button>
-                            </div>
-
-                            <p class="text-center text-xs text-[#94A3B8] pt-2">
-                                Remember your credentials?
-                                <a href="{{ route('login') }}" data-auth-switch="login" class="text-[#60A5FA] hover:text-[#93C5FD] font-semibold hover:underline transition">
-                                    Back to Sign In
-                                </a>
-                            </p>
-                        </form>
-                    </div>
-                @endif
-            </div>
+        <div id="stShardBR" class="tab tab-br" aria-hidden="true">
+            <div class="tab-backdrop"></div>
+            <svg viewBox="0 0 66 66" fill="none">
+                <path d="M11 3 L51 3 Q63 3 54.5 11.5 L11.5 54.5 Q3 63 3 51 L3 11 Q3 3 11 3 Z"
+                      fill="rgba(255,255,255,.03)" stroke="rgba(215,228,245,.40)" stroke-width="1.2"/>
+            </svg>
         </div>
     </div>
 </div>
@@ -446,11 +439,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
 
-    // =========================================================================
-    // 2B & 2D. Smooth Physics 3D Tilt + Volumetric Cursor Spotlight + Focus Light Attraction
-    // =========================================================================
-    let targetRotX = 0, targetRotY = 0;
-    let curRotX = 0, curRotY = 0;
+    // Smooth Physics 3D Tilt (--rx, --ry) + Inner Spotlight (--mouse-x, --mouse-y) + Focus Light Attraction
+    let targetRx = 0, targetRy = 0;
+    let curRx = 0, curRy = 0;
     let targetMx = 220, targetMy = 220;
     let curMx = 220, curMy = 220;
     let targetBoost = 0.25, curBoost = 0.25;
@@ -468,8 +459,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!isCoarsePointer) {
             window.addEventListener('pointermove', (e) => {
                 if (isBusy) {
-                    targetRotX = 0;
-                    targetRotY = 0;
+                    targetRx = 0;
+                    targetRy = 0;
                     targetBoost = 0.25;
                     return;
                 }
@@ -493,9 +484,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     const nx = clamp((e.clientX - cx) / maxRangeX, -1, 1);
                     const ny = clamp((e.clientY - cy) / maxRangeY, -1, 1);
 
-                    // Max ±9deg 3D tilt (within 8-10deg spec)
-                    targetRotY = nx * 9;
-                    targetRotX = -ny * 9;
+                    targetRy = nx * 9;
+                    targetRx = -ny * 9;
 
                     targetMx = e.clientX - rect.left;
                     targetMy = e.clientY - rect.top;
@@ -510,8 +500,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     const proximityWeight = 1 - Math.min(distEdge / proximityRadius, 1);
                     targetBoost = 0.25 + 0.75 * proximityWeight;
                 } else {
-                    targetRotX = 0;
-                    targetRotY = 0;
+                    targetRx = 0;
+                    targetRy = 0;
                     if (activeInput) {
                         focusSpotlightAtElement(activeInput);
                     } else {
@@ -522,8 +512,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             window.addEventListener('pointerleave', () => {
                 pointerInsideProximity = false;
-                targetRotX = 0;
-                targetRotY = 0;
+                targetRx = 0;
+                targetRy = 0;
                 if (activeInput) {
                     focusSpotlightAtElement(activeInput);
                 } else {
@@ -533,16 +523,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function tickPhysicsLoop() {
-            const tiltLerp = 0.085;
-            const lightLerp = 0.14;
-
-            curRotX += (targetRotX - curRotX) * tiltLerp;
-            curRotY += (targetRotY - curRotY) * tiltLerp;
-            curMx += (targetMx - curMx) * lightLerp;
-            curMy += (targetMy - curMy) * lightLerp;
+            curRx += (targetRx - curRx) * 0.085;
+            curRy += (targetRy - curRy) * 0.085;
+            curMx += (targetMx - curMx) * 0.14;
+            curMy += (targetMy - curMy) * 0.14;
             curBoost += (targetBoost - curBoost) * 0.12;
 
-            card3D.style.transform = `perspective(1200px) rotateX(${curRotX.toFixed(3)}deg) rotateY(${curRotY.toFixed(3)}deg)`;
+            card3D.style.setProperty('--rx', `${curRx.toFixed(3)}deg`);
+            card3D.style.setProperty('--ry', `${curRy.toFixed(3)}deg`);
+            glassPanel.style.setProperty('--mouse-x', `${curMx.toFixed(1)}px`);
+            glassPanel.style.setProperty('--mouse-y', `${curMy.toFixed(1)}px`);
             card3D.style.setProperty('--mouse-x', `${curMx.toFixed(1)}px`);
             card3D.style.setProperty('--mouse-y', `${curMy.toFixed(1)}px`);
             card3D.style.setProperty('--border-boost', curBoost.toFixed(3));
@@ -553,7 +543,7 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(tickPhysicsLoop);
     }
 
-    // Input focus: attract spotlight if cursor idle + sweep light across border
+    // Input Focus Shimmer Sweep + Light Attraction
     formContent.querySelectorAll('.st-input-control').forEach((input) => {
         input.addEventListener('focus', () => {
             activeInput = input;
@@ -578,11 +568,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // =========================================================================
-    // 2E. Iconic Shard Merge + Shockwave Transition Helpers
-    // =========================================================================
+    // Transition: Outer Triangle Tabs -> Center Glass Box + Shockwave Ring
     function computeShardTravel() {
-        const panelRect = glassPanel.getBoundingClientRect();
+        const panelRect = card3D.getBoundingClientRect();
         const cx = panelRect.left + panelRect.width / 2;
         const cy = panelRect.top + panelRect.height / 2;
         const tlRect = shardTL.getBoundingClientRect();
@@ -617,27 +605,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function shardsMergeToCenter() {
-        glassPanel.style.height = `${glassPanel.offsetHeight}px`;
+        card3D.style.height = `${card3D.offsetHeight}px`;
         formContent.classList.add('is-leaving');
-        card3D.classList.add('is-octagon');
 
         await wait(160);
 
         const d = computeShardTravel();
-        shardTL.classList.add('is-merged-bright');
-        shardBR.classList.add('is-merged-bright');
-
         const tlIn = shardTL.animate(
             [
                 { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
-                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(-18deg) scale(1.06)` },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(-18deg) scale(0.9)` },
             ],
             { duration: 320, easing: EASE, fill: 'forwards' }
         );
         const brIn = shardBR.animate(
             [
-                { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(18deg) scale(1.06)` },
+                { transform: 'translate(0px, 0px) rotate(180deg) scale(1)' },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(198deg) scale(0.9)` },
             ],
             { duration: 320, easing: EASE, fill: 'forwards' }
         );
@@ -669,31 +653,30 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        // Measure target height cleanly while hidden
-        const prevH = glassPanel.offsetHeight;
-        glassPanel.style.height = 'auto';
-        const targetH = glassPanel.offsetHeight;
-        glassPanel.style.height = `${prevH}px`;
-        void glassPanel.offsetWidth;
-        glassPanel.style.height = `${targetH}px`;
+        const prevH = card3D.offsetHeight;
+        card3D.style.height = 'auto';
+        const targetH = card3D.offsetHeight;
+        card3D.style.height = `${prevH}px`;
+        void card3D.offsetWidth;
+        card3D.style.transition = 'height 340ms cubic-bezier(0.22, 1, 0.36, 1)';
+        card3D.style.height = `${targetH}px`;
 
         centerBox.getAnimations().forEach((a) => a.cancel());
         centerBox.style.opacity = '0';
         shardTL.style.opacity = '1';
         shardBR.style.opacity = '1';
 
-        card3D.classList.remove('is-octagon');
         const tlOut = shardTL.animate(
             [
-                { transform: `translate(${deltas.tlX}px, ${deltas.tlY}px) rotate(-18deg) scale(1.06)` },
+                { transform: `translate(${deltas.tlX}px, ${deltas.tlY}px) rotate(-18deg) scale(0.9)` },
                 { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
             ],
             { duration: 340, easing: EASE, fill: 'forwards' }
         );
         const brOut = shardBR.animate(
             [
-                { transform: `translate(${deltas.brX}px, ${deltas.brY}px) rotate(18deg) scale(1.06)` },
-                { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
+                { transform: `translate(${deltas.brX}px, ${deltas.brY}px) rotate(198deg) scale(0.9)` },
+                { transform: 'translate(0px, 0px) rotate(180deg) scale(1)' },
             ],
             { duration: 340, easing: EASE, fill: 'forwards' }
         );
@@ -703,11 +686,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         await Promise.all([tlOut.finished.catch(() => {}), brOut.finished.catch(() => {})]);
         [shardTL, shardBR, centerBox, shockwave1, shockwave2].forEach((el) => el?.getAnimations().forEach((a) => a.cancel()));
-        shardTL.classList.remove('is-merged-bright');
-        shardBR.classList.remove('is-merged-bright');
         shardTL.style.opacity = '';
         shardBR.style.opacity = '';
-        glassPanel.style.height = 'auto';
+        card3D.style.height = 'auto';
+        card3D.style.transition = '';
     }
 
     async function switchMode(targetMode, e) {
@@ -715,8 +697,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isBusy || targetMode === currentMode || !PANELS[targetMode]) return;
 
         isBusy = true;
-        targetRotX = 0;
-        targetRotY = 0;
+        targetRx = 0;
+        targetRy = 0;
 
         if (isReducedMotion) {
             formContent.classList.add('is-leaving');
@@ -741,9 +723,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // =========================================================================
-    // Toggle Password Visibility
-    // =========================================================================
     document.querySelectorAll('[data-toggle-pwd]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const target = document.getElementById(btn.getAttribute('data-toggle-pwd'));
@@ -752,9 +731,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // =========================================================================
-    // Submit Transition + Real Laravel Backend Integration (@csrf + AJAX Fetch)
-    // =========================================================================
     function shakeBox(inputEl) {
         const box = inputEl?.closest('.st-input-box');
         if (!box) return;
@@ -804,8 +780,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         isBusy = true;
-        targetRotX = 0;
-        targetRotY = 0;
+        targetRx = 0;
+        targetRy = 0;
 
         const formData = new FormData(form);
         const reqPromise = fetch(form.action, {
@@ -849,7 +825,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Validation Failed (422)
         let payload = {};
         try { payload = await res.json(); } catch (_) {}
         const errors = payload.errors || {};

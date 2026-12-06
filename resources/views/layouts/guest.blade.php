@@ -67,8 +67,8 @@
         @if ($frameless)
             {{ $slot }}
         @else
-            <div class="w-[min(92vw,444px)] relative">
-                <div class="st-glass-panel p-7 sm:p-9">
+            <div class="w-[min(440px,92vw)] relative">
+                <div class="st-fallback-card p-7 sm:p-9">
                     <div class="mb-5 text-center">
                         <a href="{{ route('home') }}" class="inline-block transition hover:opacity-90">
                             <x-application-logo variant="full" theme="light" class="h-9 w-auto mx-auto" />

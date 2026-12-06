@@ -237,18 +237,17 @@
 }
 
 /* ==========================================================================
-   SaniaTrace Glassy Login / Auth V3 (Exact Midnight Navy & Royal Blue Palette)
+   SaniaTrace Glassy Login (Exact TL/BR 80px Chamfer + 66px Outer Tabs + Spin)
    ========================================================================== */
 
-@property --border-angle {
+@property --angle {
     syntax: '<angle>';
     initial-value: 0deg;
     inherits: false;
 }
 
-@keyframes stBorderSpin {
-    0% { --border-angle: 0deg; }
-    100% { --border-angle: 360deg; }
+@keyframes spin {
+    to { --angle: 360deg; }
 }
 
 .st-login-canvas {
@@ -263,7 +262,7 @@
     background: radial-gradient(ellipse at 50% 48%, transparent 36%, rgba(8, 18, 41, 0.88) 100%);
 }
 
-/* 2A. Flowing Curved Abstract Light Ribbons Behind Card */
+/* Flowing Curved Abstract Light Ribbons Behind Card */
 .st-ribbon-backdrop {
     position: fixed;
     inset: 0;
@@ -302,191 +301,206 @@
     100% { transform: translate3d(20px, 16px, 0) rotate(1.3deg); }
 }
 
-/* 2B. Perspective 1200px Stage & Preserve-3D Wrapper */
-.st-glass-stage {
+/* Exact Card Wrapper & Tilt Container */
+.login-wrap {
     position: relative;
-    width: min(92vw, 444px);
-    perspective: 1200px;
+    width: min(440px, 92vw);
+    --cut: 80px;
+    --tab: 66px;
+    --r: 18px;
+    perspective: 1000px;
 }
 
-.st-card-3d {
-    --mouse-x: 50%;
-    --mouse-y: 50%;
-    --border-boost: 0.25;
-    --card-clip: polygon(
-        40px 0px,
-        calc(100% - 16px) 0px,
-        100% 16px,
-        100% calc(100% - 40px),
-        calc(100% - 40px) 100%,
-        16px 100%,
-        0px calc(100% - 16px),
-        0px 40px
-    );
+.login-tilt {
     position: relative;
-    width: 100%;
     transform-style: preserve-3d;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     will-change: transform;
 }
 
-.st-card-3d.is-octagon {
-    --card-clip: polygon(
-        48px 0px,
-        calc(100% - 48px) 0px,
-        100% 48px,
-        100% calc(100% - 48px),
-        calc(100% - 48px) 100%,
-        48px 100%,
-        0px calc(100% - 48px),
-        0px 48px
-    );
-}
-
-/* Unclipped Outer Glow Wrap for 2C Continuous 360 Rotating Border Light Aura (Glass Glow) */
-.st-aura-glow-wrap {
+/* Glowing Aura Copy Behind Card (Blurred 10px, edge-masked only, unclipped outer wrap) */
+.shape-border-glow-host {
     position: absolute;
     inset: -14px;
-    filter: blur(10px);
-    opacity: 0.75;
     pointer-events: none;
-    z-index: 1;
+    z-index: 0;
+    filter: blur(10px);
+    opacity: 0.65;
 }
 
-.st-aura-glow-ring {
+.shape-border-glow {
     position: absolute;
     inset: 14px;
-    border-radius: 22px;
+    border-radius: 0 var(--r) 0 var(--r);
     padding: 3px;
-    background: conic-gradient(
-        from var(--border-angle),
-        transparent 0deg,
-        transparent 215deg,
-        #2563EB 275deg,
-        #60A5FA 316deg,
-        #E7F7FF 342deg,
-        transparent 360deg
-    );
+    background:
+        conic-gradient(from var(--angle), transparent 0 240deg,
+            rgba(96, 165, 250, 0.9) 300deg, #fff 335deg, transparent 360deg);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     mask-composite: exclude;
-    clip-path: var(--card-clip);
-    animation: stBorderSpin 4.2s linear infinite;
-    transition: clip-path 380ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Card Frosted Glass Surface + Multi-layer Glass Shadows */
-.st-glass-panel {
-    position: relative;
-    width: 100%;
-    border-radius: 22px;
-    background: linear-gradient(155deg, rgba(11, 31, 68, 0.48) 0%, rgba(17, 35, 73, 0.58) 100%);
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
-    border: 1px solid rgba(147, 197, 253, 0.16);
-    box-shadow:
-        inset 0 1px 1px rgba(231, 247, 255, 0.28),
-        inset 0 0 36px rgba(37, 99, 235, 0.18),
-        0 25px 60px rgba(0, 0, 0, 0.55),
-        0 0 40px rgba(37, 99, 235, 0.18);
-    clip-path: var(--card-clip);
-    transform-style: preserve-3d;
-    transition:
-        clip-path 380ms cubic-bezier(0.22, 1, 0.36, 1),
-        height 360ms cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 10;
-    overflow: hidden;
-}
-
-/* 2C Layer 1: Sharp Rotating Conic 2px Perimeter Light Core */
-.st-glass-panel::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1.75px;
-    background: conic-gradient(
-        from var(--border-angle),
-        transparent 0deg,
-        transparent 225deg,
-        #2563EB 282deg,
-        #60A5FA 320deg,
-        #E7F7FF 344deg,
-        transparent 360deg
+    clip-path: polygon(
+        var(--cut) 0,
+        100% 0,
+        100% calc(100% - var(--cut)),
+        calc(100% - var(--cut)) 100%,
+        0 100%,
+        0 var(--cut)
     );
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: 25;
-    animation: stBorderSpin 4.2s linear infinite;
+    animation: spin 4.5s linear infinite;
 }
 
-/* 2B-1: Inner Glass Penetration Cursor Spotlight (420px screen blend) */
-.st-cursor-penetration {
+/* Outer Layer = Exact 1px Chamfered Perimeter + Rotating Light */
+.shape-border {
     position: absolute;
     inset: 0;
-    background: radial-gradient(
-        circle 420px at var(--mouse-x) var(--mouse-y),
-        rgba(59, 130, 246, 0.24) 0%,
-        rgba(147, 197, 253, 0.10) 42%,
-        transparent 72%
+    border-radius: 0 var(--r) 0 var(--r);
+    clip-path: polygon(
+        var(--cut) 0,
+        100% 0,
+        100% calc(100% - var(--cut)),
+        calc(100% - var(--cut)) 100%,
+        0 100%,
+        0 var(--cut)
     );
-    mix-blend-mode: screen;
-    pointer-events: none;
-    z-index: 16;
+    background:
+        conic-gradient(from var(--angle), transparent 0 240deg,
+            rgba(96, 165, 250, 0.9) 300deg, #fff 335deg, transparent 360deg),
+        linear-gradient(135deg, rgba(215, 228, 245, 0.65), rgba(215, 228, 245, 0.18) 50%, rgba(215, 228, 245, 0.55));
+    animation: spin 4.5s linear infinite;
+    z-index: 2;
 }
 
-/* 2B-2: Specular Border Proximity Glow (220px masked cleanly on 1.5px perimeter) */
-.st-border-cursor-specular {
+/* Cursor Proximity Specular Rim Boost Layered cleanly on 1px Edge */
+.shape-border-cursor {
     position: absolute;
     inset: 0;
-    border-radius: inherit;
+    border-radius: 0 var(--r) 0 var(--r);
     padding: 1.5px;
     background: radial-gradient(
-        circle 220px at var(--mouse-x) var(--mouse-y),
-        rgba(231, 247, 255, 0.90) 0%,
-        rgba(147, 197, 253, 0.60) 42%,
-        transparent 74%
+        circle 220px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(231, 247, 255, 0.92),
+        rgba(96, 165, 250, 0.55) 45%,
+        transparent 75%
     );
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     mask-composite: exclude;
-    opacity: var(--border-boost);
+    clip-path: polygon(
+        var(--cut) 0,
+        100% 0,
+        100% calc(100% - var(--cut)),
+        calc(100% - var(--cut)) 100%,
+        0 100%,
+        0 var(--cut)
+    );
+    opacity: var(--border-boost, 0.25);
     pointer-events: none;
-    z-index: 26;
+    z-index: 4;
     transition: opacity 180ms ease;
 }
 
-/* 2E: Two Glowing Glass Corner Shards (TL & BR) */
-.st-corner-shard {
+/* Inner Layer = Frosted Navy Glass Inset 1px (Exposing 1px Edge Everywhere Including Chamfers!) */
+.shape-glass {
+    --mouse-x: 50%;
+    --mouse-y: 50%;
     position: absolute;
-    width: 44px;
-    height: 44px;
+    inset: 1px;
+    border-radius: 0 calc(var(--r) - 1px) 0 calc(var(--r) - 1px);
+    clip-path: polygon(
+        calc(var(--cut) - 0.59px) 0,
+        100% 0,
+        100% calc(100% - var(--cut) + 0.59px),
+        calc(100% - var(--cut) + 0.59px) 100%,
+        0 100%,
+        0 calc(var(--cut) - 0.59px)
+    );
+    background:
+        radial-gradient(
+            circle 380px at var(--mouse-x) var(--mouse-y),
+            rgba(59, 130, 246, 0.22) 0%,
+            rgba(147, 197, 253, 0.08) 42%,
+            transparent 72%
+        ),
+        linear-gradient(160deg, rgba(17, 35, 73, 0.55), rgba(11, 31, 68, 0.35));
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    z-index: 3;
+    transition: height 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.login-content {
+    position: relative;
+    padding: 44px 40px 36px;
+    z-index: 10;
+    transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+                filter 260ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.login-content.is-leaving {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.96);
     pointer-events: none;
-    z-index: 35;
+}
+
+/* External Right-Triangle Rounded Glass Tabs in Empty Cut Spaces (~10px dark gap) */
+.tab {
+    position: absolute;
+    width: var(--tab);
+    height: var(--tab);
+    pointer-events: none;
+    z-index: 20;
     will-change: transform, opacity;
-    filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.55));
-    transition: filter 250ms ease;
 }
 
-.st-corner-shard.tl {
-    top: -8px;
-    left: -8px;
+.tab-tl {
+    top: 0;
+    left: 0;
 }
 
-.st-corner-shard.br {
-    bottom: -8px;
-    right: -8px;
+.tab-br {
+    bottom: 0;
+    right: 0;
+    transform: rotate(180deg);
 }
 
-.st-corner-shard.is-merged-bright {
-    filter: drop-shadow(0 0 26px rgba(96, 165, 250, 0.95));
+.tab-backdrop {
+    position: absolute;
+    inset: 0;
+    clip-path: path('M11 3 L51 3 Q63 3 54.5 11.5 L11.5 54.5 Q3 63 3 51 L3 11 Q3 3 11 3 Z');
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 }
 
-/* Center Merged Box + Expanding Shockwave Rings During Transition */
+.tab svg {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.tab-tl svg path {
+    stroke-opacity: 0.4;
+    animation: tabStrokeGlow 4.5s ease-in-out 0.8s infinite;
+}
+
+.tab-br svg path {
+    stroke-opacity: 0.4;
+    animation: tabStrokeGlow 4.5s ease-in-out 3s infinite;
+}
+
+@keyframes tabStrokeGlow {
+    0%, 100% { stroke-opacity: 0.4; }
+    18% { stroke-opacity: 0.9; filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.65)); }
+    42% { stroke-opacity: 0.4; }
+}
+
+/* Center Merge Box & Shockwave Ring Hub (Transition Between Forms / Loading) */
 .st-transition-hub {
     position: absolute;
     inset: 0;
@@ -494,14 +508,14 @@
     align-items: center;
     justify-content: center;
     pointer-events: none;
-    z-index: 38;
+    z-index: 25;
 }
 
 .st-center-glass-box {
     width: 48px;
     height: 48px;
     border-radius: 12px;
-    background: linear-gradient(135deg, rgba(96, 165, 250, 0.90) 0%, rgba(37, 99, 235, 0.95) 100%);
+    background: linear-gradient(135deg, rgba(96, 165, 250, 0.88) 0%, rgba(37, 99, 235, 0.95) 100%);
     border: 1.5px solid rgba(231, 247, 255, 0.78);
     box-shadow: 0 0 32px rgba(59, 130, 246, 0.85), inset 0 1px 1px rgba(231, 247, 255, 0.65);
     opacity: 0;
@@ -522,22 +536,7 @@
     transform: scale(0.35);
 }
 
-/* 2D: Dark Frosted Inset Inputs with Light Sweep Shimmer & Icon Glow */
-.st-form-content {
-    position: relative;
-    z-index: 15;
-    transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
-                filter 260ms cubic-bezier(0.22, 1, 0.36, 1),
-                transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.st-form-content.is-leaving {
-    opacity: 0;
-    filter: blur(6px);
-    transform: scale(0.96);
-    pointer-events: none;
-}
-
+/* Dark Frosted Inset Inputs with Light Sweep Shimmer & Icon Glow */
 .st-field-wrap {
     position: relative;
 }
@@ -561,7 +560,6 @@
     transition: border-color 240ms ease, box-shadow 240ms ease, background-color 240ms ease;
 }
 
-/* Sweeping Horizontal Light Shimmer Across Border On Focus */
 .st-input-box::after {
     content: "";
     position: absolute;
@@ -681,12 +679,23 @@
     left: 135%;
 }
 
+/* Default styling for standalone sub-auth views (e.g. reset-password) */
+.st-fallback-card {
+    background: linear-gradient(160deg, rgba(17, 35, 73, 0.55), rgba(11, 31, 68, 0.38));
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(215, 228, 245, 0.35);
+    border-radius: 18px;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .st-ribbon-drift-1,
     .st-ribbon-drift-2,
     .st-ribbon-drift-3,
-    .st-aura-glow-ring,
-    .st-glass-panel::before {
+    .shape-border,
+    .shape-border-glow,
+    .tab-tl svg path,
+    .tab-br svg path {
         animation: none !important;
     }
 }
