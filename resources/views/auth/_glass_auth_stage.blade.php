@@ -33,10 +33,20 @@
             <path id="mainBeamCore" class="st-beam-orbit-core" pathLength="100" stroke="url(#stOrbitBeamGrad)" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
 
-        <!-- Dark Smoked Transparent Glass Surface (blur(16px), Inset 1px) -->
-        <div id="stGlassPanel" class="shape-glass" aria-hidden="true"></div>
+        <!-- iOS Frosted Dark Glass Surface (Subpixel 28px Creamy Blurred Refraction + iPhone Specular Rim) -->
+        <div id="stGlassPanel" class="shape-glass" aria-hidden="true">
+            <div class="glass-refract-layer">
+                <div class="glass-refract-stage" data-refract-stage="card">
+                    <div class="glass-refract-blur">
+                        @include('auth._auth_ribbons_svg', ['uid' => 'card'])
+                    </div>
+                </div>
+            </div>
+            <div class="glass-tint-surface"></div>
+        </div>
+        <div id="stGlassNoise" class="glass-noise" aria-hidden="true"></div>
 
-        <!-- Inner Glass Penetration Spotlight (Mouse proximity + active input focus illumination) -->
+        <!-- Soft Cursor Spotlight Piercing Through iOS Frosted Glass -->
         <div id="stCursorGlow" class="cursor-glow" aria-hidden="true"></div>
 
         <!-- Center Volumetric Shockwave, Flash & Glowing Diagonal Seam Hub (z-index: 40, Unclipped) -->
@@ -397,9 +407,18 @@
             @endif
         </div>
 
-        <!-- 2 Smoked-Glass Corner Triangles (Tightly Aligned Inside Bounding Box, ~9px Parallel Gap, All Rounded Corners) -->
+        <!-- 2 iOS Frosted Dark Glass Corner Triangles (Tightly Aligned Inside Bounding Box, ~9px Parallel Gap) -->
         <div id="stShardTL" class="tab tab-tl" aria-hidden="true">
-            <div class="tab-backdrop"></div>
+            <div class="tab-backdrop">
+                <div class="glass-refract-layer">
+                    <div class="glass-refract-stage" data-refract-stage="tl">
+                        <div class="glass-refract-blur">
+                            @include('auth._auth_ribbons_svg', ['uid' => 'tl'])
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-tint-surface"></div>
+            </div>
             <div class="tab-energy"></div>
             <svg viewBox="0 0 64 64" fill="none">
                 <path d="M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z"
@@ -410,12 +429,21 @@
         </div>
 
         <div id="stShardBR" class="tab tab-br" aria-hidden="true">
-            <div class="tab-backdrop"></div>
+            <div class="tab-backdrop">
+                <div class="glass-refract-layer">
+                    <div class="glass-refract-stage" data-refract-stage="br">
+                        <div class="glass-refract-blur">
+                            @include('auth._auth_ribbons_svg', ['uid' => 'br'])
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-tint-surface"></div>
+            </div>
             <div class="tab-energy"></div>
             <svg viewBox="0 0 64 64" fill="none">
-                <path d="M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z"
+                <path d="M52 63.5 L14 63.5 Q4 63.5 11 56.5 L56.5 11 Q63.5 4 63.5 14 L63.5 52 Q63.5 63.5 52 63.5 Z"
                       fill="none" stroke="rgba(255, 255, 255, 0.24)" stroke-width="1"/>
-                <path class="tab-stroke-glow" d="M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z"
+                <path class="tab-stroke-glow" d="M52 63.5 L14 63.5 Q4 63.5 11 56.5 L56.5 11 Q63.5 4 63.5 14 L63.5 52 Q63.5 63.5 52 63.5 Z"
                       fill="none" stroke="#E7F7FF" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
         </div>
@@ -436,6 +464,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mainBeamGlow = document.getElementById('mainBeamGlow');
     const mainBeamCore = document.getElementById('mainBeamCore');
     const glassPanel = document.getElementById('stGlassPanel');
+    const glassNoise = document.getElementById('stGlassNoise');
     const cursorGlow = document.getElementById('stCursorGlow');
     const formContent = document.getElementById('stFormContent');
     const shardTL = document.getElementById('stShardTL');
@@ -471,7 +500,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
     // =========================================================================
-    // 1. Rounded SVG Chamfer Path Generator & Concentric Rim/Clip Synchronization
+    // 1. Rounded SVG Chamfer Path Generator & mask-image + Rim Clip Sync (Chromium Safe)
     // =========================================================================
     function buildSmokedGlassPath(w, h, r = 20, cut = 73, t = 16, pad = 0) {
         const x0 = pad, y0 = pad, x1 = w - pad, y1 = h - pad;
@@ -506,34 +535,74 @@ document.addEventListener('DOMContentLoaded', () => {
         const lightHoleD = buildSmokedGlassPath(w, h, 20, 73, 16, 1.5);
         const beamD = buildSmokedGlassPath(w, h, 20, 73, 16, 0.5);
 
-        // Local coordinates for .shape-glass & .cursor-glow (inset: 1px)
+        const glassW = w - rimThickness * 2;
+        const glassH = h - rimThickness * 2;
         const glassLocalD = buildSmokedGlassPath(
-            w - rimThickness * 2,
-            h - rimThickness * 2,
+            glassW,
+            glassH,
             20 - rimThickness,
             73 + rimThickness * (Math.SQRT2 - 2),
             16,
             0
         );
 
+        // SVG data-URI mask preserves Chromium's 28px backdrop-filter blur during 3D rotation
+        const maskSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${glassW} ${glassH}"><path d="${glassLocalD}" fill="#fff"/></svg>`;
+        const maskUri = `url("data:image/svg+xml,${encodeURIComponent(maskSvg)}")`;
+
+        [glassPanel, glassNoise, cursorGlow].forEach((el) => {
+            if (!el) return;
+            el.style.webkitMaskImage = maskUri;
+            el.style.maskImage = maskUri;
+            el.style.webkitMaskSize = '100% 100%';
+            el.style.maskSize = '100% 100%';
+            el.style.webkitMaskRepeat = 'no-repeat';
+            el.style.maskRepeat = 'no-repeat';
+        });
+
         rimBase.style.clipPath = `path(evenodd, "${outerD} ${holeD}")`;
         rimLight.style.clipPath = `path(evenodd, "${outerD} ${lightHoleD}")`;
-        glassPanel.style.clipPath = `path("${glassLocalD}")`;
-        if (cursorGlow) cursorGlow.style.clipPath = `path("${glassLocalD}")`;
 
         mainSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
         mainBeamGlow.setAttribute('d', beamD);
         mainBeamCore.setAttribute('d', beamD);
+
+        syncRefractionOffsets();
     }
+
+    function syncRefractionOffsets() {
+        const sr = stage.getBoundingClientRect();
+        const cw = card3D.offsetWidth;
+        const ch = card3D.offsetHeight;
+        const cardStage = glassPanel.querySelector('[data-refract-stage="card"]');
+        const tlStage = shardTL.querySelector('[data-refract-stage="tl"]');
+        const brStage = shardBR.querySelector('[data-refract-stage="br"]');
+        if (cardStage) {
+            cardStage.style.left = `${-(sr.left + 1)}px`;
+            cardStage.style.top = `${-(sr.top + 1)}px`;
+        }
+        if (tlStage) {
+            tlStage.style.left = `${-sr.left}px`;
+            tlStage.style.top = `${-sr.top}px`;
+        }
+        if (brStage) {
+            brStage.style.left = `${-(sr.left + cw - 64)}px`;
+            brStage.style.top = `${-(sr.top + ch - 64)}px`;
+        }
+    }
+
+    window.addEventListener('resize', syncRefractionOffsets, { passive: true });
+    window.addEventListener('scroll', syncRefractionOffsets, { passive: true });
 
     const shapeObserver = new ResizeObserver(syncCardShapeGeometry);
     shapeObserver.observe(card3D);
     syncCardShapeGeometry();
 
     // =========================================================================
-    // 2. Penetrating Spotlight + Active Field Illumination + Spring 3D Tilt
+    // 2. Super-Supple Global 60fps 3D Tilt (±11deg, ±7px, ease=0.085) + Cursor Spotlight
     // =========================================================================
-    let tx = 0, ty = 0, cx = 0, cy = 0, vx = 0, vy = 0; // tilt target, current, velocity
+    let tx = 0, ty = 0, cx = 0, cy = 0, vx = 0, vy = 0; // rotateX, rotateY & spring velocity
+    let tShiftX = 0, tShiftY = 0, cShiftX = 0, cShiftY = 0; // ±7px subtle card follow
     let mx = 0, my = 0, smx = 0, smy = 0, near = 0.25, snear = 0.25;
 
     function focusSpotlightAtElement(el) {
@@ -550,43 +619,49 @@ document.addEventListener('DOMContentLoaded', () => {
         mx = smx = initialRect.width * 0.5;
         my = smy = initialRect.height * 0.35;
 
-        window.addEventListener('pointermove', (e) => {
+        window.addEventListener('mousemove', (e) => {
             if (isBusy) {
                 tx = 0;
                 ty = 0;
+                tShiftX = 0;
+                tShiftY = 0;
                 near = 0.25;
                 return;
             }
             const r = stage.getBoundingClientRect();
-            const proximityRadius = 150;
-            const inProximity =
-                e.clientX >= r.left - proximityRadius &&
-                e.clientX <= r.right + proximityRadius &&
-                e.clientY >= r.top - proximityRadius &&
-                e.clientY <= r.bottom + proximityRadius;
+            const centerX = r.left + r.width / 2;
+            const centerY = r.top + r.height / 2;
+            const proximityRadius = 220;
 
+            const distEdge = Math.max(
+                0,
+                r.left - e.clientX,
+                e.clientX - r.right,
+                r.top - e.clientY,
+                e.clientY - r.bottom
+            );
+            const inProximity = distEdge <= proximityRadius;
             pointerInsideProximity = inProximity;
 
             if (inProximity) {
-                const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-                const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-                ty = Math.max(-1.25, Math.min(1.25, dx)) * 8;   // rotateY (±10deg max)
-                tx = Math.max(-1.25, Math.min(1.25, dy)) * -8;  // rotateX (±10deg max)
+                const dx = Math.max(-1, Math.min(1, (e.clientX - centerX) / (r.width / 2 + proximityRadius * 0.35)));
+                const dy = Math.max(-1, Math.min(1, (e.clientY - centerY) / (r.height / 2 + proximityRadius * 0.35)));
+                const falloff = 1 - Math.min(distEdge / proximityRadius, 1);
+                const strength = 0.42 + 0.58 * falloff;
+
+                ty = dx * 11 * strength;        // ±11deg rotateY
+                tx = -dy * 11 * strength;       // ±11deg rotateX
+                tShiftX = dx * 7 * strength;    // ±7px horizontal follow
+                tShiftY = dy * 7 * strength;    // ±7px vertical follow
+
                 mx = e.clientX - r.left;
                 my = e.clientY - r.top;
-
-                const distEdge = Math.max(
-                    0,
-                    r.left - e.clientX,
-                    e.clientX - r.right,
-                    r.top - e.clientY,
-                    e.clientY - r.bottom
-                );
-                const weight = 1 - Math.min(distEdge / proximityRadius, 1);
-                near = 0.25 + 0.75 * weight;
+                near = 0.25 + 0.75 * falloff;
             } else {
                 tx = 0;
                 ty = 0;
+                tShiftX = 0;
+                tShiftY = 0;
                 if (activeInput) {
                     focusSpotlightAtElement(activeInput);
                 } else {
@@ -599,30 +674,37 @@ document.addEventListener('DOMContentLoaded', () => {
             pointerInsideProximity = false;
             tx = 0;
             ty = 0;
+            tShiftX = 0;
+            tShiftY = 0;
             if (activeInput) {
                 focusSpotlightAtElement(activeInput);
             } else {
                 near = 0.25;
             }
         };
-        window.addEventListener('pointerleave', resetPointer);
+        window.addEventListener('mouseleave', resetPointer);
         document.addEventListener('mouseleave', resetPointer);
 
+        const ease = 0.085;
         (function loop() {
-            // Spring physics with smooth wobble & settle
-            vx += (tx - cx) * 0.07; vx *= 0.84; cx += vx;
-            vy += (ty - cy) * 0.07; vy *= 0.84; cy += vy;
+            // Spring-inertia physics with smooth ease=0.085 response
+            vx += (tx - cx) * ease; vx *= 0.78; cx += vx;
+            vy += (ty - cy) * ease; vy *= 0.78; cy += vy;
+            cShiftX += (tShiftX - cShiftX) * ease;
+            cShiftY += (tShiftY - cShiftY) * ease;
             smx += (mx - smx) * 0.16;
             smy += (my - smy) * 0.16;
             snear += (near - snear) * 0.12;
 
             stage.style.setProperty('--rx', `${cx.toFixed(3)}deg`);
             stage.style.setProperty('--ry', `${cy.toFixed(3)}deg`);
+            stage.style.setProperty('--tx', `${cShiftX.toFixed(2)}px`);
+            stage.style.setProperty('--ty', `${cShiftY.toFixed(2)}px`);
             stage.style.setProperty('--mx', `${smx.toFixed(1)}px`);
             stage.style.setProperty('--my', `${smy.toFixed(1)}px`);
             stage.style.setProperty('--near', snear.toFixed(3));
-            stage.style.setProperty('--parallax-x', `${(cy * -0.4).toFixed(2)}px`);
-            stage.style.setProperty('--parallax-y', `${(cx * 0.4).toFixed(2)}px`);
+            stage.style.setProperty('--parallax-x', `${(cy * -0.42).toFixed(2)}px`);
+            stage.style.setProperty('--parallax-y', `${(cx * 0.42).toFixed(2)}px`);
 
             requestAnimationFrame(loop);
         })();
@@ -750,10 +832,10 @@ document.addEventListener('DOMContentLoaded', () => {
         );
         shardBR.animate(
             [
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.375)` },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.581)`, offset: 0.28 },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.306)`, offset: 0.60 },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.375)` },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.375)` },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.581)`, offset: 0.28 },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.306)`, offset: 0.60 },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.375)` },
             ],
             { duration: 240, easing: 'ease-out', fill: 'forwards' }
         );
@@ -811,8 +893,8 @@ document.addEventListener('DOMContentLoaded', () => {
         );
         const brIn = shardBR.animate(
             [
-                { transform: 'translate(0px, 0px) rotate(180deg) scale(1)' },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(180deg) scale(1.375)` },
+                { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.375)` },
             ],
             glideInOpts
         );
@@ -863,8 +945,8 @@ document.addEventListener('DOMContentLoaded', () => {
         );
         const brOut = shardBR.animate(
             [
-                { transform: `translate(${deltas.brX}px, ${deltas.brY}px) rotate(180deg) scale(1.375)` },
-                { transform: 'translate(0px, 0px) rotate(180deg) scale(1)' },
+                { transform: `translate(${deltas.brX}px, ${deltas.brY}px) rotate(0deg) scale(1.375)` },
+                { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
             ],
             returnOpts
         );
@@ -893,6 +975,8 @@ document.addEventListener('DOMContentLoaded', () => {
         isBusy = true;
         tx = 0;
         ty = 0;
+        tShiftX = 0;
+        tShiftY = 0;
         near = 0.25;
 
         if (isReducedMotion) {
@@ -977,6 +1061,8 @@ document.addEventListener('DOMContentLoaded', () => {
         isBusy = true;
         tx = 0;
         ty = 0;
+        tShiftX = 0;
+        tShiftY = 0;
         near = 0.25;
 
         // Play full 1150ms collision + shockwave + return sequence with strictly locked card height, then submit

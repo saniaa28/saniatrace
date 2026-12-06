@@ -266,6 +266,19 @@
     z-index: 0;
 }
 
+.st-ribbons-viewport {
+    position: absolute;
+    inset: -12%;
+    width: 124%;
+    height: 124%;
+}
+
+.st-ribbons-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
 .st-ribbon-drift-1 {
     animation: stRibbonDrift1 22s ease-in-out infinite alternate;
     transform-origin: center;
@@ -296,32 +309,27 @@
     100% { transform: translate3d(16px, 12px, 0); }
 }
 
-/* Shared Parent Custom Properties (.login-wrap) */
+/* Shared Parent Custom Properties & 950px Stage Perspective (.login-wrap / .auth-stage) */
 .login-wrap {
     --mx: 50%;
     --my: 50%;
     --near: 0.28;
     --rx: 0deg;
     --ry: 0deg;
+    --tx: 0px;
+    --ty: 0px;
     --parallax-x: 0px;
     --parallax-y: 0px;
     position: relative;
     width: min(490px, 92vw);
-    perspective: 1200px;
+    perspective: 950px;
 }
 
-.login-tilt {
-    position: relative;
-    overflow: visible;
-    transform-style: preserve-3d;
-    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    will-change: transform;
-}
-
+/* Outer Impact Shake Container (Isolated from Card 3D Tilt Transform) */
 .st-shock-shake-wrap {
     position: relative;
     overflow: visible;
-    will-change: transform;
+    transform-origin: center;
 }
 
 .st-shock-shake-wrap.is-impact-shaking {
@@ -335,6 +343,13 @@
     60%  { transform: translate(-2px, -2px) scale(1.008); }
     80%  { transform: translate(2px, 1px) scale(0.998); }
     100% { transform: translate(0, 0) scale(1); }
+}
+
+/* 3D Tilt Wrapper: NO CSS transition on transform, NO preserve-3d, NO isolation: isolate (keeps Chromium backdrop-filter alive!) */
+.login-tilt {
+    position: relative;
+    overflow: visible;
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
 }
 
 /* Static 1px Glass Rim Base (Hollow chamfer ring so interior stays transparent) */
@@ -396,59 +411,100 @@
     animation: stPathOrbit 4.5s linear infinite;
 }
 
-/* Darker Smoked Transparent Glass Surface (rgba(6, 12, 26, 0.56) + blur(18px) for High Contrast) */
+/* iOS Frosted Dark Glass Surface (blur(28px) saturate(180%) brightness(1.06) + Subpixel Refract Layer) */
 .shape-glass {
     position: absolute;
     inset: 1px;
-    background: linear-gradient(
-        145deg,
-        rgba(10, 18, 38, 0.52) 0%,
-        rgba(6, 12, 26, 0.56) 55%,
-        rgba(8, 16, 36, 0.62) 100%
-    );
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.16),
-        0 28px 65px rgba(0, 0, 0, 0.72);
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     z-index: 3;
 }
 
-/* Inner Glass Penetration Spotlight (Tracks cursor proximity + active input focus light) */
+.glass-refract-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.glass-refract-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #030712;
+    background-image:
+        radial-gradient(ellipse at 50% 48%, rgba(15, 36, 77, 0.24) 0%, rgba(7, 16, 34, 0.90) 54%, #030712 100%),
+        linear-gradient(155deg, #030712 0%, #050C1B 50%, #071022 100%);
+    pointer-events: none;
+}
+
+.glass-refract-blur {
+    position: absolute;
+    inset: -12%;
+    width: 124%;
+    height: 124%;
+    filter: blur(26px) saturate(120%) brightness(0.88);
+    -webkit-filter: blur(26px) saturate(120%) brightness(0.88);
+}
+
+.glass-tint-surface {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(12, 15, 24, 0.56) 35%,
+        rgba(6, 9, 16, 0.66) 75%,
+        rgba(255, 255, 255, 0.04) 100%
+    );
+    backdrop-filter: blur(28px) saturate(180%) brightness(1.06);
+    -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.06);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset 1px 0 1px rgba(255, 255, 255, 0.12),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+}
+
+/* Ultra-Fine Frosted Matte Grain Layer */
+.glass-noise {
+    position: absolute;
+    inset: 1px;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    z-index: 4;
+}
+
+/* Soft Cursor Spotlight Piercing Through iOS Frosted Glass */
 .cursor-glow {
     position: absolute;
     inset: 1px;
     pointer-events: none;
     mix-blend-mode: screen;
     opacity: var(--near);
-    z-index: 4;
-    background:
-        radial-gradient(
-            circle 410px at var(--mx) var(--my),
-            rgba(59, 130, 246, 0.24) 0%,
-            rgba(147, 197, 253, 0.10) 42%,
-            transparent 72%
-        ),
-        radial-gradient(
-            circle 32px at var(--mx) var(--my),
-            rgba(231, 247, 255, 0.24),
-            transparent 100%
-        );
+    z-index: 5;
+    background: radial-gradient(
+        circle 280px at var(--mx) var(--my),
+        rgba(96, 165, 250, 0.22) 0%,
+        rgba(190, 220, 255, 0.10) 40%,
+        transparent 72%
+    );
 }
 
 .login-content {
     position: relative;
     padding: 36px 40px;
     z-index: 15;
-    transform-style: preserve-3d;
-    transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
-                filter 260ms cubic-bezier(0.22, 1, 0.36, 1),
-                transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+                filter 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .login-content > * {
-    transform: translate3d(var(--parallax-x), var(--parallax-y), 20px);
-    will-change: transform;
+    transform: translate3d(var(--parallax-x), var(--parallax-y), 0px);
 }
 
 @media (max-width: 480px) {
@@ -483,28 +539,34 @@
 .tab-br {
     bottom: 0;
     right: 0;
-    transform: rotate(180deg);
 }
 
 .tab-backdrop {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        145deg,
-        rgba(10, 18, 38, 0.56) 0%,
-        rgba(6, 12, 26, 0.62) 100%
-    );
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    clip-path: path('M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z');
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z' fill='%23fff'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z' fill='%23fff'/%3E%3C/svg%3E");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+}
+
+.tab-br .tab-backdrop,
+.tab-br .tab-energy {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M52 63.5 L14 63.5 Q4 63.5 11 56.5 L56.5 11 Q63.5 4 63.5 14 L63.5 52 Q63.5 63.5 52 63.5 Z' fill='%23fff'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M52 63.5 L14 63.5 Q4 63.5 11 56.5 L56.5 11 Q63.5 4 63.5 14 L63.5 52 Q63.5 63.5 52 63.5 Z' fill='%23fff'/%3E%3C/svg%3E");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
 }
 
 /* Energized Solid-Glossy Royal Blue Overlay on Corner Shards During Collision */
 .tab-energy {
     position: absolute;
     inset: 0;
-    clip-path: path('M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z');
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z' fill='%23fff'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z' fill='%23fff'/%3E%3C/svg%3E");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
     background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 50%, #2563EB 100%);
     box-shadow:
         inset 0 1px 2px rgba(231, 247, 255, 0.90),
@@ -578,7 +640,6 @@
     overflow: visible;
     pointer-events: none;
     z-index: 40;
-    transform: translateZ(30px);
 }
 
 /* Sharp 2px Diagonal Energy Seam (#E7F7FF) Between Merged 88px Glossy Shards */
@@ -826,15 +887,19 @@
 /* Default styling for standalone sub-auth views (e.g. reset-password) */
 .st-fallback-card {
     background: linear-gradient(
-        145deg,
-        rgba(10, 18, 38, 0.52) 0%,
-        rgba(6, 12, 26, 0.56) 55%,
-        rgba(8, 16, 36, 0.62) 100%
+        135deg,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(18, 24, 38, 0.46) 35%,
+        rgba(10, 14, 24, 0.56) 75%,
+        rgba(255, 255, 255, 0.05) 100%
     );
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border: 1px solid rgba(190, 220, 255, 0.20);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 28px 65px rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(28px) saturate(180%) brightness(1.06);
+    -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.06);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset 1px 0 1px rgba(255, 255, 255, 0.12),
+        0 24px 60px rgba(0, 0, 0, 0.65);
     border-radius: 20px;
 }
 
