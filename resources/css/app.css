@@ -378,16 +378,14 @@
 }
 
 .st-shock-shake-wrap.is-impact-shaking {
-    animation: impactShake 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    animation: impactShake 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes impactShake {
-    0%   { transform: translate(0, 0) scale(1); }
-    20%  { transform: translate(-3px, 2px) scale(1.018); }
-    40%  { transform: translate(3px, -2px) scale(0.992); }
-    60%  { transform: translate(-2px, -2px) scale(1.008); }
-    80%  { transform: translate(2px, 1px) scale(0.998); }
-    100% { transform: translate(0, 0) scale(1); }
+    0%   { transform: scale(1); }
+    35%  { transform: scale(1.012); }
+    70%  { transform: scale(0.997); }
+    100% { transform: scale(1); }
 }
 
 /* 3D Tilt Wrapper: ONLY element using will-change: transform, GPU-locked */
@@ -759,7 +757,7 @@
     z-index: 38;
 }
 
-/* Ring 1 (Thick Volumetric Blue Aura: 100x100, border 14px, blur 7px) */
+/* Ring 1 (Soft Feathered Ripple Ring: 100x100, border 10px, blur 12px) */
 #shockwave-ring-1 {
     position: absolute;
     top: 50%;
@@ -767,17 +765,17 @@
     width: 100px;
     height: 100px;
     border-radius: 9999px;
-    border: 14px solid rgba(59, 130, 246, 0.85);
+    border: 10px solid rgba(96, 165, 250, 0.48);
     box-shadow:
-        0 0 36px rgba(96, 165, 250, 0.95),
-        inset 0 0 28px rgba(147, 197, 253, 0.90);
-    filter: blur(7px);
+        0 0 38px rgba(59, 130, 246, 0.55),
+        inset 0 0 28px rgba(147, 197, 253, 0.45);
+    filter: blur(12px);
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.7);
+    transform: translate(-50%, -50%) scale(0.65);
     z-index: 41;
 }
 
-/* Crisp 3px Bright Core Ring Centered Inside Ring 1 */
+/* Soft Inner Mist Accent Inside Ring 1 */
 #shockwave-ring-1-core {
     position: absolute;
     top: 50%;
@@ -785,15 +783,15 @@
     width: 100px;
     height: 100px;
     border-radius: 9999px;
-    border: 3px solid rgba(231, 247, 255, 0.92);
-    box-shadow: 0 0 20px rgba(231, 247, 255, 0.85);
-    filter: blur(1.5px);
+    border: 2px solid rgba(231, 247, 255, 0.38);
+    box-shadow: 0 0 18px rgba(147, 197, 253, 0.35);
+    filter: blur(6px);
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.7);
+    transform: translate(-50%, -50%) scale(0.65);
     z-index: 42;
 }
 
-/* Ring 2 (Echo Shockwave: +100ms delay, border 8px, blur 12px, scale up to 4.2) */
+/* Ring 2 (Dreamy Secondary Glass Ripple: +110ms delay, border 6px, blur 18px) */
 #shockwave-ring-2 {
     position: absolute;
     top: 50%;
@@ -801,11 +799,11 @@
     width: 100px;
     height: 100px;
     border-radius: 9999px;
-    border: 8px solid rgba(37, 99, 235, 0.70);
-    box-shadow: 0 0 40px rgba(59, 130, 246, 0.85);
-    filter: blur(12px);
+    border: 6px solid rgba(56, 189, 248, 0.32);
+    box-shadow: 0 0 42px rgba(56, 189, 248, 0.35);
+    filter: blur(18px);
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.7);
+    transform: translate(-50%, -50%) scale(0.65);
     z-index: 40;
 }
 

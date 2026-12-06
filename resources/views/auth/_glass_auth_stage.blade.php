@@ -818,88 +818,96 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function triggerCollisionImpact(d, shockwaveDuration = 650) {
-        // 1) Physical Impact Shake on Outer Shake Wrapper (240ms)
+        // 1) Soft Breathing Card Pulse (380ms elastic scale micro-pulse, zero harsh X/Y shake)
         if (shakeWrap) {
             shakeWrap.classList.remove('is-impact-shaking');
             void shakeWrap.offsetWidth;
             shakeWrap.classList.add('is-impact-shaking');
-            setTimeout(() => shakeWrap.classList.remove('is-impact-shaking'), 260);
+            setTimeout(() => shakeWrap.classList.remove('is-impact-shaking'), 390);
         }
 
         // 2) Central 2px Glowing Diagonal Energy Seam (#E7F7FF)
         if (energySeam) {
             energySeam.animate(
                 [
-                    { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(0.4)', opacity: 0 },
-                    { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(1.05)', opacity: 1, offset: 0.20 },
-                    { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(0.95)', opacity: 0.94, offset: 0.65 },
                     { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(0.45)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(1.0)', opacity: 0.88, offset: 0.24 },
+                    { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(0.92)', opacity: 0.65, offset: 0.65 },
+                    { transform: 'translate(-50%, -50%) rotate(-45deg) scaleX(0.5)', opacity: 0 },
                 ],
                 { duration: Math.min(400, shockwaveDuration), easing: EASE, fill: 'forwards' }
             );
         }
 
-        // 3) Central Radial Energy Flash Lighting Up Dark Smoked Glass
+        // 3) Soft Central Radial Light Bloom Across Smoked Glass
         if (centerFlash) {
             centerFlash.animate(
                 [
-                    { transform: 'translate(-50%, -50%) scale(0.35)', opacity: 0 },
-                    { transform: 'translate(-50%, -50%) scale(0.75)', opacity: 1, offset: 0.16 },
-                    { transform: 'translate(-50%, -50%) scale(1.20)', opacity: 0.72, offset: 0.48 },
-                    { transform: 'translate(-50%, -50%) scale(1.65)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) scale(0.4)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) scale(0.82)', opacity: 0.65, offset: 0.24 },
+                    { transform: 'translate(-50%, -50%) scale(1.22)', opacity: 0.32, offset: 0.65 },
+                    { transform: 'translate(-50%, -50%) scale(1.6)', opacity: 0 },
                 ],
                 { duration: shockwaveDuration, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
             );
         }
 
-        // 4) Central 88px Box Impact Pulse (scale 1.15 -> 1 relative to 1.375x)
+        // 4) Gentle Central Unified Box Breathing Pulse (1 -> 1.06 -> 1 relative to 1.375x)
         shardTL.animate(
             [
                 { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.375)` },
-                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.581)`, offset: 0.28 },
-                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.306)`, offset: 0.60 },
+                { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.4575)`, offset: 0.42 },
                 { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.375)` },
             ],
-            { duration: 240, easing: 'ease-out', fill: 'forwards' }
+            { duration: 320, easing: EASE, fill: 'forwards' }
         );
         shardBR.animate(
             [
                 { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.375)` },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.581)`, offset: 0.28 },
-                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.306)`, offset: 0.60 },
+                { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.4575)`, offset: 0.42 },
                 { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.375)` },
             ],
-            { duration: 240, easing: 'ease-out', fill: 'forwards' }
+            { duration: 320, easing: EASE, fill: 'forwards' }
         );
 
-        // 5) Thick Volumetric Shockwave Rings at z-index: 40 (480ms on fast submit, 650ms on switch)
+        // 5) Soft Feathered Ripple Rings at z-index: 40 (dreamy smooth fade: 0 -> 0.68 -> 0.30 -> 0)
         const ring1Keyframes = [
-            { transform: 'translate(-50%, -50%) scale(0.7)', opacity: 0 },
-            { transform: 'translate(-50%, -50%) scale(1.18)', opacity: 1, offset: 0.15 },
-            { transform: 'translate(-50%, -50%) scale(2.22)', opacity: 0.85, offset: 0.50 },
-            { transform: 'translate(-50%, -50%) scale(3.6)', opacity: 0 },
+            { transform: 'translate(-50%, -50%) scale(0.65)', opacity: 0 },
+            { transform: 'translate(-50%, -50%) scale(1.52)', opacity: 0.68, offset: 0.25 },
+            { transform: 'translate(-50%, -50%) scale(2.72)', opacity: 0.30, offset: 0.65 },
+            { transform: 'translate(-50%, -50%) scale(3.5)', opacity: 0 },
         ];
         const ring1Timing = { duration: shockwaveDuration, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' };
 
         if (shockwave1) shockwave1.animate(ring1Keyframes, ring1Timing);
-        if (shockwaveCore) shockwaveCore.animate(ring1Keyframes, ring1Timing);
+        if (shockwaveCore) {
+            shockwaveCore.animate(
+                [
+                    { transform: 'translate(-50%, -50%) scale(0.65)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) scale(1.52)', opacity: 0.48, offset: 0.25 },
+                    { transform: 'translate(-50%, -50%) scale(2.72)', opacity: 0.20, offset: 0.65 },
+                    { transform: 'translate(-50%, -50%) scale(3.5)', opacity: 0 },
+                ],
+                ring1Timing
+            );
+        }
         if (shockwave2) {
-            const ring2Delay = Math.round(shockwaveDuration * 0.14);
+            const ring2Delay = 110;
             shockwave2.animate(
                 [
-                    { transform: 'translate(-50%, -50%) scale(0.7)', opacity: 0 },
-                    { transform: 'translate(-50%, -50%) scale(1.28)', opacity: 0.95, offset: 0.15 },
-                    { transform: 'translate(-50%, -50%) scale(2.55)', opacity: 0.78, offset: 0.50 },
-                    { transform: 'translate(-50%, -50%) scale(4.2)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) scale(0.65)', opacity: 0 },
+                    { transform: 'translate(-50%, -50%) scale(1.60)', opacity: 0.54, offset: 0.25 },
+                    { transform: 'translate(-50%, -50%) scale(2.85)', opacity: 0.24, offset: 0.65 },
+                    { transform: 'translate(-50%, -50%) scale(3.5)', opacity: 0 },
                 ],
-                { duration: Math.max(260, shockwaveDuration - ring2Delay), delay: ring2Delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+                { duration: Math.max(280, shockwaveDuration - ring2Delay), delay: ring2Delay, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
             );
         }
 
-        // 6) Outer Card Border Surge When Shockwave Hits Rim
+        // 6) Gentle Outer Card Border Glow When Ripple Reaches Rim
         setTimeout(() => {
             card3D.classList.add('is-border-surging');
-            setTimeout(() => card3D.classList.remove('is-border-surging'), 300);
+            setTimeout(() => card3D.classList.remove('is-border-surging'), 280);
         }, 120);
     }
 
