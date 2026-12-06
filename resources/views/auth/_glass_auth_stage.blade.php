@@ -546,18 +546,13 @@ document.addEventListener('DOMContentLoaded', () => {
             0
         );
 
-        // SVG data-URI mask preserves Chromium's 28px backdrop-filter blur during 3D rotation
-        const maskSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${glassW} ${glassH}"><path d="${glassLocalD}" fill="#fff"/></svg>`;
-        const maskUri = `url("data:image/svg+xml,${encodeURIComponent(maskSvg)}")`;
-
+        // Use clip-path: path(...) cleanly on outer wrappers (NO mask-image alongside backdrop-filter!)
+        const cardClipPath = `path("${glassLocalD}")`;
         [glassPanel, glassNoise, cursorGlow].forEach((el) => {
             if (!el) return;
-            el.style.webkitMaskImage = maskUri;
-            el.style.maskImage = maskUri;
-            el.style.webkitMaskSize = '100% 100%';
-            el.style.maskSize = '100% 100%';
-            el.style.webkitMaskRepeat = 'no-repeat';
-            el.style.maskRepeat = 'no-repeat';
+            el.style.webkitMaskImage = '';
+            el.style.maskImage = '';
+            el.style.clipPath = cardClipPath;
         });
 
         rimBase.style.clipPath = `path(evenodd, "${outerD} ${holeD}")`;
@@ -686,6 +681,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.addEventListener('mouseleave', resetPointer);
 
         const ease = 0.085;
+        let lastRx = 999, lastRy = 999, lastTx = 999, lastTy = 999;
+        let lastMx = -1, lastMy = -1, lastNear = -1;
+
         (function loop() {
             // Spring-inertia physics with smooth ease=0.085 response
             vx += (tx - cx) * ease; vx *= 0.78; cx += vx;
@@ -696,15 +694,46 @@ document.addEventListener('DOMContentLoaded', () => {
             smy += (my - smy) * 0.16;
             snear += (near - snear) * 0.12;
 
-            stage.style.setProperty('--rx', `${cx.toFixed(3)}deg`);
-            stage.style.setProperty('--ry', `${cy.toFixed(3)}deg`);
-            stage.style.setProperty('--tx', `${cShiftX.toFixed(2)}px`);
-            stage.style.setProperty('--ty', `${cShiftY.toFixed(2)}px`);
-            stage.style.setProperty('--mx', `${smx.toFixed(1)}px`);
-            stage.style.setProperty('--my', `${smy.toFixed(1)}px`);
-            stage.style.setProperty('--near', snear.toFixed(3));
-            stage.style.setProperty('--parallax-x', `${(cy * -0.42).toFixed(2)}px`);
-            stage.style.setProperty('--parallax-y', `${(cx * 0.42).toFixed(2)}px`);
+            const tiltChanged =
+                Math.abs(cx - lastRx) > 0.01 ||
+                Math.abs(cy - lastRy) > 0.01 ||
+                Math.abs(cShiftX - lastTx) > 0.01 ||
+                Math.abs(cShiftY - lastTy) > 0.01;
+
+            if (tiltChanged) {
+                lastRx = cx;
+                lastRy = cy;
+                lastTx = cShiftX;
+                lastTy = cShiftY;
+
+                const rxStr = cx.toFixed(2);
+                const ryStr = cy.toFixed(2);
+                const txStr = cShiftX.toFixed(2);
+                const tyStr = cShiftY.toFixed(2);
+
+                card3D.style.transform = `translate3d(${txStr}px, ${tyStr}px, 0px) rotateX(${rxStr}deg) rotateY(${ryStr}deg)`;
+                stage.style.setProperty('--rx', `${rxStr}deg`);
+                stage.style.setProperty('--ry', `${ryStr}deg`);
+                stage.style.setProperty('--tx', `${txStr}px`);
+                stage.style.setProperty('--ty', `${tyStr}px`);
+                stage.style.setProperty('--parallax-x', `${(cy * -0.42).toFixed(2)}px`);
+                stage.style.setProperty('--parallax-y', `${(cx * 0.42).toFixed(2)}px`);
+            }
+
+            const lightChanged =
+                Math.abs(smx - lastMx) > 0.01 ||
+                Math.abs(smy - lastMy) > 0.01 ||
+                Math.abs(snear - lastNear) > 0.01;
+
+            if (lightChanged) {
+                lastMx = smx;
+                lastMy = smy;
+                lastNear = snear;
+
+                stage.style.setProperty('--mx', `${smx.toFixed(2)}px`);
+                stage.style.setProperty('--my', `${smy.toFixed(2)}px`);
+                stage.style.setProperty('--near', snear.toFixed(2));
+            }
 
             requestAnimationFrame(loop);
         })();

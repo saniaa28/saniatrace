@@ -345,19 +345,21 @@
     100% { transform: translate(0, 0) scale(1); }
 }
 
-/* 3D Tilt Wrapper: NO CSS transition on transform, NO preserve-3d, NO isolation: isolate (keeps Chromium backdrop-filter alive!) */
+/* 3D Tilt Wrapper: GPU-locked (backface-visibility: hidden), NO CSS transition on transform */
 .login-tilt {
     position: relative;
     overflow: visible;
-    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg);
 }
 
-/* Static 1px Glass Rim Base (Hollow chamfer ring so interior stays transparent) */
+/* Static 1px Glass Rim Base (z-index: 3, Hollow chamfer ring) */
 .rim-base {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 1;
+    z-index: 3;
     background: linear-gradient(
         145deg,
         rgba(190, 220, 255, 0.24) 0%,
@@ -366,12 +368,12 @@
     );
 }
 
-/* Border Proximity Specular Rim Layer (~220px radial glow masked to 1.5px ring) */
+/* Border Proximity Specular Rim Layer (~220px radial glow masked to 1.5px ring, z-index: 3) */
 .rim-glow {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 2;
+    z-index: 3;
     filter:
         drop-shadow(0 0 6px rgb(96 165 250 / .75))
         drop-shadow(0 0 14px rgb(37 99 235 / .45));
@@ -390,14 +392,14 @@
     );
 }
 
-/* Continuous 360° Running SVG Path Beam (Lapis 1 Core + Lapis 2 feGaussianBlur Aura) */
+/* Continuous 360° Running SVG Path Beam (z-index: 4 Above Glass & Spotlight) */
 .st-card-outline-svg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 12;
+    z-index: 4;
     overflow: visible;
 }
 
@@ -411,13 +413,15 @@
     animation: stPathOrbit 4.5s linear infinite;
 }
 
-/* iOS Frosted Dark Glass Surface (blur(28px) saturate(180%) brightness(1.06) + Subpixel Refract Layer) */
+/* iOS Frosted Dark Glass Surface (z-index: 1, clipped cleanly with clip-path, GPU-locked) */
 .shape-glass {
     position: absolute;
     inset: 1px;
     overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    z-index: 3;
+    z-index: 1;
 }
 
 .glass-refract-layer {
@@ -452,6 +456,8 @@
 .glass-tint-surface {
     position: absolute;
     inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     background: linear-gradient(
         135deg,
         rgba(255, 255, 255, 0.08) 0%,
@@ -468,7 +474,7 @@
     pointer-events: none;
 }
 
-/* Ultra-Fine Frosted Matte Grain Layer */
+/* Ultra-Fine Frosted Matte Grain Layer (z-index: 1) */
 .glass-noise {
     position: absolute;
     inset: 1px;
@@ -476,21 +482,21 @@
     opacity: 0.025;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 160px 160px;
-    z-index: 4;
+    z-index: 1;
 }
 
-/* Soft Cursor Spotlight Piercing Through iOS Frosted Glass */
+/* Soft Cursor Spotlight (z-index: 2, mix-blend-mode: normal to eliminate GPU flicker) */
 .cursor-glow {
     position: absolute;
     inset: 1px;
     pointer-events: none;
-    mix-blend-mode: screen;
+    mix-blend-mode: normal;
     opacity: var(--near);
-    z-index: 5;
+    z-index: 2;
     background: radial-gradient(
         circle 280px at var(--mx) var(--my),
         rgba(96, 165, 250, 0.22) 0%,
-        rgba(190, 220, 255, 0.10) 40%,
+        rgba(190, 220, 255, 0.08) 40%,
         transparent 72%
     );
 }
@@ -498,7 +504,7 @@
 .login-content {
     position: relative;
     padding: 36px 40px;
-    z-index: 15;
+    z-index: 10;
     transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
                 filter 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -521,14 +527,15 @@
     pointer-events: none;
 }
 
-/* Bounding-Box Aligned Smoked-Glass Corner Triangles (Never Exceed Box Edges, Never Empty Outline) */
+/* Bounding-Box Aligned Smoked-Glass Corner Triangles (z-index: 20, clip-path instead of mask-image, GPU-locked) */
 .tab {
     position: absolute;
     width: 64px;
     height: 64px;
     pointer-events: none;
-    z-index: 30;
-    will-change: transform, opacity;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    z-index: 20;
 }
 
 .tab-tl {
@@ -545,28 +552,21 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z' fill='%23fff'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z' fill='%23fff'/%3E%3C/svg%3E");
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    clip-path: path('M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z');
 }
 
 .tab-br .tab-backdrop,
 .tab-br .tab-energy {
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M52 63.5 L14 63.5 Q4 63.5 11 56.5 L56.5 11 Q63.5 4 63.5 14 L63.5 52 Q63.5 63.5 52 63.5 Z' fill='%23fff'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M52 63.5 L14 63.5 Q4 63.5 11 56.5 L56.5 11 Q63.5 4 63.5 14 L63.5 52 Q63.5 63.5 52 63.5 Z' fill='%23fff'/%3E%3C/svg%3E");
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
+    clip-path: path('M52 63.5 L14 63.5 Q4 63.5 11 56.5 L56.5 11 Q63.5 4 63.5 14 L63.5 52 Q63.5 63.5 52 63.5 Z');
 }
 
 /* Energized Solid-Glossy Royal Blue Overlay on Corner Shards During Collision */
 .tab-energy {
     position: absolute;
     inset: 0;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z' fill='%23fff'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z' fill='%23fff'/%3E%3C/svg%3E");
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
+    clip-path: path('M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z');
     background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 50%, #2563EB 100%);
     box-shadow:
         inset 0 1px 2px rgba(231, 247, 255, 0.90),
@@ -657,7 +657,7 @@
     z-index: 45;
 }
 
-/* Central Radial Energy Flash Lighting Up Smoked Glass on Impact */
+/* Central Radial Energy Flash (mix-blend-mode: normal for zero GPU compositing flicker) */
 .st-center-flash {
     position: absolute;
     top: 50%;
@@ -667,12 +667,12 @@
     border-radius: 9999px;
     background: radial-gradient(
         circle,
-        rgba(231, 247, 255, 0.78) 0%,
-        rgba(96, 165, 250, 0.58) 26%,
-        rgba(37, 99, 235, 0.30) 52%,
+        rgba(231, 247, 255, 0.55) 0%,
+        rgba(96, 165, 250, 0.42) 26%,
+        rgba(37, 99, 235, 0.22) 52%,
         transparent 74%
     );
-    mix-blend-mode: screen;
+    mix-blend-mode: normal;
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.35);
     z-index: 38;
@@ -757,10 +757,8 @@
     position: relative;
     height: 46px;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(10, 16, 30, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     overflow: hidden;
     transition: border-color 240ms ease, box-shadow 240ms ease, background-color 240ms ease;
 }
