@@ -1060,13 +1060,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (okBox) { okBox.textContent = ''; okBox.classList.add('hidden'); }
     }
 
-    async function handleFormSubmit(form, modeKey) {
-        if (isBusy) return;
+    function handleFormSubmit(e, form, modeKey) {
+        if (isBusy) {
+            e.preventDefault();
+            return;
+        }
         const panel = PANELS[modeKey];
         resetErrors(panel);
 
         const firstBad = Array.from(form.elements).find((el) => el.willValidate && !el.checkValidity());
         if (firstBad) {
+            e.preventDefault();
             shakeBox(firstBad);
             firstBad.focus();
             const map = {
@@ -1085,71 +1089,58 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        if (isReducedMotion) {
-            const submitBtn = form.querySelector('button[type="submit"]');
+        // 0ms Instant Native Submit: DO NOT call e.preventDefault() on valid forms!
+        isBusy = true;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        queueMicrotask(() => {
             if (submitBtn) submitBtn.disabled = true;
-            HTMLFormElement.prototype.submit.call(form);
+        });
+
+        if (isReducedMotion) {
             return;
         }
 
-        const submitBtn = form.querySelector('button[type="submit"]');
-        if (submitBtn) submitBtn.disabled = true;
-
-        isBusy = true;
         tx = 0;
         ty = 0;
         tShiftX = 0;
         tShiftY = 0;
         near = 0.25;
 
-        // Fast Parallel Submit Sequence (360ms total wait while 480ms shockwave expands across glass)
+        // Synchronous visual collision + shockwave runs parallel with 0ms POST navigation
         cancelTransitionAnimations();
         lockCardDimensions();
         formContent.classList.add('is-leaving--fast');
 
-        // 80ms -> 300ms (220ms glide): shards turn bright glossy blue & converge at card center
-        await wait(80);
         const d = computeShardTravel();
         shardTL.classList.add('is-energized');
         shardBR.classList.add('is-energized');
 
-        const fastGlideOpts = { duration: 220, easing: EASE, fill: 'forwards' };
-        const tlIn = shardTL.animate(
+        const fastGlideOpts = { duration: 160, easing: EASE, fill: 'forwards' };
+        shardTL.animate(
             [
                 { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
                 { transform: `translate(${d.tlX}px, ${d.tlY}px) rotate(0deg) scale(1.375)` },
             ],
             fastGlideOpts
         );
-        const brIn = shardBR.animate(
+        shardBR.animate(
             [
                 { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
                 { transform: `translate(${d.brX}px, ${d.brY}px) rotate(0deg) scale(1.375)` },
             ],
             fastGlideOpts
         );
-
-        await Promise.all([tlIn.finished.catch(() => {}), brIn.finished.catch(() => {})]);
-
-        // 300ms: IMPACT! Fire shake + center pulse + 480ms thick volumetric shockwave
         triggerCollisionImpact(d, 480);
-
-        // 360ms: Fire parallel native form.submit() immediately while shockwave expands!
-        await wait(60);
-        HTMLFormElement.prototype.submit.call(form);
     }
 
     document.getElementById('stLoginForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        handleFormSubmit(e.currentTarget, 'login');
+        handleFormSubmit(e, e.currentTarget, 'login');
     });
     document.getElementById('stRegisterForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        handleFormSubmit(e.currentTarget, 'register');
+        handleFormSubmit(e, e.currentTarget, 'register');
     });
     document.getElementById('stForgotForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        handleFormSubmit(e.currentTarget, 'forgot');
+        handleFormSubmit(e, e.currentTarget, 'forgot');
     });
 });
 </script>

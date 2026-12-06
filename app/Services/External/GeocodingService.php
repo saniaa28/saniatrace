@@ -2,6 +2,7 @@
 
 namespace App\Services\External;
 
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -21,10 +22,17 @@ class GeocodingService
             return [];
         }
 
+        $cacheKey = 'open_meteo.geocode.' . md5(strtolower($trimmed));
+        $cached = Cache::get($cacheKey);
+        if (is_array($cached)) {
+            return $cached;
+        }
+
         $endpoint = config('cargotrace.geocoding_url', 'https://geocoding-api.open-meteo.com/v1/search');
 
         try {
-            $response = Http::timeout(5)
+            $response = Http::connectTimeout(2)
+                ->timeout(2)
                 ->acceptJson()
                 ->get($endpoint, [
                     'name' => $trimmed,
@@ -45,7 +53,7 @@ class GeocodingService
                 return [];
             }
 
-            return array_values(array_map(function (array $item): array {
+            $mapped = array_values(array_map(function (array $item): array {
                 $name = (string) ($item['name'] ?? '');
                 $country = (string) ($item['country'] ?? '');
                 $admin1 = isset($item['admin1']) ? (string) $item['admin1'] : null;
@@ -61,6 +69,10 @@ class GeocodingService
                     'display' => implode(', ', $parts),
                 ];
             }, $results));
+
+            Cache::put($cacheKey, $mapped, now()->addMinutes(15));
+
+            return $mapped;
         } catch (Throwable $e) {
             Log::warning('GeocodingService request failed: ' . $e->getMessage());
             return [];

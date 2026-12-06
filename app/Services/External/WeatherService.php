@@ -2,6 +2,7 @@
 
 namespace App\Services\External;
 
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -49,10 +50,17 @@ class WeatherService
      */
     public function getCurrentWeather(float $latitude, float $longitude): ?array
     {
+        $cacheKey = sprintf('open_meteo.weather.%.4f.%.4f', $latitude, $longitude);
+        $cached = Cache::get($cacheKey);
+        if (is_array($cached)) {
+            return $cached;
+        }
+
         $endpoint = config('cargotrace.weather_url', 'https://api.open-meteo.com/v1/forecast');
 
         try {
-            $response = Http::timeout(5)
+            $response = Http::connectTimeout(2)
+                ->timeout(2)
                 ->acceptJson()
                 ->get($endpoint, [
                     'latitude' => $latitude,
@@ -75,13 +83,17 @@ class WeatherService
             $weatherCode = isset($current['weather_code']) ? (int) $current['weather_code'] : 0;
             $condition = self::WMO_CONDITIONS[$weatherCode] ?? 'Variable conditions';
 
-            return [
+            $result = [
                 'temperature_c' => isset($current['temperature_2m']) ? (float) $current['temperature_2m'] : 0.0,
                 'wind_speed_kmh' => isset($current['wind_speed_10m']) ? (float) $current['wind_speed_10m'] : 0.0,
                 'weather_code' => $weatherCode,
                 'condition' => $condition,
                 'observed_at' => (string) ($current['time'] ?? now()->toIso8601String()),
             ];
+
+            Cache::put($cacheKey, $result, now()->addMinutes(15));
+
+            return $result;
         } catch (Throwable $e) {
             Log::warning("WeatherService request failed for ({$latitude}, {$longitude}): " . $e->getMessage());
             return null;
