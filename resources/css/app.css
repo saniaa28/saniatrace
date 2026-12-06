@@ -237,19 +237,12 @@
 }
 
 /* ==========================================================================
-   SaniaTrace Smoked Glassy Login V3 (Dark Smoked Glass, 3-Layer Rim & Spring Tilt)
+   SaniaTrace Smoked Glassy Login V3 (Dark Smoked Glass blur(16px), SVG Beam & Tilt)
    ========================================================================== */
 
-@property --angle {
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: true;
-}
-
-@keyframes spin {
-    to {
-        --angle: 360deg;
-    }
+@keyframes stPathOrbit {
+    0% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -100; }
 }
 
 .st-login-canvas {
@@ -303,13 +296,11 @@
     100% { transform: translate3d(16px, 12px, 0); }
 }
 
-/* Shared Parent Custom Properties & Spin Cycle (.login-wrap) */
+/* Shared Parent Custom Properties (.login-wrap) */
 .login-wrap {
-    --spin-duration: 5s;
-    --angle: 0deg;
     --mx: 50%;
     --my: 50%;
-    --near: 0;
+    --near: 0.28;
     --rx: 0deg;
     --ry: 0deg;
     --parallax-x: 0px;
@@ -317,7 +308,6 @@
     position: relative;
     width: min(490px, 92vw);
     perspective: 1200px;
-    animation: spin var(--spin-duration) linear infinite;
 }
 
 .login-tilt {
@@ -327,7 +317,7 @@
     will-change: transform;
 }
 
-/* Layer A: Static 1px Rim Base (Hollow chamfer ring so interior stays transparent) */
+/* Static 1px Glass Rim Base (Hollow chamfer ring so interior stays transparent) */
 .rim-base {
     position: absolute;
     inset: 0;
@@ -335,71 +325,95 @@
     z-index: 1;
     background: linear-gradient(
         145deg,
-        rgba(255, 255, 255, 0.30) 0%,
+        rgba(190, 220, 255, 0.24) 0%,
         rgba(190, 220, 255, 0.14) 50%,
-        rgba(255, 255, 255, 0.10) 100%
+        rgba(190, 220, 255, 0.22) 100%
     );
 }
 
-/* Layer C (Parent): Unclipped outer drop-shadow glow */
+/* Border Proximity Specular Rim Layer (~220px radial glow masked to 1.5px ring) */
 .rim-glow {
     position: absolute;
     inset: 0;
     pointer-events: none;
     z-index: 2;
     filter:
-        drop-shadow(0 0 6px rgb(96 165 250 / .9))
-        drop-shadow(0 0 18px rgb(37 99 235 / .6));
+        drop-shadow(0 0 6px rgb(96 165 250 / .75))
+        drop-shadow(0 0 14px rgb(37 99 235 / .45));
 }
 
-/* Layer B (Child): Clipped 1.5px Running Light + Cursor Proximity Rim */
 .rim-light {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background:
-        radial-gradient(
-            circle 130px at var(--mx) var(--my),
-            rgb(255 255 255 / calc(var(--near) * .95)),
-            transparent 70%
-        ),
-        conic-gradient(
-            from var(--angle) at 50% 50%,
-            transparent 0deg,
-            transparent 270deg,
-            rgb(96 165 250 / .55) 305deg,
-            #ffffff 335deg,
-            rgb(96 165 250 / .55) 352deg,
-            transparent 360deg
-        );
+    opacity: var(--near);
+    background: radial-gradient(
+        circle 220px at var(--mx) var(--my),
+        rgba(231, 247, 255, 0.92),
+        rgba(147, 197, 253, 0.45) 45%,
+        transparent 72%
+    );
 }
 
-/* Dark Smoked Transparent Glass Surface (Inset 1.5px inside the Rim) */
+/* Continuous 360° Running SVG Path Beam (Lapis 1 Core + Lapis 2 feGaussianBlur Aura) */
+.st-card-outline-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 12;
+    overflow: visible;
+}
+
+.st-beam-orbit-glow {
+    stroke-dasharray: 24 76;
+    animation: stPathOrbit 4.5s linear infinite;
+}
+
+.st-beam-orbit-core {
+    stroke-dasharray: 20 80;
+    animation: stPathOrbit 4.5s linear infinite;
+}
+
+/* Dark Smoked Transparent Glass Surface (blur(16px) So Curved Background Ribbons Refract Visibly) */
 .shape-glass {
     position: absolute;
-    inset: 1.5px;
-    background:
-        radial-gradient(60% 45% at 72% 28%, rgba(37, 99, 235, 0.22), transparent 70%),
-        linear-gradient(160deg, rgba(11, 31, 68, 0.50), rgba(7, 21, 46, 0.66));
-    backdrop-filter: blur(24px) saturate(150%);
-    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    inset: 1px;
+    background: linear-gradient(
+        145deg,
+        rgba(15, 25, 48, 0.42) 0%,
+        rgba(7, 13, 28, 0.34) 55%,
+        rgba(12, 24, 52, 0.44) 100%
+    );
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
     box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.16),
         0 28px 65px rgba(0, 0, 0, 0.65);
     z-index: 3;
 }
 
-/* Penetrating Cursor Light Core (22px white core + 95px royal blue halo) */
+/* Inner Glass Penetration Spotlight (Tracks cursor proximity + active input focus light) */
 .cursor-glow {
     position: absolute;
-    inset: 1.5px;
+    inset: 1px;
     pointer-events: none;
     mix-blend-mode: screen;
     opacity: var(--near);
     z-index: 4;
     background:
-        radial-gradient(circle 22px at var(--mx) var(--my), rgb(255 255 255 / .38), transparent 100%),
-        radial-gradient(circle 95px at var(--mx) var(--my), rgb(96 165 250 / .42), rgb(37 99 235 / .14) 50%, transparent 72%);
+        radial-gradient(
+            circle 410px at var(--mx) var(--my),
+            rgba(59, 130, 246, 0.24) 0%,
+            rgba(147, 197, 253, 0.10) 42%,
+            transparent 72%
+        ),
+        radial-gradient(
+            circle 32px at var(--mx) var(--my),
+            rgba(231, 247, 255, 0.24),
+            transparent 100%
+        );
 }
 
 .login-content {
@@ -413,7 +427,7 @@
 }
 
 .login-content > * {
-    transform: translate3d(var(--parallax-x), var(--parallax-y), 24px);
+    transform: translate3d(var(--parallax-x), var(--parallax-y), 20px);
     will-change: transform;
 }
 
@@ -430,7 +444,7 @@
     pointer-events: none;
 }
 
-/* Bounding-Box Aligned Smoked-Glass Corner Triangles (Never Exceed Box Edges, ~9px Parallel Gap) */
+/* Bounding-Box Aligned Smoked-Glass Corner Triangles (Same Dark Smoked Glass Material, ~9px Parallel Gap) */
 .tab {
     position: absolute;
     width: 64px;
@@ -454,11 +468,16 @@
 .tab-backdrop {
     position: absolute;
     inset: 0;
-    background: linear-gradient(160deg, rgba(11, 31, 68, 0.46), rgba(7, 21, 46, 0.62));
-    backdrop-filter: blur(24px) saturate(150%);
-    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    background: linear-gradient(
+        145deg,
+        rgba(15, 25, 48, 0.42) 0%,
+        rgba(7, 13, 28, 0.34) 55%,
+        rgba(12, 24, 52, 0.44) 100%
+    );
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
     clip-path: path('M12 0.5 L50 0.5 Q60 0.5 53 7.5 L7.5 53 Q0.5 60 0.5 50 L0.5 12 Q0.5 0.5 12 0.5 Z');
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
 }
 
 .tab svg {
@@ -469,40 +488,40 @@
     overflow: visible;
 }
 
-/* Synchronized corner triangle stroke & glow following the rotating rim beam (~18% TL, ~60% BR) */
+/* Synchronized corner triangle highlight pulse following 4.5s beam rotation */
 .tab-tl svg .tab-stroke-glow {
-    opacity: 0.16;
-    animation: tabRimPulseTL var(--spin-duration) linear infinite;
+    opacity: 0.20;
+    animation: tabRimPulseTL 4.5s linear infinite;
 }
 
 .tab-br svg .tab-stroke-glow {
-    opacity: 0.16;
-    animation: tabRimPulseBR var(--spin-duration) linear infinite;
+    opacity: 0.20;
+    animation: tabRimPulseBR 4.5s linear infinite;
 }
 
 @keyframes tabRimPulseTL {
     0%, 100% {
-        opacity: 0.25;
+        opacity: 0.22;
         filter: drop-shadow(0 0 2px rgb(96 165 250 / .2));
     }
-    12%, 24% {
-        opacity: 0.98;
-        filter: drop-shadow(0 0 6px rgb(96 165 250 / .95)) drop-shadow(0 0 16px rgb(37 99 235 / .65));
+    14%, 24% {
+        opacity: 0.96;
+        filter: drop-shadow(0 0 5px rgb(96 165 250 / .9)) drop-shadow(0 0 14px rgb(37 99 235 / .6));
     }
-    38% {
-        opacity: 0.14;
+    40% {
+        opacity: 0.16;
         filter: none;
     }
 }
 
 @keyframes tabRimPulseBR {
     0%, 42%, 82%, 100% {
-        opacity: 0.14;
+        opacity: 0.16;
         filter: none;
     }
-    54%, 66% {
-        opacity: 0.98;
-        filter: drop-shadow(0 0 6px rgb(96 165 250 / .95)) drop-shadow(0 0 16px rgb(37 99 235 / .65));
+    56%, 68% {
+        opacity: 0.96;
+        filter: drop-shadow(0 0 5px rgb(96 165 250 / .9)) drop-shadow(0 0 14px rgb(37 99 235 / .6));
     }
 }
 
@@ -563,7 +582,7 @@
     height: 46px;
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     overflow: hidden;
@@ -691,12 +710,16 @@
 
 /* Default styling for standalone sub-auth views (e.g. reset-password) */
 .st-fallback-card {
-    background:
-        radial-gradient(60% 45% at 72% 28%, rgba(37, 99, 235, 0.22), transparent 70%),
-        linear-gradient(160deg, rgba(11, 31, 68, 0.50), rgba(7, 21, 46, 0.66));
-    backdrop-filter: blur(24px) saturate(150%);
-    -webkit-backdrop-filter: blur(24px) saturate(150%);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: linear-gradient(
+        145deg,
+        rgba(15, 25, 48, 0.42) 0%,
+        rgba(7, 13, 28, 0.34) 55%,
+        rgba(12, 24, 52, 0.44) 100%
+    );
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(190, 220, 255, 0.20);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 28px 65px rgba(0, 0, 0, 0.65);
     border-radius: 20px;
 }
 
@@ -718,8 +741,11 @@
     .st-ribbon-drift-3 {
         animation: none !important;
     }
-    .login-wrap {
-        --spin-duration: 14s;
+    .st-beam-orbit-glow,
+    .st-beam-orbit-core,
+    .tab-tl svg .tab-stroke-glow,
+    .tab-br svg .tab-stroke-glow {
+        animation-duration: 12s;
     }
     .login-tilt {
         transform: none !important;
