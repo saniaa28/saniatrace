@@ -34,5 +34,5 @@ RUN chmod -R 777 storage bootstrap/cache
 # Expose Railway port
 EXPOSE 8080
 
-# Run migrations, seed demo data, and start Laravel HTTP server on Railway's $PORT
-CMD ["sh", "-c", "php artisan config:clear && php artisan migrate --force && php artisan db:seed --force && exec php artisan serve --host=0.0.0.0 --port=${PORT:-8080}"]
+# Run migrations, seed demo data, and start Laravel HTTP server on Render/Railway $PORT
+CMD ["sh", "-c", "mkdir -p database && touch database/database.sqlite && chmod 777 database database/database.sqlite && chmod -R 777 storage bootstrap/cache && php artisan config:clear && php artisan migrate --force && php artisan db:seed --force && exec php artisan serve --host=0.0.0.0 --port=${PORT:-8080}"]
