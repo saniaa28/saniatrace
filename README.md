@@ -7,11 +7,11 @@
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![PHPUnit](https://img.shields.io/badge/Tests-82%20Passed%20(842%20Assertions)-10B981?style=for-the-badge)
 ![Transport Mode](https://img.shields.io/badge/Mode-Ocean%20Freight%20Only-1D4ED8?style=for-the-badge)
-[![Live on Railway](https://img.shields.io/badge/Live_Hosting-Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://saniatrace-production.up.railway.app)
+[![Live on infySite](https://img.shields.io/badge/Live_Hosting-infySite-10B981?style=for-the-badge)](https://saniatrace.infyfreehosting.top)
 
-> 🚀 **Live Hosting (Railway Production):** [https://saniatrace-production.up.railway.app](https://saniatrace-production.up.railway.app)
-> - 🔍 **Public Live Tracking:** [https://saniatrace-production.up.railway.app](https://saniatrace-production.up.railway.app)
-> - 🔐 **Login Portal (Dark Smoked Liquid Glass):** [https://saniatrace-production.up.railway.app/login](https://saniatrace-production.up.railway.app/login)
+> 🚀 **Live Hosting (Production):** [https://saniatrace.infyfreehosting.top](https://saniatrace.infyfreehosting.top)
+> - 🔍 **Public Live Tracking:** [https://saniatrace.infyfreehosting.top](https://saniatrace.infyfreehosting.top)
+> - 🔐 **Login Portal (Dark Smoked Liquid Glass):** [https://saniatrace.infyfreehosting.top/login](https://saniatrace.infyfreehosting.top/login)
 
 ---
 
@@ -255,9 +255,9 @@ SaniaTrace provides a complete Sanctum token-authenticated REST API. A ready-to-
 
 ---
 
-## 10. Production Hosting (Railway) & Deployment Checklist
+## 10. Production Hosting (infySite) & Deployment Checklist
 
-- **Live Railway Production URL:** [https://saniatrace-production.up.railway.app](https://saniatrace-production.up.railway.app) (auto-deploys from `main` branch using `railway.json` & `Dockerfile`).
+- **Live Production URL:** [https://saniatrace.infyfreehosting.top](https://saniatrace.infyfreehosting.top) (hosted on infySite PHP 8.3 + SQLite, with `Dockerfile` also ready for container deployments).
 
 When deploying SaniaTrace to a production Linux/VPS environment:
 
