@@ -6,7 +6,7 @@
                     &larr;
                 </a>
                 <h1 class="font-heading font-extrabold text-xl sm:text-2xl text-midnight font-mono">
-                    Edit {{ $shipment->shipment_number }}
+                    Edit <span class="select-none no-copy-resi">{{ $shipment->shipment_number }}</span>
                 </h1>
             </div>
             <x-status-badge :status="$shipment->current_status" />

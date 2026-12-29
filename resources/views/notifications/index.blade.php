@@ -36,7 +36,7 @@
                         <div class="flex items-center gap-3 text-[11px] text-slate-400 pt-0.5">
                             <span class="font-mono">{{ $notification->created_at?->diffForHumans() }}</span>
                             @if ($notification->shipment)
-                                <a href="{{ route('shipments.show', $notification->shipment) }}" class="text-royal font-mono font-semibold hover:underline">
+                                <a href="{{ route('shipments.show', $notification->shipment) }}" class="text-royal font-mono font-semibold hover:underline select-none no-copy-resi">
                                     View {{ $notification->shipment->shipment_number }} &rarr;
                                 </a>
                             @endif

@@ -804,7 +804,7 @@
                     <div class="p-1 space-y-2.5 min-w-[280px] font-sans">
                         <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
                             <div>
-                                <span class="font-mono font-extrabold text-sm text-midnight">${shipment.shipment_number}</span>
+                                <span class="font-mono font-extrabold text-sm text-midnight select-none no-copy-resi">${shipment.shipment_number}</span>
                                 <div class="mt-0.5">
                                     <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold border ${shipment.transport_mode_details?.class || 'bg-slate-100 text-slate-700 border-slate-200'}">
                                         <span>${shipment.transport_mode_details?.badge || 'Laut'}</span>
@@ -1015,7 +1015,7 @@
                             </div>
                             <div class="min-w-0">
                                 <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span class="font-mono font-bold text-xs text-midnight group-hover:text-royal transition">${s.shipment_number}</span>
+                                    <span class="font-mono font-bold text-xs text-midnight group-hover:text-royal transition select-none no-copy-resi">${s.shipment_number}</span>
                                     <span class="px-1.5 py-0.2 rounded text-[10px] font-bold ${s.transport_mode_details?.class || 'bg-slate-100 text-slate-700'}">
                                         ${s.marker_label}
                                     </span>
@@ -1079,7 +1079,7 @@
             const indicatorText = document.getElementById('active-search-text');
             if (indicator && indicatorText) {
                 indicator.classList.remove('hidden');
-                indicatorText.innerHTML = `Lokasi Armada: <strong class="font-mono text-royal-900 font-bold">${shipment.shipment_number}</strong> (${shipment.marker_label}) &bull; Koridor: <strong>${shipment.origin.code} &rarr; ${shipment.destination.code}</strong> &bull; Posisi: <strong>${shipment.current_position.location_name}</strong>`;
+                indicatorText.innerHTML = `Lokasi Armada: <strong class="font-mono text-royal-900 font-bold select-none no-copy-resi">${shipment.shipment_number}</strong> (${shipment.marker_label}) &bull; Koridor: <strong>${shipment.origin.code} &rarr; ${shipment.destination.code}</strong> &bull; Posisi: <strong>${shipment.current_position.location_name}</strong>`;
             }
 
             renderFilteredMarkers();

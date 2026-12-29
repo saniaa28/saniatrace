@@ -30,7 +30,7 @@
                 <a href="{{ route('shipments.index') }}" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition shrink-0">
                     &larr;
                 </a>
-                <h1 class="font-heading font-extrabold text-xl sm:text-2xl text-midnight font-mono tabular-nums whitespace-nowrap truncate">
+                <h1 class="font-heading font-extrabold text-xl sm:text-2xl text-midnight font-mono tabular-nums whitespace-nowrap truncate select-none no-copy-resi">
                     {{ $shipment->shipment_number }}
                 </h1>
                 <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-bold border {{ $shipment->transport_mode_details['class'] }} shrink-0">

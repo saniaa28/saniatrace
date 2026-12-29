@@ -213,8 +213,8 @@
                     <tbody class="divide-y divide-slate-100 bg-white">
                         @forelse ($shipments as $shipment)
                             <tr class="hover:bg-slate-50 transition">
-                                <td class="px-5 py-4 font-mono font-bold text-royal">
-                                    <a href="{{ route('shipments.show', $shipment) }}" class="hover:underline">
+                                <td class="px-5 py-4 font-mono font-bold text-royal select-none no-copy-resi">
+                                    <a href="{{ route('shipments.show', $shipment) }}" class="hover:underline select-none no-copy-resi">
                                         {{ $shipment->shipment_number }}
                                     </a>
                                 </td>

@@ -149,7 +149,7 @@
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 border-b border-slate-100 gap-4">
                                 <div>
                                     <div class="flex flex-wrap items-center gap-3">
-                                        <h2 class="font-heading font-bold text-2xl text-midnight font-mono">
+                                        <h2 class="font-heading font-bold text-2xl text-midnight font-mono select-none no-copy-resi">
                                             {{ $trackedShipment->shipment_number }}
                                         </h2>
                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold border {{ $trackedShipment->transport_mode_details['class'] }}">

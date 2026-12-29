@@ -19,6 +19,15 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* Prevent selecting or copying shipment tracking numbers */
+.no-copy-resi {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+}
+
 /* ==========================================================================
    SaniaTrace V20 Exact Glassmorphism Theme (Matched to Reference Video)
    ========================================================================== */
